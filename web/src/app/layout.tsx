@@ -16,6 +16,17 @@ export const metadata: Metadata = {
   title: "VTU Notes, Previous Question Papers & Study Materials for VTU Students | vtuwise",
   description: "Get premium engineering notes, previous year question papers, syllabus, and model papers for all branches. Designed exclusively for VTU students to excel in exams.",
   keywords: ["VTU", "VTU notes", "VTU question papers", "engineering notes", "VTU syllabus", "model question papers", "vtuwise", "vtu 25 scheme notes", "vtu 22 scheme notes", "vtu code", "VTU question papers", "VTU study materials", "VTU syllabus", "engineering notes", "vtu pyq", "vtu study material", "vtu resources", "vtu student community", "vtu engineering notes", "Visvesvaraya Technological University"],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
   openGraph: {
     title: "VTUwise | Premium Engineering Resources",
     description: "Get premium engineering notes, previous year question papers, syllabus, and model papers for all branches.",
@@ -44,6 +55,27 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;0,9..40,900&family=Inter:wght@100..900&family=Marck+Script&display=swap" rel="stylesheet" />
         <link rel="icon" href="/favicon.png" />
         <link rel="manifest" href="/manifest.json" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: "VTUwise",
+                alternateName: ["vtuwise", "VTU Wise"],
+                url: "https://vtuwise.in",
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                name: "VTUwise",
+                url: "https://vtuwise.in",
+                logo: "https://vtuwise.in/favicon.png",
+              },
+            ]),
+          }}
+        />
         <meta name="theme-color" content="#4F46E5" />
         <meta name="monetag" content="f742637c8e38e1b97a1d2a49930d2b82" />
         <meta name="mobile-web-app-capable" content="yes" />

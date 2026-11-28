@@ -11,6 +11,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return {
         title: `${post.title} | VTUwise Blog`,
         description: post.description,
+        alternates: {
+            canonical: `/blog/${slug}`,
+        },
         openGraph: { title: post.title, description: post.description, type: 'article' }
     };
 }

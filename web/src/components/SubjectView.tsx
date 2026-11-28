@@ -177,6 +177,13 @@ const SubjectView: React.FC<SubjectViewProps> = ({
         }
     ];
 
+    const cleanCode = subject.code.trim();
+    const schemeLabel = String(sem).includes('25') || /^1B/i.test(cleanCode)
+        ? '2025 Scheme'
+        : String(sem).includes('22') || /^(B|22)/i.test(cleanCode)
+            ? '2022 Scheme'
+            : 'VTU Scheme';
+
     return (
         <div className="container py-8">
             <Breadcrumbs items={breadcrumbItems} />
@@ -184,17 +191,26 @@ const SubjectView: React.FC<SubjectViewProps> = ({
             <div className="mb-12">
                 <div className="flex flex-col gap-6">
                     <div>
-                        <span className="pill pill-subject">SUBJECT</span>
+                        <span className="pill pill-subject">{cleanCode} • {schemeLabel.toUpperCase()}</span>
                     </div>
-                    <h1 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tighter text-text">{subject.name}</h1>
-                    <p className="text-lg text-text-muted max-w-2xl">Access module-wise notes and solved question papers.</p>
+                    <h1 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tighter text-text">
+                        {subject.name} <span className="opacity-50 font-extrabold">({cleanCode})</span>
+                    </h1>
+                    <p className="text-lg text-text-muted max-w-2xl">
+                        Download VTU {schemeLabel} {semesterLabel} module-wise PDF notes, model question papers, and solved PYQs for {subject.name} ({cleanCode}).
+                    </p>
                 </div>
                 
-                <div className="mt-6">
+                <div className="mt-6 flex flex-wrap items-center gap-3">
                     <div className="pill pill-dept">
                         <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
                         {branchTitle}
                     </div>
+                    {subject.credits && (
+                        <div className="pill pill-dept">
+                            {subject.credits} Credits
+                        </div>
+                    )}
                 </div>
             </div>
 
@@ -215,7 +231,14 @@ const SubjectView: React.FC<SubjectViewProps> = ({
                     <div key={`${mod.id}-${idx}`} className="module-card">
                         <div>
                             <div className="module-header">
-                                <div className="module-icon-box">📄</div>
+                                <div className="module-icon-box" aria-hidden="true">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M14 2H6C4.89543 2 4 2.89543 4 4V20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V8L14 2Z" fill="#EF4444" fillOpacity="0.15" stroke="#EF4444" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+                                        <path d="M14 2V8H20" stroke="#EF4444" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+                                        <rect x="6" y="13" width="12" height="6" rx="1.5" fill="#EF4444"/>
+                                        <text x="12" y="17.3" textAnchor="middle" fill="#FFFFFF" fontSize="4.6" fontWeight="800" fontFamily="system-ui, -apple-system, sans-serif" letterSpacing="0.3">PDF</text>
+                                    </svg>
+                                </div>
                                 <span className="module-type-badge">
                                     {(typeLabels[mod.type] || mod.type).toUpperCase()}
                                 </span>

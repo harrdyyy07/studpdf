@@ -13,7 +13,10 @@ import PyqBanner from '@/components/model-papers/PyqBanner';
 export const metadata: Metadata = {
     title: 'VTU Model Question Papers (2025 & 2022 Schemes) | VTUwise',
     description: 'Download official VTU Model Question Papers for 2025 & 2022 schemes. All engineering streams, 1st to 8th semesters, direct official PDF links from VTU Belagavi.',
-    keywords: ['VTU model question papers', 'VTU 2025 scheme model papers', 'VTU 2022 scheme model papers', 'VTU question paper blueprint', 'VTU model papers PDF download']
+    keywords: ['VTU model question papers', 'VTU 2025 scheme model papers', 'VTU 2022 scheme model papers', 'VTU question paper blueprint', 'VTU model papers PDF download'],
+    alternates: {
+        canonical: '/model-papers',
+    },
 };
 
 export default function ModelPapersPage() {

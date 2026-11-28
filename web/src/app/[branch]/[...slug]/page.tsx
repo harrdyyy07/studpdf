@@ -1,4 +1,4 @@
-import { siteData, Subject, Semester, Cycle } from '@/data/notesData';
+import { siteData, Subject, Semester, Cycle, Scheme } from '@/data/notesData';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
@@ -17,6 +17,13 @@ export async function generateMetadata({ params }: { params: Promise<{ branch: s
     const branchData = siteData[branch];
     if (!branchData) return { title: 'Not Found | VTUwise' };
 
+    const canonical = `/${branch}/${slug.join('/')}`;
+    const getSchemeLabel = (semOrSlug: string, code: string) => {
+        if (semOrSlug.includes('25') || /^1B/i.test(code.trim())) return '2025 Scheme';
+        if (semOrSlug.includes('22') || /^(B|22)/i.test(code.trim())) return '2022 Scheme';
+        return 'VTU Scheme';
+    };
+
     // Case 1: Branch/Semester or Branch/Scheme
     if (slug.length === 1) {
         const isNumeric = /^\d+$/.test(slug[0]);
@@ -28,6 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ branch: s
             return { 
                 title: blog.title, 
                 description: blog.description,
+                alternates: { canonical },
                 openGraph: { title: blog.title, description: blog.description }
             };
         }
@@ -35,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ branch: s
         if (scheme) {
             const title = `${scheme.name} - ${branch.toUpperCase()} | VTUwise`;
             const description = `Explore VTU resources, notes, and previous year question papers for ${branch.toUpperCase()} - ${scheme.name}.`;
-            return { title, description, openGraph: { title, description } };
+            return { title, description, alternates: { canonical }, openGraph: { title, description } };
         }
     }
 
@@ -47,10 +55,12 @@ export async function generateMetadata({ params }: { params: Promise<{ branch: s
             const semester = branchData.semesters?.find((s) => s.sem === semNum);
             const subject = semester?.subjects.find((s) => s.slug === slug[1]);
             if (subject) {
-                const blog = getSubjectBlog(subject.code, subject.name, subject.modules);
-                const title = `${subject.name} (${subject.code}) Notes & Study Guide | VTUwise`;
+                const cleanCode = subject.code.trim();
+                const schemeLabel = getSchemeLabel(slug[0], cleanCode);
+                const blog = getSubjectBlog(cleanCode, subject.name, subject.modules);
+                const title = `${subject.name} (${cleanCode}) ${schemeLabel} VTU Notes & Question Papers | VTUwise`;
                 const description = blog.description;
-                return { title, description, openGraph: { title, description } };
+                return { title, description, alternates: { canonical }, openGraph: { title, description } };
             }
         } else {
             const scheme = branchData.schemes?.find((s) => s.slug === slug[0]);
@@ -60,6 +70,7 @@ export async function generateMetadata({ params }: { params: Promise<{ branch: s
                 return { 
                     title: blog.title, 
                     description: blog.description, 
+                    alternates: { canonical },
                     openGraph: { title: blog.title, description: blog.description } 
                 };
             }
@@ -72,10 +83,12 @@ export async function generateMetadata({ params }: { params: Promise<{ branch: s
         const cycle = scheme?.cycles.find((c) => c.slug === slug[1]);
         const subject = cycle?.subjects.find((s) => s.slug === slug[2]);
         if (subject) {
-            const blog = getSubjectBlog(subject.code, subject.name, subject.modules);
-            const title = `${subject.name} (${subject.code}) Notes & Study Guide | VTUwise`;
+            const cleanCode = subject.code.trim();
+            const schemeLabel = getSchemeLabel(slug[0], cleanCode);
+            const blog = getSubjectBlog(cleanCode, subject.name, subject.modules);
+            const title = `${subject.name} (${cleanCode}) ${schemeLabel} VTU Notes & Question Papers | VTUwise`;
             const description = blog.description;
-            return { title, description, openGraph: { title, description } };
+            return { title, description, alternates: { canonical }, openGraph: { title, description } };
         }
     }
 
@@ -97,6 +110,9 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
             if (!semester) notFound();
             return <SemesterView branch={branch} branchTitle={branchData.title} semester={semester} />;
         }
+        const scheme = branchData.schemes?.find((s) => s.slug === slug[0]);
+        if (!scheme) notFound();
+        return <SchemeView branch={branch} scheme={scheme} />;
     }
 
     // Case 2: Branch/Semester/Subject or Branch/Scheme/Cycle
@@ -248,6 +264,32 @@ function SemesterView({ branch, branchTitle, semester }: { branch: string, branc
                     )}
                 </div>
             )}
+        </div>
+    );
+}
+
+function SchemeView({ branch, scheme }: { branch: string, scheme: Scheme }) {
+    const breadcrumbs = [
+        { label: branch.toUpperCase(), href: `/${branch}` },
+        { label: scheme.name, href: `/${branch}/${scheme.slug}` }
+    ];
+
+    return (
+        <div className="container py-8">
+            <Breadcrumbs items={breadcrumbs} />
+            <h1 className="section-title text-left border-l-8 border-primary pl-6 mb-12">{scheme.name} <span className="opacity-30">/ {branch.toUpperCase()}</span></h1>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {scheme.cycles.map((cycle, idx) => (
+                    <BranchCard
+                        key={cycle.slug}
+                        title={cycle.name}
+                        slug={`/${branch}/${scheme.slug}/${cycle.slug}`}
+                        badge={`${cycle.subjects.length} Subjects`}
+                        bg={subjectColors[idx % subjectColors.length]}
+                        thumbText={cycle.name}
+                    />
+                ))}
+            </div>
         </div>
     );
 }

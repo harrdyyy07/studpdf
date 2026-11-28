@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import HeroSlider from "@/components/HeroSlider";
 import BranchCard from "@/components/BranchCard";
 import HomeDisclaimer from "@/components/HomeDisclaimer";
 import Testimonials from "@/components/Testimonials";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Home() {
   const branches = [
@@ -59,7 +66,7 @@ export default function Home() {
 
   return (
     <>
-      <h1 className="sr-only">VTU Notes, Previous Question Papers & Study Materials | vtuwise</h1>
+      <h1 className="sr-only">VTU Notes, Previous Question Papers &amp; Study Materials | vtuwise</h1>
       <HeroSlider />
       
       <section id="branches" className="branches">

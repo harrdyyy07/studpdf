@@ -6,128 +6,152 @@ import { blogPosts } from '@/data/blogData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://vtuwise.in';
+  const defaultLastMod = new Date('2026-08-17T00:00:00Z');
+  const parseDate = (dateStr: string) => {
+    const parsed = new Date(dateStr);
+    return Number.isNaN(parsed.getTime()) ? defaultLastMod : parsed;
+  };
+
   const urls: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'daily',
       priority: 1.0,
     },
     // Main Tools & Calculators
     {
       url: `${baseUrl}/student-tools`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/student-tools/vtu-results`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'daily',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/cgpa-calculator`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/sgpa-calculator`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/previous-year-question-papers`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/model-papers`,
+      lastModified: defaultLastMod,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/model-papers/2022-scheme`,
+      lastModified: defaultLastMod,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/model-papers/2025-scheme`,
+      lastModified: defaultLastMod,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/student-tools/aptitude-test`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/student-tools/code-practice`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'weekly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/student-tools/quiz`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'weekly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/student-tools/resume-builder`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/student-tools/typing-test`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     // Community & Service
     {
       url: `${baseUrl}/upload`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/support`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     // Legal & Policy
     {
       url: `${baseUrl}/legal/privacy`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
       url: `${baseUrl}/legal/terms`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
       url: `${baseUrl}/legal/disclaimer`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
       url: `${baseUrl}/legal/about`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
       url: `${baseUrl}/legal/contact`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
       url: `${baseUrl}/legal/faqs`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     // Blog Index
     {
       url: `${baseUrl}/blog`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'daily',
       priority: 0.9,
     },
@@ -137,7 +161,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const post of blogPosts) {
     urls.push({
       url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: new Date(),
+      lastModified: parseDate(post.date),
       changeFrequency: 'weekly',
       priority: 0.8,
     });
@@ -148,7 +172,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // 1. Branch level (e.g., /cse)
     urls.push({
       url: `${baseUrl}/${branchKey}`,
-      lastModified: new Date(),
+      lastModified: defaultLastMod,
       changeFrequency: 'weekly',
       priority: 0.9,
     });
@@ -159,7 +183,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         // Semester level (e.g., /cse/3)
         urls.push({
           url: `${baseUrl}/${branchKey}/${sem.sem}`,
-          lastModified: new Date(),
+          lastModified: defaultLastMod,
           changeFrequency: 'weekly',
           priority: 0.8,
         });
@@ -168,7 +192,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         for (const subject of sem.subjects) {
           urls.push({
             url: `${baseUrl}/${branchKey}/${sem.sem}/${subject.slug}`,
-            lastModified: new Date(),
+            lastModified: defaultLastMod,
             changeFrequency: 'monthly',
             priority: 0.7,
           });
@@ -182,7 +206,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         // Scheme level (e.g., /firstyear/25-scheme)
         urls.push({
           url: `${baseUrl}/${branchKey}/${scheme.slug}`,
-          lastModified: new Date(),
+          lastModified: defaultLastMod,
           changeFrequency: 'weekly',
           priority: 0.8,
         });
@@ -191,7 +215,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           // Cycle level (e.g., /firstyear/25-scheme/p-cycle)
           urls.push({
             url: `${baseUrl}/${branchKey}/${scheme.slug}/${cycle.slug}`,
-            lastModified: new Date(),
+            lastModified: defaultLastMod,
             changeFrequency: 'weekly',
             priority: 0.8,
           });
@@ -200,7 +224,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             // Subject level (e.g., /firstyear/25-scheme/p-cycle/calculus-...)
             urls.push({
               url: `${baseUrl}/${branchKey}/${scheme.slug}/${cycle.slug}/${subject.slug}`,
-              lastModified: new Date(),
+              lastModified: defaultLastMod,
               changeFrequency: 'monthly',
               priority: 0.7,
             });
