@@ -13,6 +13,56 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     {
+        id: "27",
+        slug: "is-30-november-last-date-for-vtu-internship-2026",
+        title: "Is 30 November the Last Date for VTU Internship 2026?",
+        description: "VTU clarifies that no official deadline has been announced for securing internships and 30 November 2026 is not an official last date. Check official instructions for engineering students.",
+        date: "November 29, 2026",
+        readTime: "3 min read",
+        author: "vtuwise Team",
+        tag: "VTU Updates",
+        imageBg: "linear-gradient(135deg, #991b1b, #dc2626, #ea580c)",
+        content: `
+            <p>An important update has been issued by <strong>Visvesvaraya Technological University (VTU)</strong> regarding the internship deadline for engineering students. The University has clarified that <strong>no official deadline has been announced for securing internships</strong>.</p>
+
+            <p>Recently, an unofficial circular has been circulating among students claiming that <strong>30 November 2026 is the last date to apply for internships</strong>. However, the University has clarified that this information is not official.</p>
+
+            <h2>Is 30 November 2026 the Last Date for VTU Internship?</h2>
+
+            <p>No. According to the latest University notice, VTU has not announced any official deadline for applying for or securing internships.</p>
+
+            <p>The University has also assured students that any official deadline will be communicated through an official University circular well in advance.</p>
+
+            <h2>Important Instructions for Students</h2>
+
+            <p>VTU has advised students and Internship Coordinators to follow these instructions:</p>
+
+            <ul>
+                <li>Do not believe unofficial internship deadline announcements.</li>
+                <li>Disregard communications claiming <strong>30 November 2026</strong> as the last date.</li>
+                <li>Do not panic, as sufficient time is available to explore and secure suitable internship opportunities.</li>
+                <li>Follow only official University announcements for accurate information.</li>
+                <li>Wait for an official circular regarding any future internship deadline.</li>
+            </ul>
+
+            <h2>Message to VTU Engineering Students</h2>
+
+            <p>Students are advised to continue exploring suitable internship opportunities without unnecessary panic. They should regularly check official University announcements and stay in touch with their respective Internship Coordinators for further updates.</p>
+
+            <div class="blog-important-link" style="margin: 20px 0; padding: 15px; background: rgba(220, 38, 38, 0.08); border-left: 4px solid #dc2626; border-radius: 4px;">
+                <strong>Important:</strong> The date <strong>30 November 2026</strong> is not an officially announced internship deadline, as clarified in the University's notice.
+            </div>
+
+            <h2>Conclusion</h2>
+
+            <p>VTU has clarified that no official deadline has been fixed for securing internships. Students should avoid spreading unverified information and rely only on official University notifications.</p>
+
+            <p>Stay connected with our website for the latest VTU notifications, circulars, examination updates and internship announcements.</p>
+
+            <p><em>Source: VTU Official Notice.</em></p>
+        `
+    },
+    {
         id: "26",
         slug: "ugcet-2026-second-round-mock-seat-allotment-results-announced",
         title: "UGCET-2026 Second Round Mock Seat Allotment Results Announced: Check Result Link",
