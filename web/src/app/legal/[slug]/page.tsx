@@ -351,7 +351,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const { slug } = await params;
     const data = legalContent[slug];
     if (!data) return { title: 'Not Found | VTUwise' };
-    return { title: `${data.title} | VTUwise` };
+    return {
+        title: `${data.title} | VTUwise`,
+        description: data.intro,
+        alternates: {
+            canonical: `/legal/${slug}`,
+        },
+    };
 }
 
 /* ─── Page ──────────────────────────────────────────────────────────── */
