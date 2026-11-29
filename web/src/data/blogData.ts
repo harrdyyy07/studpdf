@@ -16,7 +16,7 @@ export const blogPosts: BlogPost[] = [
         id: "27",
         slug: "is-30-november-last-date-for-vtu-internship-2026",
         title: "Is 30 November the Last Date for VTU Internship 2026?",
-        description: "VTU clarifies that no official deadline has been announced for securing internships and 30 November 2026 is not an official last date. Check official instructions for engineering students.",
+        description: "VTU clarifies that no official internship deadline has been announced and 30 November 2026 is not the last date. Check the official student notice.",
         date: "November 29, 2026",
         readTime: "3 min read",
         author: "vtuwise Team",
