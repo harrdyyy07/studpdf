@@ -13,6 +13,525 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     {
+        id: "29",
+        slug: "vtu-3rd-to-6th-sem-time-table-dec-2026-jan-2027",
+        title: "VTU 3rd to 6th Sem Time Table Dec 2026/Jan 2027 (2022 & 2025 Scheme)",
+        description: "VTU has released the Dec 2026/Jan 2027 exam time table for 2025 Scheme (3rd sem) and 2022 Scheme (3rd to 6th sem). Check dates, timings, and subject codes.",
+        date: "December 1, 2026",
+        readTime: "5 min read",
+        author: "vtuwise Team",
+        tag: "Exam Updates",
+        imageBg: "linear-gradient(135deg, #1e3a8a, #2563eb, #0d9488)",
+        content: `
+            <p><strong>Visvesvaraya Technological University (VTU), Belagavi</strong> has released the official examination time table for eligible students of <strong>B.E./B.Tech. 2025 Scheme (III Semester)</strong> and <strong>2022 Scheme (III to VI Semester)</strong> for the <strong>Dec. 2026 / Jan. 2027</strong> examination session.</p>
+
+            <p>As per the official notification signed by the <strong>Registrar (Evaluation)</strong> on <strong>30 November 2026</strong>, the examinations will be conducted from <strong>4 January 2027 to 4 February 2027</strong> across morning and afternoon sessions depending on the semester and scheme.</p>
+
+            <h2>VTU 3rd to 6th Sem Time Table Dec 2026/Jan 2027: Highlights</h2>
+
+            <div class="table-container">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Detail</th>
+                            <th>Information</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>University</strong></td>
+                            <td>Visvesvaraya Technological University (VTU), Belagavi</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Schemes Covered</strong></td>
+                            <td>2025 Scheme (III Sem) &amp; 2022 Scheme (III to VI Sem)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Course</strong></td>
+                            <td>B.E. / B.Tech.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exam Session</strong></td>
+                            <td>December 2026 / January 2027</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exam Dates</strong></td>
+                            <td>4 January 2027 to 4 February 2027</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Morning Session</strong></td>
+                            <td>9:30 AM to 12:30 PM (2022 Scheme: III, IV &amp; VI Sem)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Afternoon Session</strong></td>
+                            <td>2:00 PM to 5:00 PM (2025 Scheme: III Sem &amp; 2022 Scheme: V Sem)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Official Website</strong></td>
+                            <td><a href="https://vtu.ac.in" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: underline;">vtu.ac.in</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Complete Date-Wise VTU Time Table (2025 &amp; 2022 Scheme)</h2>
+
+            <p>Check the complete date-wise schedule for <strong>2025 Scheme (3rd Sem)</strong> and <strong>2022 Scheme (3rd, 4th, 5th &amp; 6th Sem)</strong> below. In subject codes like <code>B**301</code> or <code>1B**302</code>, <code>**</code> denotes your respective branch code (e.g., CS, EC, ME, EE, CV, IS).</p>
+
+            <div class="table-container">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Date, Day</th>
+                            <th>2025 Scheme<br/>III Sem<br/>(2:00–5:00 PM)</th>
+                            <th>2022 Scheme<br/>III Sem<br/>(9:30 AM–12:30 PM)</th>
+                            <th>2022 Scheme<br/>IV Sem<br/>(9:30 AM–12:30 PM)</th>
+                            <th>2022 Scheme<br/>V Sem<br/>(2:00–5:00 PM)</th>
+                            <th>2022 Scheme<br/>VI Sem<br/>(9:30 AM–12:30 PM)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>04-01-2027</strong>, Monday</td>
+                            <td>--</td>
+                            <td>B**301 / BMAT301 / MATEC301 / BMATELCE301</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>05-01-2027</strong>, Tuesday</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>B**401</td>
+                            <td>--</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>06-01-2027</strong>, Wednesday</td>
+                            <td>--</td>
+                            <td>B**358*</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>07-01-2027</strong>, Thursday</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>B**402</td>
+                            <td>--</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>08-01-2027</strong>, Friday</td>
+                            <td>--</td>
+                            <td>B**302</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>11-01-2027</strong>, Monday</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>B**456*</td>
+                            <td>--</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>12-01-2027</strong>, Tuesday</td>
+                            <td>--</td>
+                            <td>B**303</td>
+                            <td>--</td>
+                            <td>B**501</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>13-01-2027</strong>, Wednesday</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>B**403</td>
+                            <td>--</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>15-01-2027</strong>, Friday</td>
+                            <td>--</td>
+                            <td>B**304</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>18-01-2027</strong>, Monday</td>
+                            <td>1BMAT**301</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>B**657*</td>
+                        </tr>
+                        <tr>
+                            <td><strong>19-01-2027</strong>, Tuesday</td>
+                            <td>--</td>
+                            <td>B**306*</td>
+                            <td>--</td>
+                            <td>B**502</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>20-01-2027</strong>, Wednesday</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>BUHK408</td>
+                            <td>--</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>21-01-2027</strong>, Thursday</td>
+                            <td>1B**302</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>B**601</td>
+                        </tr>
+                        <tr>
+                            <td><strong>22-01-2027</strong>, Friday</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>B**405*</td>
+                            <td>B**503</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>27-01-2027</strong>, Wednesday</td>
+                            <td>1B**303</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>B**602</td>
+                        </tr>
+                        <tr>
+                            <td><strong>28-01-2027</strong>, Thursday</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>BBOK407 / BBOC407</td>
+                            <td>--</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>29-01-2027</strong>, Friday</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>B**515*</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>01-02-2027</strong>, Monday</td>
+                            <td>1B**304</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>B**613*</td>
+                        </tr>
+                        <tr>
+                            <td><strong>02-02-2027</strong>, Tuesday</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>BRMK557</td>
+                            <td>--</td>
+                        </tr>
+                        <tr>
+                            <td><strong>03-02-2027</strong>, Wednesday</td>
+                            <td>1B**305</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>B**654*</td>
+                        </tr>
+                        <tr>
+                            <td><strong>04-02-2027</strong>, Thursday</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>--</td>
+                            <td>BESK508 / BCS508</td>
+                            <td>--</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Semester-Wise Summary &amp; Timings</h2>
+            <ul>
+                <li><strong>2025 Scheme – III Semester (2:00 PM to 5:00 PM):</strong> Exams run from <strong>18 January 2027</strong> (<code>1BMAT**301</code>) to <strong>3 February 2027</strong> (<code>1B**305</code>).</li>
+                <li><strong>2022 Scheme – III Semester (9:30 AM to 12:30 PM):</strong> Exams run from <strong>4 January 2027</strong> (<code>B**301</code> / <code>BMAT301</code>) to <strong>19 January 2027</strong> (<code>B**306*</code>).</li>
+                <li><strong>2022 Scheme – IV Semester (9:30 AM to 12:30 PM):</strong> Exams run from <strong>5 January 2027</strong> (<code>B**401</code>) to <strong>28 January 2027</strong> (<code>BBOK407 / BBOC407</code>).</li>
+                <li><strong>2022 Scheme – V Semester (2:00 PM to 5:00 PM):</strong> Exams run from <strong>12 January 2027</strong> (<code>B**501</code>) to <strong>4 February 2027</strong> (<code>BESK508 / BCS508</code>).</li>
+                <li><strong>2022 Scheme – VI Semester (9:30 AM to 12:30 PM):</strong> Exams run from <strong>18 January 2027</strong> (<code>B**657*</code>) to <strong>3 February 2027</strong> (<code>B**654*</code>).</li>
+            </ul>
+
+            <h2>How to Prepare for VTU Dec 2026/Jan 2027 Exams</h2>
+            <ul>
+                <li>Download and practice <a href="/model-papers/2025-scheme" style="color: #2563eb; text-decoration: underline;">VTU 2025 Scheme Model Question Papers</a> and <a href="/model-papers/2022-scheme" style="color: #2563eb; text-decoration: underline;">VTU 2022 Scheme Model Question Papers</a>.</li>
+                <li>Review <a href="/previous-year-question-papers" style="color: #2563eb; text-decoration: underline;">VTU Previous Year Question Papers (PYQPs)</a> to spot frequently repeated module questions.</li>
+                <li>Use our <a href="/sgpa-calculator" style="color: #2563eb; text-decoration: underline;">VTU SGPA Calculator</a> to plan your target grades across core and elective subjects.</li>
+                <li>Verify your exact branch subject codes and exam session timing (9:30 AM vs 2:00 PM) on your hall ticket.</li>
+                <li>Bookmark our <a href="/student-tools/vtu-results" style="color: #2563eb; text-decoration: underline;">VTU Results</a> page for quick result updates after exams.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+
+            <h3>When do the VTU 3rd to 6th semester exams start?</h3>
+            <p>The exams begin on <strong>4 January 2027 (Monday)</strong> for 2022 Scheme 3rd semester, and on <strong>18 January 2027 (Monday)</strong> for 2025 Scheme 3rd semester.</p>
+
+            <h3>What are the exam timings for 2025 and 2022 Scheme?</h3>
+            <p>2022 Scheme III, IV, and VI semester exams are held in the morning session (<strong>9:30 AM to 12:30 PM</strong>), while 2025 Scheme III semester and 2022 Scheme V semester exams are held in the afternoon session (<strong>2:00 PM to 5:00 PM</strong>).</p>
+
+            <h3>What does ** mean in the VTU time table subject codes?</h3>
+            <p>The <code>**</code> placeholder stands for your engineering branch code (such as CS, EC, ME, EE, CV, IS, AI, etc.). Check your branch-specific code on your hall ticket or syllabus.</p>
+
+            <h3>Where can I check for any revisions to the VTU time table?</h3>
+            <p>Students should regularly check the official VTU website at <a href="https://vtu.ac.in" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: underline;">vtu.ac.in</a> and their college notice boards for any official updates or revisions.</p>
+
+            <div class="blog-important-link" style="margin: 20px 0; padding: 15px; background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; border-radius: 4px;">
+                <strong>Disclaimer:</strong> This schedule is based on the official VTU circular dated 30 November 2026. Always verify your subject codes and exam dates on <a href="https://vtu.ac.in" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: underline;">vtu.ac.in</a> and your admit card.
+            </div>
+        `
+    },
+    {
+        id: "28",
+        slug: "vtu-1st-2nd-sem-time-table-dec-2026-jan-2027",
+        title: "VTU 1st & 2nd Sem Time Table Dec 2026/Jan 2027 (2025 Scheme)",
+        description: "VTU has released the 1st & 2nd sem exam time table for the 2025 Scheme. Exams run 4 Jan to 28 Jan 2027. Check date-wise subjects and timings.",
+        date: "December 1, 2026",
+        readTime: "5 min read",
+        author: "vtuwise Team",
+        tag: "Exam Updates",
+        imageBg: "linear-gradient(135deg, #1e3a8a, #2563eb, #0d9488)",
+        content: `
+            <p><strong>Visvesvaraya Technological University (VTU), Belagavi</strong> has released the VTU time table for the <strong>1st and 2nd semester B.E./B.Tech.</strong> exams under the <strong>2025 Scheme (CBCS)</strong>. The December 2026/January 2027 exams begin on <strong>4 January 2027</strong> and end on <strong>28 January 2027</strong>. The circular is dated <strong>30 November 2026</strong> and signed by the Registrar (Evaluation).</p>
+
+            <p>Below you'll find the full date-wise schedule, subject codes, timings and preparation tips.</p>
+
+            <h2>VTU 1st &amp; 2nd Sem Time Table Dec 2026/Jan 2027: Highlights</h2>
+
+            <div class="table-container">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Detail</th>
+                            <th>Information</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>University</strong></td>
+                            <td>Visvesvaraya Technological University, Belagavi</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Scheme</strong></td>
+                            <td>2025 Scheme (CBCS)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Semesters</strong></td>
+                            <td>I &amp; II Sem B.E./B.Tech.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Exam session</strong></td>
+                            <td>December 2026 / January 2027</td>
+                        </tr>
+                        <tr>
+                            <td><strong>First exam</strong></td>
+                            <td>4 January 2027 (Monday)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Last exam</strong></td>
+                            <td>28 January 2027 (Thursday)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Timing</strong></td>
+                            <td>2:00 PM to 5:00 PM (2:00 PM to 3:00 PM for Communication Skills and Kannada)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Official website</strong></td>
+                            <td><a href="https://vtu.ac.in" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: underline;">vtu.ac.in</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>VTU 2025 Scheme Exam Dates: Complete Date-Wise Time Table</h2>
+
+            <div class="table-container">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Subject (Code)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>04-01-2027</td>
+                            <td>Monday</td>
+                            <td>2:00 – 5:00 PM</td>
+                            <td>Introduction to AI and Applications (BAIA103/203)</td>
+                        </tr>
+                        <tr>
+                            <td>06-01-2027</td>
+                            <td>Wednesday</td>
+                            <td>2:00 – 5:00 PM</td>
+                            <td>Python Programming (BPLC105B/205B) / Introduction to C Programming (BPLC105E/205E)</td>
+                        </tr>
+                        <tr>
+                            <td>08-01-2027</td>
+                            <td>Friday</td>
+                            <td>2:00 – 5:00 PM</td>
+                            <td>Physics group</td>
+                        </tr>
+                        <tr>
+                            <td>11-01-2027</td>
+                            <td>Monday</td>
+                            <td>2:00 – 5:00 PM</td>
+                            <td>Chemistry group</td>
+                        </tr>
+                        <tr>
+                            <td>13-01-2027</td>
+                            <td>Wednesday</td>
+                            <td>2:00 – 3:00 PM</td>
+                            <td>Communication Skills (BENG106/206)</td>
+                        </tr>
+                        <tr>
+                            <td>15-01-2027</td>
+                            <td>Friday</td>
+                            <td>2:00 – 3:00 PM</td>
+                            <td>Samskrutika Kannada (BKSK109/209) / Balake Kannada (BKBK109/209)</td>
+                        </tr>
+                        <tr>
+                            <td>20-01-2027</td>
+                            <td>Wednesday</td>
+                            <td>2:00 – 5:00 PM</td>
+                            <td>ESC group</td>
+                        </tr>
+                        <tr>
+                            <td>25-01-2027</td>
+                            <td>Monday</td>
+                            <td>2:00 – 5:00 PM</td>
+                            <td>Mathematics (stream-wise)</td>
+                        </tr>
+                        <tr>
+                            <td>28-01-2027</td>
+                            <td>Thursday</td>
+                            <td>2:00 – 5:00 PM</td>
+                            <td>Engineering Science / Programming group</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Physics Subjects (8 January 2027)</h3>
+            <ul>
+                <li>Physics for Sustainable Structural Systems (<strong>BPHYC102/202</strong>)</li>
+                <li>Physics of Materials (<strong>BPHYM102/202</strong>)</li>
+                <li>Quantum Physics and Electronics Sensors (<strong>BPHEC102/202</strong>)</li>
+                <li>Electrical Engineering Materials (<strong>BPHEE102/202</strong>)</li>
+                <li>Quantum Physics and Applications (<strong>BPHYS102/202</strong>)</li>
+            </ul>
+
+            <h3>Chemistry Subjects (11 January 2027)</h3>
+            <ul>
+                <li>Applied Chemistry for Sustainable Structural &amp; Material Design (<strong>BCHEC102/202</strong>)</li>
+                <li>Applied Chemistry for Advanced Metal Protection and Sustainable Energy Systems (<strong>BCHEM102/202</strong>)</li>
+                <li>Applied Chemistry for Emerging Electronics and Futuristic Devices (<strong>BCHEE102/202</strong>)</li>
+                <li>Applied Chemistry for Smart Systems (<strong>BCHES102/202</strong>)</li>
+            </ul>
+
+            <h3>ESC Subjects (20 January 2027)</h3>
+            <ul>
+                <li>Building Sciences &amp; Mechanics (<strong>BESC104A</strong>)</li>
+                <li>Introduction to Electrical Engineering (<strong>BESC104B</strong>)</li>
+                <li>Introduction to Electronics &amp; Communication Engineering (<strong>BESC104C</strong>)</li>
+                <li>Introduction to Mechanical Engineering (<strong>BESC104D</strong>)</li>
+                <li>Essentials of Information Technology (<strong>BESC104E</strong>)</li>
+            </ul>
+
+            <h3>Mathematics Subjects (25 January 2027)</h3>
+            <ul>
+                <li>Differential Calculus &amp; Linear Algebra, ME Stream (<strong>BMATM101</strong>)</li>
+                <li>Differential Calculus &amp; Linear Algebra, EEE Stream (<strong>BMATE101</strong>)</li>
+                <li>Differential Calculus &amp; Linear Algebra, CV Stream (<strong>BMATC101</strong>)</li>
+                <li>Calculus &amp; Linear Algebra, CSE Stream (<strong>BMATS101</strong>)</li>
+            </ul>
+
+            <h3>Engineering Science / Programming Subjects (28 January 2027)</h3>
+            <ul>
+                <li>Engineering Mechanics (<strong>BCIV105/205</strong>)</li>
+                <li>Basics of Electrical Engineering (<strong>BBEE105/205</strong>)</li>
+                <li>Fundamentals of Electronics &amp; Communication Engineering (<strong>BECE105/205</strong>)</li>
+                <li>Elements of Mechanical Engineering (<strong>BEME105/205</strong>)</li>
+                <li>Programming in C (<strong>BEIT105/205</strong>)</li>
+                <li>Elements of Biotechnology and Biomimetics (<strong>BEBT105/205</strong>)</li>
+                <li>Principles of Soil Science &amp; Agronomy (<strong>BSSA105/205</strong>)</li>
+                <li>Elements of Aeronautical Engineering (<strong>BEAE105/205</strong>)</li>
+                <li>Technology of Textile (<strong>BETX105/205</strong>)</li>
+                <li>Elements of Chemical Engineering (<strong>BECHE105/205</strong>)</li>
+                <li>Introduction to Planning (<strong>BCTP105</strong>)</li>
+            </ul>
+
+            <h2>Key Points About the VTU Dec 2026/Jan 2027 Time Table</h2>
+            <ul>
+                <li>Exams start on <strong>4 January 2027</strong>, so December is your main preparation window.</li>
+                <li>Gaps between papers are short, usually <strong>2 to 5 days</strong>.</li>
+                <li>Mathematics is on <strong>25 January 2027</strong>, near the end of the schedule.</li>
+                <li>Communication Skills and Kannada are <strong>1-hour papers</strong> (2:00 PM to 3:00 PM).</li>
+                <li>Subjects are grouped by branch and stream, so check only the code allotted to you.</li>
+            </ul>
+
+            <h2>How to Prepare for VTU 1st &amp; 2nd Sem Exams</h2>
+            <ul>
+                <li>Make a date-wise study plan and give tougher subjects like Maths, Physics and Chemistry more days.</li>
+                <li>Solve <a href="/model-papers/2025-scheme" style="color: #2563eb; text-decoration: underline;">VTU 2025 Scheme model question papers</a> and <a href="/previous-year-question-papers" style="color: #2563eb; text-decoration: underline;">VTU previous year question papers</a> to understand the exam pattern.</li>
+                <li>Cover all modules, since questions come from every module.</li>
+                <li>Revise formulas and derivations daily.</li>
+                <li>Practise Python/C programs on paper, because the exam is written.</li>
+                <li>Don't ignore the 1-hour papers, as they are easy to score in.</li>
+                <li>Carry your hall ticket and college ID, and reach the centre early. After exams, you can also track updates on our <a href="/student-tools/vtu-results" style="color: #2563eb; text-decoration: underline;">VTU Results</a> page.</li>
+            </ul>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+
+            <h3>When do the VTU 1st and 2nd semester exams start?</h3>
+            <p>They start on 4 January 2027 with Introduction to AI and Applications.</p>
+
+            <h3>When is the last VTU exam in the Dec 2026/Jan 2027 session?</h3>
+            <p>The last exams are on 28 January 2027 (Thursday).</p>
+
+            <h3>What is the exam timing?</h3>
+            <p>Most exams are from 2:00 PM to 5:00 PM. Communication Skills and Kannada are from 2:00 PM to 3:00 PM.</p>
+
+            <h3>Which scheme does this time table apply to?</h3>
+            <p>It applies to the 2025 Scheme (CBCS) for I &amp; II Semester B.E./B.Tech.</p>
+
+            <h3>When is the VTU Mathematics exam?</h3>
+            <p>Mathematics (stream-wise) is on 25 January 2027 (Monday).</p>
+
+            <h3>Where can I download the official VTU time table?</h3>
+            <p>Check the official VTU website, <a href="https://vtu.ac.in" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: underline;">vtu.ac.in</a>, for the original circular and any revisions.</p>
+
+            <h2>Conclusion</h2>
+
+            <p>The VTU 1st &amp; 2nd semester time table for December 2026/January 2027 is out, with exams from <strong>4 to 28 January 2027</strong>. Plan your revision around the gaps, practise previous papers and confirm any changes on the official site. Bookmark this page and share it with your classmates.</p>
+
+            <div class="blog-important-link" style="margin: 20px 0; padding: 15px; background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; border-radius: 4px;">
+                <strong>Disclaimer:</strong> This information is based on the VTU circular dated 30 November 2026. Always verify dates on <a href="https://vtu.ac.in" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: underline;">vtu.ac.in</a>.
+            </div>
+        `
+    },
+    {
         id: "27",
         slug: "is-30-november-last-date-for-vtu-internship-2026",
         title: "Is 30 November the Last Date for VTU Internship 2026?",
