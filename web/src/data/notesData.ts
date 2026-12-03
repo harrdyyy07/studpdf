@@ -28,7 +28,8 @@ export interface Cycle {
 export interface Scheme {
     name: string;
     slug: string;
-    cycles: Cycle[];
+    cycles?: Cycle[];
+    semesters?: Semester[];
 }
 
 export interface BranchData {
@@ -992,6 +993,68 @@ export const siteData: SiteData = {
     },
     cse: {
         title: "Computer Science & Engineering",
+        schemes: [
+            {
+                name: "2025 Scheme",
+                slug: "25-scheme",
+                semesters: [
+                    {
+                        sem: 3,
+                        subjects: [
+                            {
+                                name: "Probability, Distributions and Statistics",
+                                code: "1BMATCS301",
+                                credits: "4 CR",
+                                slug: "probability-distributions-and-statistics-1bmatcs301",
+                                modules: []
+                            },
+                            {
+                                name: "Object Oriented Programming with Java",
+                                code: "1BCS302",
+                                credits: "4 CR",
+                                slug: "object-oriented-programming-with-java-1bcs302",
+                                modules: []
+                            },
+                            {
+                                name: "Digital Design and Computer Organization",
+                                code: "1BCS303",
+                                credits: "4 CR",
+                                slug: "digital-design-and-computer-organization-1bcs303",
+                                modules: []
+                            },
+                            {
+                                name: "Operating Systems",
+                                code: "1BCS304",
+                                credits: "4 CR",
+                                slug: "operating-systems-1bcs304",
+                                modules: []
+                            },
+                            {
+                                name: "Data Structures and Applications",
+                                code: "1BCS305",
+                                credits: "3 CR",
+                                slug: "data-structures-and-applications-1bcs305",
+                                modules: []
+                            },
+                            {
+                                name: "Data Structures Laboratory",
+                                code: "1BCSL306",
+                                credits: "1 CR",
+                                slug: "data-structures-laboratory-1bcsl306",
+                                modules: []
+                            },
+                            {
+                                name: "Project Management with Git",
+                                code: "1BCSL307A",
+                                credits: "1 CR",
+                                slug: "project-management-with-git-1bcsl307a",
+                                modules: []
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
         semesters: [
             {
                 sem: 3,
@@ -2323,7 +2386,15 @@ export const siteData: SiteData = {
             {
                 sem: 3,
                 subjects: [
-                    { name: "Strength of Materials", code: "BCV301", credits: "4 CR", slug: "strength-of-materials-som-bcv301-vtu-notes", modules: [] },
+                    { name: "Strength of Materials", code: "BCV301", credits: "3 CR", slug: "strength-of-materials-som-bcv301-vtu-notes", modules: [
+                        {id: 1, name: "Complete Handwritten Notes", desc: "Strength of Materials bcv301 Complete Handwritten Notes", link:"https://drive.google.com/file/d/1mHmhsm4kikRyTim3AVs6aE-dFiRuCPjA/view?usp=drive_link", type:"notes"},
+                        {id: 2, name: "Complete Notes", desc: "Strength of Materials bcv301 Complete Notes", link:"https://drive.google.com/file/d/1IKyew8WJWnhFEjga_kAyPyt6YS98ltE_/view?usp=drive_link", type:"notes"},
+                        {id: 3, name: "Module-1 notes", desc: "Strength of Materials bcv301 Module-1 Handwritten Notes", link:"https://drive.google.com/file/d/1DYHrYnutK726NeDp4bHUTaf-Qjcp4RIv/view?usp=drive_link", type:"notes"},
+                        {id: 4, name: "Module-2 notes", desc: "Strength of Materials bcv301 Module-2 Handwritten Notes", link:"https://drive.google.com/file/d/1VUlVeHZpYVbYixrIPzFLiTbZW4C8Eh7R/view?usp=drive_link", type:"notes"},  
+                        {id: 5, name: "Module-3 notes", desc: "Strength of Materials bcv301 Module-3 Handwritten Notes", link:"https://drive.google.com/file/d/1BOYtDUr6ygW1oWtmz8cIKh3fF7gpGIog/view?usp=drive_link", type:"notes"}, 
+                        {id: 6, name: "Module-4 notes", desc: "Strength of Materials bcv301 Module-4 Handwritten Notes", link:"https://drive.google.com/file/d/1hRvagHkc_IBsBOLVkbvmErlTr0rw-r01/view?usp=drive_link", type:"notes"}, 
+                        {id: 7, name: "Module-5 notes", desc: "Strength of Materials bcv301 Module-5 Handwritten Notes", link:"https://drive.google.com/file/d/1uwsFTXZh2if8d_fh1sURDlhkDfqzpx7O/view?usp=drive_link", type:"notes"}
+                    ] },
                     { name: "Engineering Survey", code: "BCV302", credits: "4 CR", slug: "engineering-survey-es-bcv302-vtu-notes", modules: [] },
                     { name: "Engineering Geology", code: "BCV303", credits: "4 CR", slug: "engineering-geology-eg-bcv303-vtu-notes", modules: [] },
                     { name: "Water Supply and Waste water Engineering", code: "BCV304", credits: "4 CR", slug: "water-supply-and-waste-water-engineering-wswwe-bcv304-vtu-notes", modules: [] },

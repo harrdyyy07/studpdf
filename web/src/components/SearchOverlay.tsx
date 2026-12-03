@@ -102,16 +102,29 @@ const SearchOverlay: React.FC<SearchOverlayProps> = ({ isOpen, onClose }) => {
                 });
             }
 
-            // Search in schemes and cycles
+            // Search in schemes, cycles, and scheme semesters
             if (branch.schemes) {
                 branch.schemes.forEach(scheme => {
-                    scheme.cycles.forEach(cycle => {
+                    scheme.cycles?.forEach(cycle => {
                         cycle.subjects.forEach(subject => {
                             if (subject.name.toLowerCase().includes(lowerQuery) || subject.code.toLowerCase().includes(lowerQuery)) {
                                 searchResults.push({
                                     title: subject.name,
                                     subtitle: `${branch.title} • ${scheme.name} • ${cycle.name}`,
                                     link: `/${branchSlug}/${scheme.slug}/${cycle.slug}/${subject.slug}`,
+                                    type: 'subject',
+                                    code: subject.code
+                                });
+                            }
+                        });
+                    });
+                    scheme.semesters?.forEach(sem => {
+                        sem.subjects.forEach(subject => {
+                            if (subject.name.toLowerCase().includes(lowerQuery) || subject.code.toLowerCase().includes(lowerQuery)) {
+                                searchResults.push({
+                                    title: subject.name,
+                                    subtitle: `${branch.title} • ${scheme.name} • Sem ${sem.sem}`,
+                                    link: `/${branchSlug}/${scheme.slug}/${sem.sem}/${subject.slug}`,
                                     type: 'subject',
                                     code: subject.code
                                 });

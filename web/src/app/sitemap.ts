@@ -200,10 +200,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }
     }
 
-    // 3. First Year Schemes
+    // 3. Scheme-based Cycles & Semesters
     if (branchData.schemes) {
       for (const scheme of branchData.schemes) {
-        // Scheme level (e.g., /firstyear/25-scheme)
+        // Scheme level (e.g., /firstyear/25-scheme, /cse/25-scheme)
         urls.push({
           url: `${baseUrl}/${branchKey}/${scheme.slug}`,
           lastModified: defaultLastMod,
@@ -211,23 +211,47 @@ export default function sitemap(): MetadataRoute.Sitemap {
           priority: 0.8,
         });
         
-        for (const cycle of scheme.cycles) {
-          // Cycle level (e.g., /firstyear/25-scheme/p-cycle)
-          urls.push({
-            url: `${baseUrl}/${branchKey}/${scheme.slug}/${cycle.slug}`,
-            lastModified: defaultLastMod,
-            changeFrequency: 'weekly',
-            priority: 0.8,
-          });
-
-          for (const subject of cycle.subjects) {
-            // Subject level (e.g., /firstyear/25-scheme/p-cycle/calculus-...)
+        if (scheme.cycles) {
+          for (const cycle of scheme.cycles) {
+            // Cycle level (e.g., /firstyear/25-scheme/p-cycle)
             urls.push({
-              url: `${baseUrl}/${branchKey}/${scheme.slug}/${cycle.slug}/${subject.slug}`,
+              url: `${baseUrl}/${branchKey}/${scheme.slug}/${cycle.slug}`,
               lastModified: defaultLastMod,
-              changeFrequency: 'monthly',
-              priority: 0.7,
+              changeFrequency: 'weekly',
+              priority: 0.8,
             });
+
+            for (const subject of cycle.subjects) {
+              // Subject level (e.g., /firstyear/25-scheme/p-cycle/calculus-...)
+              urls.push({
+                url: `${baseUrl}/${branchKey}/${scheme.slug}/${cycle.slug}/${subject.slug}`,
+                lastModified: defaultLastMod,
+                changeFrequency: 'monthly',
+                priority: 0.7,
+              });
+            }
+          }
+        }
+
+        if (scheme.semesters) {
+          for (const sem of scheme.semesters) {
+            // Scheme Semester level (e.g., /cse/25-scheme/3)
+            urls.push({
+              url: `${baseUrl}/${branchKey}/${scheme.slug}/${sem.sem}`,
+              lastModified: defaultLastMod,
+              changeFrequency: 'weekly',
+              priority: 0.8,
+            });
+
+            for (const subject of sem.subjects) {
+              // Scheme Subject level (e.g., /cse/25-scheme/3/operating-systems-1bcs304)
+              urls.push({
+                url: `${baseUrl}/${branchKey}/${scheme.slug}/${sem.sem}/${subject.slug}`,
+                lastModified: defaultLastMod,
+                changeFrequency: 'monthly',
+                priority: 0.7,
+              });
+            }
           }
         }
       }

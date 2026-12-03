@@ -45,40 +45,61 @@ export default async function BranchPage({ params }: { params: Promise<{ branch:
             <Breadcrumbs items={breadcrumbs} />
             <h1 className="section-title text-left border-l-8 border-primary pl-6 mb-12">{data.title}</h1>
             
-            {data.semesters && (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {data.semesters.map((sem) => (
-                        <BranchCard 
-                            key={sem.sem}
-                            title={`Semester ${sem.sem}`}
-                            slug={`/${branch}/${sem.sem}`}
-                            badge="Notes"
-                            bg={semColors[sem.sem] || 'var(--primary)'}
-                            thumbText={sem.sem.toString()}
-                        />
+            {data.schemes && (
+                <div className="flex flex-col gap-12 mb-12">
+                    {data.schemes.map((scheme) => (
+                        <div key={scheme.slug}>
+                            <h2 className="text-2xl font-bold mb-8 text-left border-l-4 border-primary pl-4">{scheme.name}</h2>
+                            {scheme.cycles && (
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                    {scheme.cycles.map((cycle, idx) => (
+                                        <BranchCard 
+                                            key={cycle.slug}
+                                            title={cycle.name}
+                                            slug={`/${branch}/${scheme.slug}/${cycle.slug}`}
+                                            badge="Cycle"
+                                            bg={idx % 2 === 0 ? 'var(--s1-bg)' : 'var(--s2-bg)'}
+                                            thumbText={cycle.name.charAt(0)}
+                                        />
+                                    ))}
+                                </div>
+                            )}
+                            {scheme.semesters && (
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                    {scheme.semesters.map((sem) => (
+                                        <BranchCard 
+                                            key={`${scheme.slug}-${sem.sem}`}
+                                            title={`Semester ${sem.sem}`}
+                                            slug={`/${branch}/${scheme.slug}/${sem.sem}`}
+                                            badge={scheme.name}
+                                            bg={semColors[sem.sem] || 'var(--primary)'}
+                                            thumbText={sem.sem.toString()}
+                                        />
+                                    ))}
+                                </div>
+                            )}
+                        </div>
                     ))}
                 </div>
             )}
 
-            {data.schemes && (
-                <div className="flex flex-col gap-12 mt-12">
-                    {data.schemes.map((scheme) => (
-                        <div key={scheme.slug}>
-                            <h2 className="text-2xl font-bold mb-8 text-left border-l-4 border-primary pl-4">{scheme.name}</h2>
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                                {scheme.cycles.map((cycle, idx) => (
-                                    <BranchCard 
-                                        key={cycle.slug}
-                                        title={cycle.name}
-                                        slug={`/${branch}/${scheme.slug}/${cycle.slug}`}
-                                        badge="Cycle"
-                                        bg={idx % 2 === 0 ? 'var(--s1-bg)' : 'var(--s2-bg)'}
-                                        thumbText={cycle.name.charAt(0)}
-                                    />
-                                ))}
-                            </div>
-                        </div>
-                    ))}
+            {data.semesters && (
+                <div>
+                    {data.schemes && (
+                        <h2 className="text-2xl font-bold mb-8 text-left border-l-4 border-primary pl-4">2022 Scheme</h2>
+                    )}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {data.semesters.map((sem) => (
+                            <BranchCard 
+                                key={sem.sem}
+                                title={`Semester ${sem.sem}`}
+                                slug={`/${branch}/${sem.sem}`}
+                                badge="Notes"
+                                bg={semColors[sem.sem] || 'var(--primary)'}
+                                thumbText={sem.sem.toString()}
+                            />
+                        ))}
+                    </div>
                 </div>
             )}
 

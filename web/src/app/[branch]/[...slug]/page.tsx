@@ -64,7 +64,21 @@ export async function generateMetadata({ params }: { params: Promise<{ branch: s
             }
         } else {
             const scheme = branchData.schemes?.find((s) => s.slug === slug[0]);
-            const cycle = scheme?.cycles.find((c) => c.slug === slug[1]);
+            if (scheme && /^\d+$/.test(slug[1])) {
+                const semNum = parseInt(slug[1]);
+                const semester = scheme.semesters?.find((s) => s.sem === semNum);
+                if (semester) {
+                    const blog = getSemesterBlog(branch, branchData.title, semNum, semester.subjects);
+                    const title = `${scheme.name} Semester ${semNum} ${branch.toUpperCase()} VTU Notes & Question Papers | VTUwise`;
+                    return {
+                        title,
+                        description: blog.description,
+                        alternates: { canonical },
+                        openGraph: { title, description: blog.description }
+                    };
+                }
+            }
+            const cycle = scheme?.cycles?.find((c) => c.slug === slug[1]);
             if (cycle) {
                 const blog = getCycleBlog(branch, branchData.title, scheme?.name || slug[0], cycle.name, cycle.subjects);
                 return { 
@@ -77,11 +91,12 @@ export async function generateMetadata({ params }: { params: Promise<{ branch: s
         }
     }
 
-    // Case 3: First Year Subject Detail
+    // Case 3: Scheme Subject Detail (Cycle or Semester)
     if (slug.length === 3) {
         const scheme = branchData.schemes?.find((s) => s.slug === slug[0]);
-        const cycle = scheme?.cycles.find((c) => c.slug === slug[1]);
-        const subject = cycle?.subjects.find((s) => s.slug === slug[2]);
+        const subject = /^\d+$/.test(slug[1])
+            ? scheme?.semesters?.find((s) => s.sem === parseInt(slug[1]))?.subjects.find((s) => s.slug === slug[2])
+            : scheme?.cycles?.find((c) => c.slug === slug[1])?.subjects.find((s) => s.slug === slug[2]);
         if (subject) {
             const cleanCode = subject.code.trim();
             const schemeLabel = getSchemeLabel(slug[0], cleanCode);
@@ -149,16 +164,56 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
             );
         } else {
             const scheme = branchData.schemes?.find((s) => s.slug === slug[0]);
-            const cycle = scheme?.cycles.find((c) => c.slug === slug[1]);
+            if (scheme && /^\d+$/.test(slug[1])) {
+                const semNum = parseInt(slug[1]);
+                const semester = scheme.semesters?.find((s) => s.sem === semNum);
+                if (!semester) notFound();
+                return <SemesterView branch={branch} branchTitle={branchData.title} semester={semester} scheme={scheme} />;
+            }
+            const cycle = scheme?.cycles?.find((c) => c.slug === slug[1]);
             if (!cycle) notFound();
             return <CycleView branch={branch} branchTitle={branchData.title} scheme={slug[0]} cycle={cycle} />;
         }
     }
 
-    // Case 3: First Year Subject Detail
+    // Case 3: Scheme Subject Detail (Cycle or Semester)
     if (slug.length === 3) {
         const scheme = branchData.schemes?.find((s) => s.slug === slug[0]);
-        const cycle = scheme?.cycles.find((c) => c.slug === slug[1]);
+        if (!scheme) notFound();
+
+        if (/^\d+$/.test(slug[1])) {
+            const semNum = parseInt(slug[1]);
+            const semester = scheme.semesters?.find((s) => s.sem === semNum);
+            const subjects = semester?.subjects || [];
+            const currentIndex = subjects.findIndex((s) => s.slug === slug[2]);
+            if (currentIndex === -1) notFound();
+            const subject = subjects[currentIndex];
+
+            let prevSubject: Subject | null = null;
+            let nextSubject: Subject | null = null;
+            if (subjects.length > 1) {
+                const prevIndex = (currentIndex - 1 + subjects.length) % subjects.length;
+                const nextIndex = (currentIndex + 1) % subjects.length;
+                prevSubject = subjects[prevIndex];
+                nextSubject = subjects[nextIndex];
+            }
+
+            return (
+                <SubjectView 
+                    branch={branch} 
+                    branchTitle={branchData.title} 
+                    sem={semNum} 
+                    schemeSlug={scheme.slug}
+                    subject={subject}
+                    prevSubject={prevSubject}
+                    nextSubject={nextSubject}
+                    currentIndex={currentIndex}
+                    totalSubjects={subjects.length}
+                />
+            );
+        }
+
+        const cycle = scheme.cycles?.find((c) => c.slug === slug[1]);
         const subjects = cycle?.subjects || [];
         const currentIndex = subjects.findIndex((s) => s.slug === slug[2]);
         if (currentIndex === -1) notFound();
@@ -191,24 +246,48 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
     notFound();
 }
 
-function SemesterView({ branch, branchTitle, semester }: { branch: string, branchTitle: string, semester: Semester }) {
+function SemesterView({ branch, branchTitle, semester, scheme }: { branch: string, branchTitle: string, semester: Semester, scheme?: Scheme }) {
+    const basePath = scheme ? `/${branch}/${scheme.slug}/${semester.sem}` : `/${branch}/${semester.sem}`;
     const breadcrumbs = [
         { label: branch.toUpperCase(), href: `/${branch}` },
-        { label: `Sem ${semester.sem}`, href: `/${branch}/${semester.sem}` }
+        ...(scheme ? [{ label: scheme.name, href: `/${branch}/${scheme.slug}` }] : []),
+        { label: `Sem ${semester.sem}`, href: basePath }
     ];
+
+    const matchingNewSchemes = !scheme
+        ? siteData[branch]?.schemes?.filter((s) => s.semesters?.some((sem) => sem.sem === semester.sem)) || []
+        : [];
 
     const blog = getSemesterBlog(branch, branchTitle, semester.sem, semester.subjects);
 
     return (
         <div className="container py-8">
             <Breadcrumbs items={breadcrumbs} />
-            <h1 className="section-title text-left border-l-8 border-primary pl-6 mb-12">Semester {semester.sem} <span className="opacity-30">/ {branch.toUpperCase()}</span></h1>
+            <h1 className="section-title text-left border-l-8 border-primary pl-6 mb-8">
+                Semester {semester.sem}{' '}
+                <span className="opacity-30">/ {branch.toUpperCase()}{scheme ? ` • ${scheme.name}` : ''}</span>
+            </h1>
+
+            {matchingNewSchemes.length > 0 && (
+                <div className="mb-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-primary/30 bg-primary/5 px-6 py-4">
+                    <div className="text-sm md:text-base font-medium text-text">
+                        Looking for <span className="font-bold">{matchingNewSchemes[0].name}</span> Semester {semester.sem} ({branch.toUpperCase()}) notes?
+                    </div>
+                    <Link
+                        href={`/${branch}/${matchingNewSchemes[0].slug}/${semester.sem}`}
+                        className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-white transition hover:opacity-90"
+                    >
+                        Switch to {matchingNewSchemes[0].name} →
+                    </Link>
+                </div>
+            )}
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {semester.subjects.map((subject, idx) => (
                     <BranchCard 
                         key={subject.code}
                         title={subject.name}
-                        slug={`/${branch}/${semester.sem}/${subject.slug}`}
+                        slug={`${basePath}/${subject.slug}`}
                         badge={subject.code}
                         bg={subjectColors[idx % subjectColors.length]}
                         thumbText={subject.code}
@@ -279,7 +358,7 @@ function SchemeView({ branch, scheme }: { branch: string, scheme: Scheme }) {
             <Breadcrumbs items={breadcrumbs} />
             <h1 className="section-title text-left border-l-8 border-primary pl-6 mb-12">{scheme.name} <span className="opacity-30">/ {branch.toUpperCase()}</span></h1>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {scheme.cycles.map((cycle, idx) => (
+                {scheme.cycles?.map((cycle, idx) => (
                     <BranchCard
                         key={cycle.slug}
                         title={cycle.name}
@@ -287,6 +366,16 @@ function SchemeView({ branch, scheme }: { branch: string, scheme: Scheme }) {
                         badge={`${cycle.subjects.length} Subjects`}
                         bg={subjectColors[idx % subjectColors.length]}
                         thumbText={cycle.name}
+                    />
+                ))}
+                {scheme.semesters?.map((sem, idx) => (
+                    <BranchCard
+                        key={sem.sem}
+                        title={`Semester ${sem.sem}`}
+                        slug={`/${branch}/${scheme.slug}/${sem.sem}`}
+                        badge={`${sem.subjects.length} Subjects`}
+                        bg={subjectColors[idx % subjectColors.length]}
+                        thumbText={sem.sem.toString()}
                     />
                 ))}
             </div>
@@ -390,10 +479,17 @@ export async function generateStaticParams() {
         
         if (data.schemes) {
             data.schemes.forEach(scheme => {
-                scheme.cycles.forEach(cycle => {
+                params.push({ branch, slug: [scheme.slug] });
+                scheme.cycles?.forEach(cycle => {
                     params.push({ branch, slug: [scheme.slug, cycle.slug] });
                     cycle.subjects.forEach(subject => {
                         params.push({ branch, slug: [scheme.slug, cycle.slug, subject.slug] });
+                    });
+                });
+                scheme.semesters?.forEach(sem => {
+                    params.push({ branch, slug: [scheme.slug, sem.sem.toString()] });
+                    sem.subjects.forEach(subject => {
+                        params.push({ branch, slug: [scheme.slug, sem.sem.toString(), subject.slug] });
                     });
                 });
             });

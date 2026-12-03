@@ -13,6 +13,7 @@ interface SubjectViewProps {
     sem: number | string;
     subject: Subject;
     cycle?: string;
+    schemeSlug?: string;
     prevSubject?: Subject | null;
     nextSubject?: Subject | null;
     currentIndex?: number;
@@ -57,6 +58,7 @@ const SubjectView: React.FC<SubjectViewProps> = ({
     sem, 
     subject, 
     cycle,
+    schemeSlug,
     prevSubject: initialPrevSubject,
     nextSubject: initialNextSubject,
     currentIndex: initialCurrentIndex,
@@ -74,8 +76,12 @@ const SubjectView: React.FC<SubjectViewProps> = ({
             let subjectsList: Subject[] = [];
             if (cycle && branchData.schemes) {
                 const scheme = branchData.schemes.find(s => s.slug === String(sem));
-                const cycleObj = scheme?.cycles.find(c => c.slug === cycle);
+                const cycleObj = scheme?.cycles?.find(c => c.slug === cycle);
                 if (cycleObj) subjectsList = cycleObj.subjects;
+            } else if (schemeSlug && branchData.schemes) {
+                const scheme = branchData.schemes.find(s => s.slug === schemeSlug);
+                const semObj = scheme?.semesters?.find(s => s.sem === Number(sem));
+                if (semObj) subjectsList = semObj.subjects;
             } else if (branchData.semesters) {
                 const semObj = branchData.semesters.find(s => s.sem === Number(sem));
                 if (semObj) subjectsList = semObj.subjects;
@@ -96,9 +102,10 @@ const SubjectView: React.FC<SubjectViewProps> = ({
     }
 
     const isCycle = Boolean(cycle);
+    const baseSemPath = schemeSlug ? `/${branch}/${schemeSlug}/${sem}` : `/${branch}/${sem}`;
     const semesterHref = isCycle
         ? `/${branch}/${sem}/${cycle}`
-        : `/${branch}/${sem}`;
+        : baseSemPath;
     const semesterLabel = isCycle
         ? `${cycle?.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}`
         : (isNaN(Number(sem)) ? String(sem) : `Semester ${sem}`);
@@ -106,13 +113,13 @@ const SubjectView: React.FC<SubjectViewProps> = ({
     const prevHref = computedPrevSubject 
         ? (isCycle 
             ? `/${branch}/${sem}/${cycle}/${computedPrevSubject.slug}` 
-            : `/${branch}/${sem}/${computedPrevSubject.slug}`) 
+            : `${baseSemPath}/${computedPrevSubject.slug}`) 
         : undefined;
 
     const nextHref = computedNextSubject 
         ? (isCycle 
             ? `/${branch}/${sem}/${cycle}/${computedNextSubject.slug}` 
-            : `/${branch}/${sem}/${computedNextSubject.slug}`) 
+            : `${baseSemPath}/${computedNextSubject.slug}`) 
         : undefined;
 
     const availableTypes = Array.from(new Set(subject.modules.map(mod => mod.type)));
@@ -165,22 +172,27 @@ const SubjectView: React.FC<SubjectViewProps> = ({
                 { label: String(sem).replace(/-/g, ' ').toUpperCase(), href: `/${branch}` },
                 { label: cycle.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), href: `/${branch}/${sem}/${cycle}` }
               ]
-            : [
-                { label: isNaN(Number(sem)) ? String(sem) : `Sem ${sem}`, href: `/${branch}/${sem}` }
-              ]
+            : schemeSlug
+                ? [
+                    { label: schemeSlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), href: `/${branch}/${schemeSlug}` },
+                    { label: `Sem ${sem}`, href: `/${branch}/${schemeSlug}/${sem}` }
+                  ]
+                : [
+                    { label: isNaN(Number(sem)) ? String(sem) : `Sem ${sem}`, href: `/${branch}/${sem}` }
+                  ]
         ),
         { 
             label: subject.name, 
             href: cycle 
                 ? `/${branch}/${sem}/${cycle}/${subject.slug}` 
-                : `/${branch}/${sem}/${subject.slug}` 
+                : `${baseSemPath}/${subject.slug}` 
         }
     ];
 
     const cleanCode = subject.code.trim();
-    const schemeLabel = String(sem).includes('25') || /^1B/i.test(cleanCode)
+    const schemeLabel = (schemeSlug || String(sem)).includes('25') || /^1B/i.test(cleanCode)
         ? '2025 Scheme'
-        : String(sem).includes('22') || /^(B|22)/i.test(cleanCode)
+        : (schemeSlug || String(sem)).includes('22') || /^(B|22)/i.test(cleanCode)
             ? '2022 Scheme'
             : 'VTU Scheme';
 
