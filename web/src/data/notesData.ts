@@ -1006,14 +1006,58 @@ export const siteData: SiteData = {
                                 code: "1BMATCS301",
                                 credits: "4 CR",
                                 slug: "probability-distributions-and-statistics-1bmatcs301",
-                                modules: []
+                                modules: [
+                                    {
+                                        id: 1,
+                                        name: "Complete Notes",
+                                        desc: "1bmatcs302 Complete notes",
+                                        link: "https://drive.google.com/file/d/1x-L0ANDcXlaxX8fkErpLkgRw4jG6Sm62/view?usp=drive_link",
+                                        type: "notes"
+                                    },
+                                ]
                             },
                             {
                                 name: "Object Oriented Programming with Java",
                                 code: "1BCS302",
                                 credits: "4 CR",
                                 slug: "object-oriented-programming-with-java-1bcs302",
-                                modules: []
+                                modules: [
+                                    {
+                                        id: 1,
+                                        name: "Module-1",
+                                        desc: "1bcs302 module 1 notes",
+                                        link: "https://drive.google.com/file/d/1nS0oL7oj-Fhf1RkRlkeOOJ5x6mB7mo_c/view?usp=drive_link",
+                                        type: "notes"
+                                    },
+                                    {
+                                        id: 2,
+                                        name: "Module-2",
+                                        desc: "1bcs302 module 2 notes",
+                                        link: "https://drive.google.com/file/d/1cH2yQpd6tI38EP9IK2MVn4gt_LyYcXSa/view?usp=drive_link",
+                                        type: "notes"
+                                    },
+                                    {
+                                        id: 3,
+                                        name: "Module-3",
+                                        desc: "1bcs302 module 3 notes",
+                                        link: "https://drive.google.com/file/d/1fWoZaEX8ILcoUJwTzzyjxvIW0iQmfvLe/view?usp=drive_link",
+                                        type: "notes"
+                                    },
+                                    {
+                                        id: 4,
+                                        name: "Module-4",
+                                        desc: "1bcs302 module 4 notes",
+                                        link: "https://drive.google.com/file/d/1WPBg6kP1wkNyKhzPDO0cP7OhX7CTKAzN/view?usp=drive_link",
+                                        type: "notes"
+                                    },
+                                    {
+                                        id: 5,
+                                        name: "Module-5",
+                                        desc: "1bcs302 module 5 notes",
+                                        link: "https://drive.google.com/file/d/1UJWHyyPIN0JmZ0cMsUz5Xk0Ee32pu9vJ/view?usp=drive_link",
+                                        type: "notes"
+                                    }
+                                ]
                             },
                             {
                                 name: "Digital Design and Computer Organization",
