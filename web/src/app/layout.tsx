@@ -77,7 +77,6 @@ export default function RootLayout({
           }}
         />
         <meta name="theme-color" content="#4F46E5" />
-        <meta name="monetag" content="f742637c8e38e1b97a1d2a49930d2b82" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -101,18 +100,6 @@ export default function RootLayout({
           async
           src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"
           custom-element="amp-auto-ads"
-          strategy="afterInteractive"
-        />
-        {/* Yandex Autoplacement 19658567 */}
-        <Script
-          async
-          src="https://yandex.ru/ads/system/context.js"
-          strategy="afterInteractive"
-        />
-        <Script
-          async
-          data-page-id="19658567"
-          src="https://yandex.ru/ads/system/ap-loader.js"
           strategy="afterInteractive"
         />
         <Script id="microsoft-clarity" strategy="lazyOnload">
