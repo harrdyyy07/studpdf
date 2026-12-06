@@ -66,38 +66,80 @@ export const siteData: SiteData = {
                                         type: "notes"
                                     },
                                     {
-                                        id: 1,
+                                        id: 2,
                                         name: "Module-1: Calculus ",
                                         desc: "1bmats101 module 1 notes",
                                         link: "https://drive.google.com/file/d/19gjY3FqIAn58vYPxQufAyqJ3-wgj4ovy/view?usp=drive_link",
                                         type: "notes"
                                     },
                                     {
-                                        id: 2,
+                                        id: 3,
+                                        name: "Module-1: Handwritten Notes-1",
+                                        desc: "1bmats101 module 1 Handwritten Notes-1",
+                                        link: "https://drive.google.com/file/d/18oIWZclVBogSu5dZqFTnu-8s_BQXswrN/view?usp=drive_link",
+                                        type: "notes"
+                                    },
+                                    {
+                                        id: 4,
+                                        name: "Module-1: Handwritten Notes-2",
+                                        desc: "1bmats101 module 1 Handwritten Notes-2",
+                                        link: "https://drive.google.com/file/d/1-cYuNHp6KIdJv9p6BXAp5ogMK5Y07mEn/view?usp=drive_link",
+                                        type: "notes"
+                                    },
+                                    {
+                                        id: 5,
                                         name: "Module-2:  Power series Expansions, indeterminate forms and multivariable calculus ",
                                         desc: "1bmats101 module 2 notes",
                                         link: "https://drive.google.com/file/d/1zy9MBQonnEUxihUBehq6X24NBOFyPc96/view?usp=drive_link",
                                         type: "notes"
                                     },
                                     {
-                                        id: 3,
+                                        id: 6,
+                                        name: "Module-2: Handwritten Notes",
+                                        desc: "1bmats101 module 2 Handwritten Notes",
+                                        link: "https://drive.google.com/file/d/1gJd7NIke2oRBE2w0aG4L42jrzX6cq9ZH/view?usp=drive_link",
+                                        type: "notes"
+                                    },
+                                    {
+                                        id: 7,
                                         name: "Module-3:  Ordinary Differential Equations (ODE) of first order and first degree and nonlinear ODE ",
                                         desc: "1bmats101 module 3 notes",
                                         link: "https://drive.google.com/file/d/1VVtFcdZGgJFMYWwdpLRfhGrdq0gWoGLm/view?usp=drive_link",
                                         type: "notes"
                                     },
                                     {
-                                        id: 4,
+                                        id: 8,
+                                        name: "Module-3: Handwritten Notes",
+                                        desc: "1bmats101 module 3 Handwritten Notes",
+                                        link: "https://drive.google.com/file/d/1dARvFYcv9Zm51pOmxj9_gmd6mPqC8BPW/view?usp=drive_link",
+                                        type: "notes"
+                                    },
+                                    {
+                                        id: 8,
                                         name: "Module-4:  Ordinary differential equations of higher Order  ",
                                         desc: "1bmats101 module 4 notes",
                                         link: "https://drive.google.com/file/d/1sUe7PzgQzU58tszx5gtiZcnjrn0hW5yW/view?usp=drive_link",
                                         type: "notes"
                                     },
                                     {
-                                        id: 5,
+                                        id: 9,
+                                        name: "Module-4: Handwritten Notes",
+                                        desc: "1bmats101 module 4 Handwritten Notes",
+                                        link: "https://drive.google.com/file/d/1_ZzvK1MEuYe0Tsz5ZGP5E2B7UZ2iuf6h/view?usp=drive_link",
+                                        type: "notes"
+                                    },
+                                    {
+                                        id: 10,
                                         name: "Module-5:  Linear Algebra ",
                                         desc: "1bmats101 module 5 notes",
                                         link: "https://drive.google.com/file/d/178hkdgzwxr8FChct-VoHSxZWznyCCkYv/view?usp=drive_link",
+                                        type: "notes"
+                                    },
+                                    {
+                                        id: 11,
+                                        name: "Module-5: Handwritten Notes",
+                                        desc: "1bmats101 module 5 Handwritten Notes",
+                                        link: "https://drive.google.com/file/d/1CENbFVvMxHc0wfNT2jK3Bddg6EI3Ddzj/view?usp=drive_link",
                                         type: "notes"
                                     }
 
