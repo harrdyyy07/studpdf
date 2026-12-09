@@ -6,6 +6,7 @@ import { Subject, siteData } from '@/data/notesData';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { getSubjectBlog } from '@/data/subjectBlogsData';
 import SubjectNavigation from '@/components/SubjectNavigation';
+import StudyGreeting from '@/components/StudyGreeting';
 
 interface SubjectViewProps {
     branch: string;
@@ -237,6 +238,8 @@ const SubjectView: React.FC<SubjectViewProps> = ({
                     </button>
                 ))}
             </div>
+
+            <StudyGreeting className="mt-2 mb-5" />
 
             <div className="module-grid">
                 {filteredModules.map((mod, idx) => (

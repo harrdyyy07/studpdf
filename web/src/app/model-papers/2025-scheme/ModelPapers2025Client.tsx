@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import StudyGreeting from '@/components/StudyGreeting';
 import Container from '@/components/ui/Container';
 import { modelPapers2025Data, ModelPaperItem } from '@/data/modelPapersData';
 
@@ -297,6 +298,8 @@ const ModelPapers2025Client = () => {
                         </div>
                     )}
                 </div>
+
+                <StudyGreeting className="mb-5" />
 
                 {/* Results Grid */}
                 {filteredPapers.length === 0 ? (

@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { DM_Sans, Marck_Script } from "next/font/google";
+import { DM_Sans, Marck_Script, Newsreader } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -22,6 +22,13 @@ const marckScript = Marck_Script({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-marck-script",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -63,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${marckScript.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${dmSans.variable} ${marckScript.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.png" />
         <link rel="manifest" href="/manifest.json" />

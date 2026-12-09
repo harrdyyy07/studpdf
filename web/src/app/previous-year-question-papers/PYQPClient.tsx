@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Container from '@/components/ui/Container';
+import StudyGreeting from '@/components/StudyGreeting';
 
 interface PaperBundle {
     label: string;
@@ -418,6 +419,8 @@ const PYQPClient = () => {
                             </button>
                         )}
                     </div>
+
+                    <StudyGreeting className="mb-5" />
 
                     {/* Branch Accordion Cards */}
                     {filteredBranches.length > 0 ? (

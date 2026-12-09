@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import StudyGreeting from '@/components/StudyGreeting';
 import Container from '@/components/ui/Container';
 import Section from '@/components/ui/Section';
 import Reveal from '@/components/ui/Reveal';
@@ -39,6 +40,7 @@ export default function ModelPapersPage() {
             {/* Select Scheme Section */}
             <Section className="py-8 md:py-12">
                 <Container>
+                    <StudyGreeting className="mb-5" />
                     <Reveal delay={100}>
                         <SchemeSelector />
                     </Reveal>
