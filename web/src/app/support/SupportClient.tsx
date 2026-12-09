@@ -204,7 +204,7 @@ const SupportClient: React.FC = () => {
 
                 :global([data-theme='dark']) .support-page,
                 :global(.dark) .support-page {
-                    background: #0b0f19;
+                    background: #000000;
                     color: #f8fafc;
                 }
 
@@ -314,10 +314,10 @@ const SupportClient: React.FC = () => {
 
                 :global([data-theme='dark']) .support-card,
                 :global(.dark) .support-card {
-                    background: #111827;
-                    border-color: #1f2937;
-                    box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.55),
-                                0 0 0 1px rgba(255, 255, 255, 0.03);
+                    background: #0a0a0a;
+                    border-color: #1f1f1f;
+                    box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.75),
+                                0 0 0 1px rgba(255, 255, 255, 0.04);
                 }
 
                 .support-card-icon {

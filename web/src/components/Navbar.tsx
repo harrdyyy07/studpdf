@@ -2,8 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import SearchOverlay from './SearchOverlay';
+
+const SearchOverlay = dynamic(() => import('./SearchOverlay'), { ssr: false });
 
 const Navbar = () => {
     const pathname = usePathname();
@@ -20,7 +22,7 @@ const Navbar = () => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 20);
         };
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('scroll', handleScroll, { passive: true });
         
         const savedTheme = localStorage.getItem('theme') || 'light';
         setTheme(savedTheme);
@@ -75,7 +77,7 @@ const Navbar = () => {
             {showTopBar && (
                 <div className="top-bar" id="announcement-bar">
                     <span style={{ fontWeight: 600, letterSpacing: '0.5px' }}>
-                        📢 VTU Semester Results & SGPA/CGPA Calculators Updated — <Link href="/student-tools/vtu-results" style={{ color: '#fbbf24', textDecoration: 'underline', fontWeight: 800, marginLeft: '4px' }}>Check Yours Now ➔</Link>
+                        📄 VTU Model Question Papers (2022 &amp; 2025 Scheme) Available — <Link href="/model-papers" style={{ color: '#fef08a', textDecoration: 'underline', fontWeight: 800, marginLeft: '4px' }}>Explore Now ➔</Link>
                     </span>
                     <button className="top-bar-close" onClick={closeTopBar} aria-label="Close Announcement">&times;</button>
                 </div>
@@ -111,7 +113,19 @@ const Navbar = () => {
                         <li><Link href="/blog" className={pathname?.startsWith('/blog') ? 'active' : ''} onClick={() => setIsMenuOpen(false)}>Blog</Link></li>
                         
                         <li className={`dropdown ${isMobileCalcOpen ? 'mobile-open' : ''}`}>
-                            <span className={`dropdown-toggle ${pathname?.startsWith('/sgpa') || pathname?.startsWith('/cgpa') ? 'active' : ''}`} onClick={() => setIsMobileCalcOpen(!isMobileCalcOpen)}>
+                            <span
+                                role="button"
+                                tabIndex={0}
+                                aria-expanded={isMobileCalcOpen}
+                                className={`dropdown-toggle ${pathname?.startsWith('/sgpa') || pathname?.startsWith('/cgpa') ? 'active' : ''}`}
+                                onClick={() => setIsMobileCalcOpen(!isMobileCalcOpen)}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        setIsMobileCalcOpen(!isMobileCalcOpen);
+                                    }
+                                }}
+                            >
                                 Calculator
                                 <svg className="dropdown-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                     <polyline points="6 9 12 15 18 9"></polyline>
@@ -125,7 +139,19 @@ const Navbar = () => {
                         </li>
 
                         <li className={`dropdown ${isMobileToolsOpen ? 'mobile-open' : ''}`}>
-                            <span className={`dropdown-toggle ${pathname?.startsWith('/student-tools') && !pathname?.includes('vtu-results') ? 'active' : ''}`} onClick={() => setIsMobileToolsOpen(!isMobileToolsOpen)}>
+                            <span
+                                role="button"
+                                tabIndex={0}
+                                aria-expanded={isMobileToolsOpen}
+                                className={`dropdown-toggle ${pathname?.startsWith('/student-tools') && !pathname?.includes('vtu-results') ? 'active' : ''}`}
+                                onClick={() => setIsMobileToolsOpen(!isMobileToolsOpen)}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        setIsMobileToolsOpen(!isMobileToolsOpen);
+                                    }
+                                }}
+                            >
                                 Tools
                                 <svg className="dropdown-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                     <polyline points="6 9 12 15 18 9"></polyline>
@@ -146,7 +172,19 @@ const Navbar = () => {
                         <li><Link href="/student-tools/vtu-results" className={pathname === '/student-tools/vtu-results' ? 'active' : ''} onClick={() => setIsMenuOpen(false)}>Results</Link></li>
                         <li><a href="https://vtu.ac.in/en/category/examination/" target="_blank" rel="noopener noreferrer">Academics</a></li>
                         <li className={`dropdown ${isMobileLegalOpen ? 'mobile-open' : ''}`}>
-                            <span className={`dropdown-toggle ${pathname?.startsWith('/legal') ? 'active' : ''}`} onClick={() => setIsMobileLegalOpen(!isMobileLegalOpen)}>
+                            <span
+                                role="button"
+                                tabIndex={0}
+                                aria-expanded={isMobileLegalOpen}
+                                className={`dropdown-toggle ${pathname?.startsWith('/legal') ? 'active' : ''}`}
+                                onClick={() => setIsMobileLegalOpen(!isMobileLegalOpen)}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        setIsMobileLegalOpen(!isMobileLegalOpen);
+                                    }
+                                }}
+                            >
                                 Legal
                                 <svg className="dropdown-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                                     <polyline points="6 9 12 15 18 9"></polyline>
@@ -220,7 +258,7 @@ const Navbar = () => {
                 </div>
             </div>
             {isMenuOpen && <div className="mobile-overlay active" onClick={toggleMenu}></div>}
-            <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+            {isSearchOpen && <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />}
         </nav>
     );
 };

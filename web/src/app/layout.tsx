@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { DM_Sans, Marck_Script } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -9,6 +10,20 @@ import WhatsAppPopup from "@/components/WhatsAppPopup";
 import WhatsAppFloating from "@/components/WhatsAppFloating";
 import SupportPopup from "@/components/SupportPopup";
 import AdSenseSideRails from "@/components/AdSenseSideRails";
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "700", "800", "900"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const marckScript = Marck_Script({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-marck-script",
+  display: "swap",
+});
 
   
 export const metadata: Metadata = {
@@ -48,11 +63,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${dmSans.variable} ${marckScript.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;0,9..40,900&family=Inter:wght@100..900&family=Marck+Script&display=swap" rel="stylesheet" />
         <link rel="icon" href="/favicon.png" />
         <link rel="manifest" href="/manifest.json" />
         <script
@@ -81,49 +93,8 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="VTUwise" />
-        <Script id="google-tag-manager" strategy="afterInteractive">
-          {`
-            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-PFXKL7BH');
-          `}
-        </Script>
-        <Script 
-          async 
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5780720681894064" 
-          crossOrigin="anonymous" 
-          strategy="afterInteractive"
-        />
-        <Script
-          async
-          src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"
-          custom-element="amp-auto-ads"
-          strategy="afterInteractive"
-        />
-        <Script id="microsoft-clarity" strategy="lazyOnload">
-          {`
-            (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "uu18fl0e9s");
-          `}
-        </Script>
-        <Script id="register-sw" strategy="afterInteractive">
-          {`
-            if ('serviceWorker' in navigator) {
-              window.addEventListener('load', function() {
-                navigator.serviceWorker.register('/sw.js').catch(function(err) {
-                  console.log('ServiceWorker registration failed:', err);
-                });
-              });
-            }
-          `}
-        </Script>
       </head>
-      <body>
+      <body className={dmSans.className}>
         {/* AMP Auto Ads */}
         {React.createElement('amp-auto-ads', {
           type: 'adsense',
@@ -145,6 +116,45 @@ export default function RootLayout({
         <WhatsAppFloating />
         <SupportPopup />
         <Footer />
+        <Script id="google-tag-manager" strategy="lazyOnload">
+          {`
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-PFXKL7BH');
+          `}
+        </Script>
+        <Script 
+          async 
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5780720681894064" 
+          crossOrigin="anonymous" 
+          strategy="lazyOnload"
+        />
+        <Script
+          async
+          src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"
+          custom-element="amp-auto-ads"
+          strategy="lazyOnload"
+        />
+        <Script id="microsoft-clarity" strategy="lazyOnload">
+          {`
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "uu18fl0e9s");
+          `}
+        </Script>
+        <Script id="register-sw" strategy="lazyOnload">
+          {`
+            if ('serviceWorker' in navigator) {
+              navigator.serviceWorker.register('/sw.js').catch(function(err) {
+                console.log('ServiceWorker registration failed:', err);
+              });
+            }
+          `}
+        </Script>
       </body>
     </html>
   );

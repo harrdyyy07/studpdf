@@ -441,6 +441,8 @@ const HeroSlider = () => {
                                 onTouchStart={handleTouchStart}
                                 onTouchEnd={handleTouchEnd}
                                 role={!slide.isInstall ? 'link' : undefined}
+                                aria-label={!slide.isInstall ? slide.title : undefined}
+                                aria-hidden={index !== currentSlide}
                                 tabIndex={index === currentSlide && !slide.isInstall ? 0 : -1}
                                 onKeyDown={(e) => {
                                     if (e.key === 'Enter' && !slide.isInstall && slide.btnLink) {
@@ -471,6 +473,7 @@ const HeroSlider = () => {
                                                     className={`btn-download-slider btn-install-pwa ${installStatus === 'installed' || isInstalled ? 'installed' : ''}`}
                                                     onClick={handleInstall}
                                                     disabled={installStatus === 'installing' || installStatus === 'installed' || isInstalled}
+                                                    tabIndex={index === currentSlide ? 0 : -1}
                                                     aria-label="Install VTUwise app"
                                                 >
                                                     <span className="btn-install-icon">

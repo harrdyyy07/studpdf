@@ -11,7 +11,7 @@ const Footer = () => {
             setIsVisible(window.scrollY > 300);
         };
 
-        window.addEventListener('scroll', toggleVisibility);
+        window.addEventListener('scroll', toggleVisibility, { passive: true });
         return () => window.removeEventListener('scroll', toggleVisibility);
     }, []);
 
@@ -44,7 +44,7 @@ const Footer = () => {
                 </div>
                 
                 <div className="footer-column footer-dropdown">
-                    <h4 className="footer-dropdown-toggle">POLICY DETAILS <i>▾</i></h4>
+                    <h3 className="footer-dropdown-toggle">POLICY DETAILS <i>▾</i></h3>
                     <ul className="footer-links footer-dropdown-menu">
                         <li><Link href="/legal/about">About</Link></li>
                         <li><Link href="/legal/terms">Terms and Conditions</Link></li>
@@ -57,7 +57,7 @@ const Footer = () => {
                 </div>
 
                 <div className="footer-column footer-dropdown">
-                    <h4 className="footer-dropdown-toggle">UNIVERSITY LINKS <i>▾</i></h4>
+                    <h3 className="footer-dropdown-toggle">UNIVERSITY LINKS <i>▾</i></h3>
                     <ul className="footer-links footer-dropdown-menu">
                         <li><a href="https://vtu.ac.in/academic-calendar/" target="_blank" rel="noopener noreferrer">Academic Calendar</a></li>
                         <li><a href="https://results.vtu.ac.in/" target="_blank" rel="noopener noreferrer">VTU Result</a></li>
