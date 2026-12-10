@@ -28,6 +28,7 @@ const pyqpData: BranchGroup[] = [
         badgeBg: "bg-violet-100 dark:bg-violet-950/70 border-violet-200 dark:border-violet-800",
         badgeText: "text-violet-700 dark:text-violet-300",
         papers: [
+            { label: "JUNE 2026", link: "https://epcet.edu.in/wp-content/uploads/2026/11/AIML-AD-QP-2026.zip" },
             { label: "JAN 2025", link: "https://epcet.edu.in/wp-content/uploads/2025/06/AI-DS-JAN-2025.zip" }
         ]
     },
@@ -38,6 +39,7 @@ const pyqpData: BranchGroup[] = [
         badgeBg: "bg-indigo-100 dark:bg-indigo-950/70 border-indigo-200 dark:border-indigo-800",
         badgeText: "text-indigo-700 dark:text-indigo-300",
         papers: [
+            { label: "JUNE 2026", link: "https://epcet.edu.in/wp-content/uploads/2026/11/CSE-ISE-QP-2026.zip" },
             { label: "JULY 2025", link: "https://epcet.edu.in/wp-content/uploads/2025/09/CS-JULY-2025.zip" },
             { label: "JAN 2025", link: "https://epcet.edu.in/wp-content/uploads/2025/06/CSE-IS-JAN-2025.zip" },
             { label: "JULY 2024", link: "https://epcet.edu.in/wp-content/uploads/2024/11/CS-JULY-2024.zip" },
@@ -55,6 +57,7 @@ const pyqpData: BranchGroup[] = [
         badgeBg: "bg-sky-100 dark:bg-sky-950/70 border-sky-200 dark:border-sky-800",
         badgeText: "text-sky-700 dark:text-sky-300",
         papers: [
+            { label: "JUNE 2026", link: "https://epcet.edu.in/wp-content/uploads/2026/11/ECE-QP-2026.zip" },
             { label: "JULY 2025", link: "https://epcet.edu.in/wp-content/uploads/2025/09/ECE-July-2025.zip" },
             { label: "JAN 2025", link: "https://epcet.edu.in/wp-content/uploads/2025/06/ECE-JAN-2025.zip" },
             { label: "JULY 2024", link: "https://epcet.edu.in/wp-content/uploads/2024/11/ECE-JULY-2024.zip" },
@@ -72,6 +75,7 @@ const pyqpData: BranchGroup[] = [
         badgeBg: "bg-amber-100 dark:bg-amber-950/70 border-amber-200 dark:border-amber-800",
         badgeText: "text-amber-700 dark:text-amber-300",
         papers: [
+            { label: "JUNE 2026", link: "https://epcet.edu.in/wp-content/uploads/2026/11/ME-QP-2026.zip" },
             { label: "JULY 2025", link: "https://epcet.edu.in/wp-content/uploads/2025/09/ME-JULY-2025.zip" },
             { label: "JAN 2025", link: "https://epcet.edu.in/wp-content/uploads/2025/06/ME-JAN-2025.zip" },
             { label: "JULY 2024", link: "https://epcet.edu.in/wp-content/uploads/2024/11/MECH-JULY-2024.zip" },
@@ -89,6 +93,7 @@ const pyqpData: BranchGroup[] = [
         badgeBg: "bg-emerald-100 dark:bg-emerald-950/70 border-emerald-200 dark:border-emerald-800",
         badgeText: "text-emerald-700 dark:text-emerald-300",
         papers: [
+            { label: "JUNE 2026", link: "https://epcet.edu.in/wp-content/uploads/2026/11/CV-QP-2026.zip" },
             { label: "JULY 2025", link: "https://epcet.edu.in/wp-content/uploads/2025/09/Civil-July-2025.zip" },
             { label: "JAN 2025", link: "https://epcet.edu.in/wp-content/uploads/2025/06/CIVIL-JAN-2025.zip" },
             { label: "JULY 2024", link: "https://epcet.edu.in/wp-content/uploads/2024/11/CIVIL-JULY-2024.zip" },
@@ -106,6 +111,7 @@ const pyqpData: BranchGroup[] = [
         badgeBg: "bg-rose-100 dark:bg-rose-950/70 border-rose-200 dark:border-rose-800",
         badgeText: "text-rose-700 dark:text-rose-300",
         papers: [
+            { label: "JUNE 2026", link: "https://epcet.edu.in/wp-content/uploads/2026/11/1ST-YEAR-QP-2026.zip" },
             { label: "JULY 2025", link: "https://epcet.edu.in/wp-content/uploads/2025/09/FIRST-YEAR-QUESTION-PAPER-July-2025.zip" },
             { label: "JAN 2025", link: "https://epcet.edu.in/wp-content/uploads/2025/06/FIRST-YEAR-JAN-2025.zip" },
             { label: "JULY 2024", link: "https://epcet.edu.in/wp-content/uploads/2024/11/FIRST-YR-JULY-2024.zip" },
@@ -115,14 +121,12 @@ const pyqpData: BranchGroup[] = [
     }
 ];
 
-const YEAR_FILTERS = ['ALL', '2025', '2024', '2023', '2022'] as const;
+const YEAR_FILTERS = ['ALL', '2026', '2025', '2024', '2023', '2022'] as const;
 
 const PYQPClient = () => {
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedYear, setSelectedYear] = useState<string>('ALL');
-    const [expandedBranches, setExpandedBranches] = useState<string[]>([
-        'Computer Science and Engineering'
-    ]);
+    const [expandedBranches, setExpandedBranches] = useState<string[]>([]);
 
     const totalBundlesAll = useMemo(
         () => pyqpData.reduce((sum, b) => sum + b.papers.length, 0),
@@ -248,7 +252,7 @@ const PYQPClient = () => {
                             </div>
                             <div className="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm">
                                 <div className="text-base sm:text-lg font-black text-white">
-                                    2022–2025
+                                    2022–2026
                                 </div>
                                 <div className="text-xs text-slate-400">Exam Sessions</div>
                             </div>
@@ -314,7 +318,7 @@ const PYQPClient = () => {
                         </div>
                         <input
                             type="text"
-                            placeholder="Search branch or session (e.g. Computer Science, JULY 2025, First Year)..."
+                            placeholder="Search branch or session (e.g. Computer Science, JUNE 2026, First Year)..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             autoComplete="off"
@@ -490,7 +494,7 @@ const PYQPClient = () => {
                                         {isOpen && (
                                             <div className="pyqp-paper-grid">
                                                 {branch.papers.map((paper) => {
-                                                    const isLatest2025 = paper.label.includes('2025');
+                                                    const isLatest2026 = paper.label.includes('2026');
                                                     return (
                                                         <a
                                                             key={paper.link}
@@ -503,9 +507,9 @@ const PYQPClient = () => {
                                                                 <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-200/70 dark:bg-slate-700/80 text-slate-600 dark:text-slate-300">
                                                                     ZIP
                                                                 </span>
-                                                                {isLatest2025 && (
+                                                                {isLatest2026 && (
                                                                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
-                                                                        2025
+                                                                        2026
                                                                     </span>
                                                                 )}
                                                             </div>
