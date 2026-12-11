@@ -2015,10 +2015,19 @@ export const siteData: SiteData = {
                     ]},
                     {name:"Computer Networks and Protocols", code: "BEC702", credits: "3 CR", slug: "computer-networks-and-protocols-cnp-bec702-vtu-notes", modules: [
                         { id: 1, name: "Module-1 Notes", desc: "Computer Networks and Protocols-BEC702 Module-1 Notes", link: "https://drive.google.com/file/d/11UvpMnSMLXb9g1whG6rxkZhq4klp_XC1/view?usp=drive_link", type: "notes" },
-                        { id: 2, name: "Module-2 Notes", desc: "Computer Networks and Protocols-BEC702 Module-2 Notes", link: "https://drive.google.com/file/d/17HuYRq9C-dwnelne4WHq25yv6C9sayqt/view?usp=drive_link", type: "notes" },
-                        { id: 3, name: "Module-3 Notes", desc: "Computer Networks and Protocols-BEC702 Module-3 Notes", link: "https://drive.google.com/file/d/13jg70DD1dnwBhKFah5xHFDvAxz0in9Bw/view?usp=drive_link", type: "notes" },
-                        { id: 4, name: "Module-4 Notes", desc: "Computer Networks and Protocols-BEC702 Module-4 Notes", link: "https://drive.google.com/file/d/1WffObmmJLr3MAVPBLrbMsoFAG5-7KZWe/view?usp=drive_link", type: "notes" },
-                        { id: 5, name: "Module-5 Notes", desc: "Computer Networks and Protocols-BEC702 Module-5 Notes", link: "https://drive.google.com/file/d/18yU86vx3cTVFdwWBIdWd2_QcHiNQaT93/view?usp=drive_link", type: "notes" }
+                        { id: 2, name: "Module-1 Notes-2", desc: "Computer Networks and Protocols-BEC702 Module-1 Notes-2", link: "https://drive.google.com/file/d/1OBe5Ic5Wif-52249uiFgKPSHckQPmrjZ/view?usp=drive_link", type: "notes" },     
+                        { id: 3, name: "Module-2 Notes", desc: "Computer Networks and Protocols-BEC702 Module-2 Notes", link: "https://drive.google.com/file/d/17HuYRq9C-dwnelne4WHq25yv6C9sayqt/view?usp=drive_link", type: "notes" },
+                        { id: 4, name: "Module-2 Notes-2", desc: "Computer Networks and Protocols-BEC702 Module-2 Notes-2", link: "https://drive.google.com/file/d/1BD6QFtfPmCndTRkMKq9n7l6m1g0Ftemx/view?usp=drive_link", type: "notes" },     
+                        { id: 5, name: "Module-3 Notes", desc: "Computer Networks and Protocols-BEC702 Module-3 Notes", link: "https://drive.google.com/file/d/13jg70DD1dnwBhKFah5xHFDvAxz0in9Bw/view?usp=drive_link", type: "notes" }     ,
+                        { id: 6, name: "Module-3 Notes-2", desc: "Computer Networks and Protocols-BEC702 Module-3 Notes-2", link: "https://drive.google.com/file/d/1J8cXQdx24EUMUswtpUdSsNY3GV9FDr8l/view?usp=drive_link", type: "notes" },          
+                        { id: 7, name: "Module-4 Notes", desc: "Computer Networks and Protocols-BEC702 Module-4 Notes", link: "https://drive.google.com/file/d/1WffObmmJLr3MAVPBLrbMsoFAG5-7KZWe/view?usp=drive_link", type: "notes" },
+                        { id: 8, name: "Module-4 Notes-2", desc: "Computer Networks and Protocols-BEC702 Module-4 Notes-2", link: "https://drive.google.com/file/d/139XQGg-WeP2Q1K2chGoAywx4fftUYS4J/view?usp=drive_link", type: "notes" },     
+                        { id: 9, name: "Module-5 Notes", desc: "Computer Networks and Protocols-BEC702 Module-5 Notes", link: "https://drive.google.com/file/d/18yU86vx3cTVFdwWBIdWd2_QcHiNQaT93/view?usp=drive_link", type: "notes" },
+                        { id: 10, name: "Module-5 Notes-2", desc: "Computer Networks and Protocols-BEC702 Module-5 Notes-2", link: "https://drive.google.com/file/d/1OY3jjVF10Mmsfj1VgGOSp9kJZAHQuP7K/view?usp=drive_link", type: "notes" },
+                        { id: 11, name: "Scheme of Evaluation-bec702", desc: "Computer Networks and Protocols-BEC702 Scheme of Evaluation", link: "https://drive.google.com/file/d/1UMKYIfr8QT09UAICXfJ0F3txlqgYkeVJ/view?usp=drive_link", type: "Scheme of Evaluation" },
+                        { id: 12, name: "Question Bank", desc: "Computer Networks and Protocols-BEC702 Question Bank", link: "https://drive.google.com/file/d/1WMNB-XArJPedov5WTKbCfnXEbWeMpUGa/view?usp=drive_link", type: "Question Bank" },
+                        { id: 13, name: "Solved Question paper", desc: "Computer Networks and Protocols-BEC702 Solved Question paper", link: "https://drive.google.com/file/d/121hZTRuNypZdiBEdDEQj2-jchE8MNu0w/view?usp=drive_link", type: "Solved Question paper" }   
+
                     ]},
                     {name:"Wireless Communication Systems", code: "BEC703", credits: "3 CR", slug: "wireless-communication-systems-wcs-bec703-vtu-notes", modules: [
                         { id: 1, name: "Module-1 Notes", desc: "Wireless Communication Systems-BEC703 Module-1 Notes", link: "https://drive.google.com/file/d/1dJZpHM4ggpduV0Ubk9kgAMbRNECn0xBF/view?usp=drive_link", type: "notes" },
