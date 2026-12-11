@@ -2,11 +2,25 @@ import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { blogPosts } from '@/data/blogData';
+import {
+    buildMetadata,
+    buildCollectionPageJsonLd,
+    buildBreadcrumbJsonLd,
+} from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
     title: 'VTU Blog & Updates - Tips, Rules & Study Guides | VTUwise',
-    description: 'Read the latest VTU blog posts, study tips, 2022 scheme passing rules, and exam preparation strategies designed exclusively for engineering students.',
-};
+    description:
+        'Read the latest VTU blog posts, study tips, 2022 & 2025 scheme passing rules, and exam preparation strategies designed exclusively for engineering students.',
+    path: '/blog',
+    keywords: [
+        'VTU blog',
+        'VTU updates',
+        'VTU passing rules',
+        'VTU exam tips',
+        'VTU study guides',
+    ],
+});
 
 const tagEmoji: Record<string, string> = {
     'Career Guidance': '🎓',
@@ -30,9 +44,25 @@ const tagColor: Record<string, string> = {
 
 export default function BlogIndex() {
     const [featured, ...rest] = blogPosts;
+    const jsonLd = [
+        buildCollectionPageJsonLd({
+            name: 'VTU Blog & Updates',
+            description:
+                'VTU study tips, passing rules, exam updates, and career guidance for engineering students.',
+            path: '/blog',
+        }),
+        buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Blog', path: '/blog' },
+        ]),
+    ];
 
     return (
         <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             <div className="blog-page">
 
                 {/* ── Hero ─────────────────────────────────────── */}

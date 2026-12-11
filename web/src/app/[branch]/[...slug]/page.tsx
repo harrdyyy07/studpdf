@@ -6,6 +6,10 @@ import BranchCard from '@/components/BranchCard';
 import SubjectView from '@/components/SubjectView';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { getSubjectBlog, getSemesterBlog, getCycleBlog } from '@/data/subjectBlogsData';
+import {
+    buildLearningResourceJsonLd,
+    buildBreadcrumbJsonLd,
+} from '@/lib/seo';
 
 const subjectColors = [
     'var(--s1-bg)', 'var(--s2-bg)', 'var(--s3-bg)', 'var(--s4-bg)',
@@ -150,17 +154,39 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
                 nextSubject = subjects[nextIndex];
             }
 
+            const subjectJsonLd = [
+                buildLearningResourceJsonLd({
+                    name: `${subject.name} (${subject.code.trim()}) Notes & Question Papers`,
+                    description: `Download VTU ${branchData.title} Semester ${semNum} module-wise PDF notes, model papers, and PYQs for ${subject.name} (${subject.code.trim()}).`,
+                    path: `/${branch}/${semNum}/${subject.slug}`,
+                    courseCode: subject.code.trim(),
+                    educationalLevel: `Semester ${semNum}`,
+                }),
+                buildBreadcrumbJsonLd([
+                    { name: 'Home', path: '/' },
+                    { name: branch.toUpperCase(), path: `/${branch}` },
+                    { name: `Sem ${semNum}`, path: `/${branch}/${semNum}` },
+                    { name: subject.name, path: `/${branch}/${semNum}/${subject.slug}` },
+                ]),
+            ];
+
             return (
-                <SubjectView 
-                    branch={branch} 
-                    branchTitle={branchData.title} 
-                    sem={semNum} 
-                    subject={subject}
-                    prevSubject={prevSubject}
-                    nextSubject={nextSubject}
-                    currentIndex={currentIndex}
-                    totalSubjects={subjects.length}
-                />
+                <>
+                    <script
+                        type="application/ld+json"
+                        dangerouslySetInnerHTML={{ __html: JSON.stringify(subjectJsonLd) }}
+                    />
+                    <SubjectView 
+                        branch={branch} 
+                        branchTitle={branchData.title} 
+                        sem={semNum} 
+                        subject={subject}
+                        prevSubject={prevSubject}
+                        nextSubject={nextSubject}
+                        currentIndex={currentIndex}
+                        totalSubjects={subjects.length}
+                    />
+                </>
             );
         } else {
             const scheme = branchData.schemes?.find((s) => s.slug === slug[0]);
@@ -198,18 +224,41 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
                 nextSubject = subjects[nextIndex];
             }
 
+            const subjectJsonLd = [
+                buildLearningResourceJsonLd({
+                    name: `${subject.name} (${subject.code.trim()}) ${scheme.name} Notes & Question Papers`,
+                    description: `Download VTU ${branchData.title} ${scheme.name} Semester ${semNum} module-wise PDF notes, model papers, and PYQs for ${subject.name} (${subject.code.trim()}).`,
+                    path: `/${branch}/${scheme.slug}/${semNum}/${subject.slug}`,
+                    courseCode: subject.code.trim(),
+                    educationalLevel: `${scheme.name} - Semester ${semNum}`,
+                }),
+                buildBreadcrumbJsonLd([
+                    { name: 'Home', path: '/' },
+                    { name: branch.toUpperCase(), path: `/${branch}` },
+                    { name: scheme.name, path: `/${branch}/${scheme.slug}` },
+                    { name: `Sem ${semNum}`, path: `/${branch}/${scheme.slug}/${semNum}` },
+                    { name: subject.name, path: `/${branch}/${scheme.slug}/${semNum}/${subject.slug}` },
+                ]),
+            ];
+
             return (
-                <SubjectView 
-                    branch={branch} 
-                    branchTitle={branchData.title} 
-                    sem={semNum} 
-                    schemeSlug={scheme.slug}
-                    subject={subject}
-                    prevSubject={prevSubject}
-                    nextSubject={nextSubject}
-                    currentIndex={currentIndex}
-                    totalSubjects={subjects.length}
-                />
+                <>
+                    <script
+                        type="application/ld+json"
+                        dangerouslySetInnerHTML={{ __html: JSON.stringify(subjectJsonLd) }}
+                    />
+                    <SubjectView 
+                        branch={branch} 
+                        branchTitle={branchData.title} 
+                        sem={semNum} 
+                        schemeSlug={scheme.slug}
+                        subject={subject}
+                        prevSubject={prevSubject}
+                        nextSubject={nextSubject}
+                        currentIndex={currentIndex}
+                        totalSubjects={subjects.length}
+                    />
+                </>
             );
         }
 
@@ -228,18 +277,41 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
             nextSubject = subjects[nextIndex];
         }
 
+        const subjectJsonLd = [
+            buildLearningResourceJsonLd({
+                name: `${subject.name} (${subject.code.trim()}) ${scheme.name} Notes & Question Papers`,
+                description: `Download VTU ${branchData.title} ${scheme.name} ${cycle?.name || slug[1]} module-wise PDF notes, model papers, and PYQs for ${subject.name} (${subject.code.trim()}).`,
+                path: `/${branch}/${slug[0]}/${slug[1]}/${subject.slug}`,
+                courseCode: subject.code.trim(),
+                educationalLevel: `${scheme.name} - ${cycle?.name || slug[1]}`,
+            }),
+            buildBreadcrumbJsonLd([
+                { name: 'Home', path: '/' },
+                { name: branch.toUpperCase(), path: `/${branch}` },
+                { name: scheme.name, path: `/${branch}/${slug[0]}` },
+                { name: cycle?.name || slug[1], path: `/${branch}/${slug[0]}/${slug[1]}` },
+                { name: subject.name, path: `/${branch}/${slug[0]}/${slug[1]}/${subject.slug}` },
+            ]),
+        ];
+
         return (
-            <SubjectView 
-                branch={branch} 
-                branchTitle={branchData.title} 
-                sem={slug[0]} 
-                subject={subject} 
-                cycle={slug[1]}
-                prevSubject={prevSubject}
-                nextSubject={nextSubject}
-                currentIndex={currentIndex}
-                totalSubjects={subjects.length}
-            />
+            <>
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(subjectJsonLd) }}
+                />
+                <SubjectView 
+                    branch={branch} 
+                    branchTitle={branchData.title} 
+                    sem={slug[0]} 
+                    subject={subject} 
+                    cycle={slug[1]}
+                    prevSubject={prevSubject}
+                    nextSubject={nextSubject}
+                    currentIndex={currentIndex}
+                    totalSubjects={subjects.length}
+                />
+            </>
         );
     }
 

@@ -3,19 +3,22 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { blogPosts } from '@/data/blogData';
+import {
+    buildMetadata,
+    buildBlogPostingJsonLd,
+    buildBreadcrumbJsonLd,
+} from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
     const post = blogPosts.find((p) => p.slug === slug);
     if (!post) return { title: 'Not Found | VTUwise' };
-    return {
+    return buildMetadata({
         title: `${post.title} | VTUwise Blog`,
         description: post.description,
-        alternates: {
-            canonical: `/blog/${slug}`,
-        },
-        openGraph: { title: post.title, description: post.description, type: 'article' }
-    };
+        path: `/blog/${slug}`,
+        type: 'article',
+    });
 }
 
 const tagColor: Record<string, string> = {
@@ -45,9 +48,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
     const accent = tagColor[post.tag] ?? '#4f46e5';
     const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 2);
+    const jsonLd = [
+        buildBlogPostingJsonLd({
+            title: post.title,
+            description: post.description,
+            path: `/blog/${slug}`,
+            datePublished: post.date,
+            author: post.author,
+        }),
+        buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Blog', path: '/blog' },
+            { name: post.title, path: `/blog/${slug}` },
+        ]),
+    ];
 
     return (
         <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             <div className="post-page">
 
                 {/* ── Hero ──────────────────────────────────────── */}

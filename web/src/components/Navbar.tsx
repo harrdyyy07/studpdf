@@ -110,6 +110,7 @@ const Navbar = () => {
                     <ul className="nav-links">
                         <li><Link href="/" className={pathname === '/' ? 'active' : ''} onClick={() => setIsMenuOpen(false)}>Home</Link></li>
                         <li><Link href="/model-papers" className={pathname?.startsWith('/model-papers') ? 'active' : ''} onClick={() => setIsMenuOpen(false)}>Model Papers</Link></li>
+                        <li><Link href="/previous-year-question-papers" className={pathname?.startsWith('/previous-year-question-papers') ? 'active' : ''} onClick={() => setIsMenuOpen(false)}>PYQPs</Link></li>
                         <li><Link href="/blog" className={pathname?.startsWith('/blog') ? 'active' : ''} onClick={() => setIsMenuOpen(false)}>Blog</Link></li>
                         
                         <li className={`dropdown ${isMobileCalcOpen ? 'mobile-open' : ''}`}>

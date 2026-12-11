@@ -6,6 +6,11 @@ import { Metadata } from 'next';
 import BranchCard from '@/components/BranchCard';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { getBranchBlog } from '@/data/subjectBlogsData';
+import {
+    buildMetadata,
+    buildCollectionPageJsonLd,
+    buildBreadcrumbJsonLd,
+} from '@/lib/seo';
 
 const semColors: { [key: number]: string } = {
     1: 'var(--s1-bg)', 2: 'var(--s2-bg)', 3: 'var(--s3-bg)', 4: 'var(--s4-bg)',
@@ -19,11 +24,11 @@ export async function generateMetadata({ params }: { params: Promise<{ branch: s
     if (!data) return { title: 'Not Found | VTUwise' };
     
     const blog = getBranchBlog(branch, data.title, data.semesters, data.schemes);
-    return {
+    return buildMetadata({
         title: blog.title,
         description: blog.description,
-        openGraph: { title: blog.title, description: blog.description }
-    };
+        path: `/${branch}`,
+    });
 }
 
 export default async function BranchPage({ params }: { params: Promise<{ branch: string }> }) {
@@ -40,8 +45,24 @@ export default async function BranchPage({ params }: { params: Promise<{ branch:
         { label: branch.toUpperCase(), href: `/${branch}` }
     ];
 
+    const pageJsonLd = [
+        buildCollectionPageJsonLd({
+            name: `${data.title} VTU Notes & Question Papers`,
+            description: blog?.description || `VTU notes and question papers for ${data.title}.`,
+            path: `/${branch}`,
+        }),
+        buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: branch.toUpperCase(), path: `/${branch}` },
+        ]),
+    ];
+
     return (
         <div className="container py-8">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd) }}
+            />
             <Breadcrumbs items={breadcrumbs} />
             <h1 className="section-title text-left border-l-8 border-primary pl-6 mb-12">{data.title}</h1>
             
