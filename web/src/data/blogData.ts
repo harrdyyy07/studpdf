@@ -13,6 +13,93 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
     {
+        id: "30",
+        slug: "vtu-8th-semester-internship-registration-2026-2027-2022-scheme",
+        title: "VTU 8th Semester Internship Registration 2026–27: Dates, Portal & Guidelines (2022 Scheme)",
+        description: "Visvesvaraya Technological University (VTU) has released the official circular for 8th Semester (Even Semester) Internship Registration for 2022 Scheme final-year students. Check dates, portal link (vtu.internyet.in), and diary rules.",
+        date: "December 12, 2026",
+        readTime: "3 min read",
+        author: "vtuwise Team",
+        tag: "VTU Circulars",
+        imageBg: "linear-gradient(135deg, #0f172a, #1d4ed8, #06b6d4)",
+        content: `
+            <p><strong>Visvesvaraya Technological University (VTU), Belagavi</strong> has officially released a circular regarding <strong>Registration for Internship (Even Semester – Final Year Students)</strong> under the <strong>2022 Scheme of Study and Examination</strong>.</p>
+
+            <p>To facilitate the smooth conduct of internships during the <strong>Eighth Semester (Even Semester)</strong>, the University has decided to initiate the registration process well in advance. This gives final-year students adequate time to identify suitable internship opportunities and complete their registration without any inconvenience.</p>
+
+            <h2>VTU 8th Semester Internship Circular: Highlights</h2>
+
+            <div class="table-container">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>Detail</th>
+                            <th>Information</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>University</strong></td>
+                            <td>Visvesvaraya Technological University (VTU), Belagavi</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Circular Reference</strong></td>
+                            <td>VTU/BGM/Int/1084/2026/5292 (Dated 11 Dec 2026)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Scheme Covered</strong></td>
+                            <td>2022 Scheme of Study and Examination</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Eligible Students</strong></td>
+                            <td>Final Year Students (8th Semester / Even Semester)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Registration Commences</strong></td>
+                            <td><strong>21st December 2026</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tentative Last Date</strong></td>
+                            <td><strong>04th January 2027</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Registration Portal</strong></td>
+                            <td><a href="https://vtu.internyet.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: underline;">https://vtu.internyet.in/</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Key Guidelines for Students &amp; Faculty Coordinators</h2>
+
+            <p>According to the circular issued to all Principals of Autonomous, Non-Autonomous, and Constituent Engineering Colleges, as well as Chairpersons/Programme Coordinators of University Departments (Belagavi, Kalaburagi, Bengaluru, and Mysuru), the following instructions apply:</p>
+
+            <ul>
+                <li><strong>Exclusive Online Registration:</strong> All students must complete their internship registration <strong>exclusively through the VTU online internship portal</strong> at <a href="https://vtu.internyet.in/" target="_blank" rel="noopener noreferrer" style="color: #2563eb; text-decoration: underline;">vtu.internyet.in</a>.</li>
+                <li><strong>Select Suitable Internships:</strong> Colleges and faculty coordinators are requested to encourage and motivate students to identify and select suitable internships based on their interests.</li>
+                <li><strong>Mandatory Internship Diary (Dual Mode):</strong> All faculty coordinators responsible for guiding and monitoring students must ensure that every student maintains an <strong>Internship Diary</strong>, both in <strong>physical form</strong> and through the <strong>online portal</strong>.</li>
+            </ul>
+
+            <h2>Whom to Contact for Assistance?</h2>
+
+            <ul>
+                <li><strong>For Registration Assistance:</strong> Students may contact <strong>Dr. Ajit Padyana</strong>, Internship Coordinator, VTU, through their respective <strong>College Internship Coordinators</strong>.</li>
+                <li><strong>For Other Clarifications:</strong> Principals, Chairpersons, and Programme Coordinators may communicate directly with the <strong>Registrar, VTU</strong> (<code>registrar@vtu.ac.in</code> | <code>(0831) 2498100</code>).</li>
+            </ul>
+
+            <h2>Frequently Asked Questions (FAQs)</h2>
+
+            <h3>1. Who is eligible for this VTU internship registration?</h3>
+            <p>All final-year engineering students undertaking internships during the <strong>Eighth Semester (Even Semester)</strong> under the <strong>2022 Scheme</strong>.</p>
+
+            <h3>2. What are the registration dates?</h3>
+            <p>Registration commences on <strong>21st December 2026</strong>, and the tentative last date for registration is <strong>04th January 2027</strong>.</p>
+
+            <h3>3. Is maintaining an Internship Diary mandatory?</h3>
+            <p>Yes. Every student must maintain an Internship Diary in <strong>both physical form and through the online portal</strong>.</p>
+        `
+    },
+    {
         id: "29",
         slug: "vtu-3rd-to-6th-sem-time-table-dec-2026-jan-2027",
         title: "VTU 3rd to 6th Sem Time Table Dec 2026/Jan 2027 (2022 & 2025 Scheme)",
