@@ -1,10 +1,12 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import { Subject, siteData } from '@/data/notesData';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { getSubjectBlog } from '@/data/subjectBlogsData';
+import { buildSubjectDescription } from '@/lib/seo';
 import SubjectNavigation from '@/components/SubjectNavigation';
 import StudyGreeting from '@/components/StudyGreeting';
 
@@ -129,7 +131,29 @@ const SubjectView: React.FC<SubjectViewProps> = ({
     const [mounted, setMounted] = useState(false);
     const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
-    const blog = getSubjectBlog(subject.code, subject.name, subject.modules);
+    const cleanCode = subject.code.trim();
+    const schemeLabel = (schemeSlug || String(sem)).includes('25') || /^1B/i.test(cleanCode)
+        ? '2025 Scheme'
+        : (schemeSlug || String(sem)).includes('22') || /^(B|22)/i.test(cleanCode)
+            ? '2022 Scheme'
+            : 'VTU Scheme';
+
+    const hasResources = subject.modules.length > 0;
+    const blog = hasResources
+        ? getSubjectBlog(subject.code, subject.name, subject.modules, {
+            credits: subject.credits,
+            branchTitle,
+            schemeLabel,
+        })
+        : null;
+    const heroSubtitle = buildSubjectDescription({
+        subjectName: subject.name,
+        subjectCode: cleanCode,
+        branchTitle,
+        semOrCycleLabel: semesterLabel,
+        schemeLabel,
+        modules: subject.modules,
+    });
 
     useEffect(() => {
         setMounted(true);
@@ -190,13 +214,6 @@ const SubjectView: React.FC<SubjectViewProps> = ({
         }
     ];
 
-    const cleanCode = subject.code.trim();
-    const schemeLabel = (schemeSlug || String(sem)).includes('25') || /^1B/i.test(cleanCode)
-        ? '2025 Scheme'
-        : (schemeSlug || String(sem)).includes('22') || /^(B|22)/i.test(cleanCode)
-            ? '2022 Scheme'
-            : 'VTU Scheme';
-
     return (
         <div className="container py-8">
             <Breadcrumbs items={breadcrumbItems} />
@@ -210,7 +227,7 @@ const SubjectView: React.FC<SubjectViewProps> = ({
                         {subject.name} <span className="opacity-50 font-extrabold">({cleanCode})</span>
                     </h1>
                     <p className="text-lg text-text-muted max-w-2xl">
-                        Download VTU {schemeLabel} {semesterLabel} module-wise PDF notes, model question papers, and solved PYQs for {subject.name} ({cleanCode}).
+                        {heroSubtitle}
                     </p>
                 </div>
                 
@@ -275,7 +292,20 @@ const SubjectView: React.FC<SubjectViewProps> = ({
             </div>
             
             {filteredModules.length === 0 && (
-                <div className="text-center py-24 opacity-30 italic">No resources found for this category.</div>
+                <div className="text-center py-16 px-6 rounded-2xl border border-surface-border bg-surface/50 my-8">
+                    <p className="text-lg font-semibold text-text mb-2">
+                        Notes for {cleanCode} ({subject.name}) are coming soon.
+                    </p>
+                    <p className="text-sm text-text-muted mb-6">
+                        Have notes or question papers for this subject? Share them with fellow VTU students.
+                    </p>
+                    <Link
+                        href="/upload"
+                        className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
+                    >
+                        Upload {cleanCode} Notes
+                    </Link>
+                </div>
             )}
 
             {/* Previous & Next Subject Navigation immediately after module notes cards */}

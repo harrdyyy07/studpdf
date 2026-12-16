@@ -5,8 +5,11 @@ import { Metadata } from 'next';
 import BranchCard from '@/components/BranchCard';
 import SubjectView from '@/components/SubjectView';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import { getSubjectBlog, getSemesterBlog, getCycleBlog } from '@/data/subjectBlogsData';
+import { getSemesterBlog, getCycleBlog } from '@/data/subjectBlogsData';
 import {
+    buildMetadata,
+    buildSubjectSeoMetadata,
+    buildSubjectDescription,
     buildLearningResourceJsonLd,
     buildBreadcrumbJsonLd,
 } from '@/lib/seo';
@@ -36,18 +39,17 @@ export async function generateMetadata({ params }: { params: Promise<{ branch: s
             const semester = branchData.semesters?.find((s) => s.sem === semNum);
             const subjects = semester?.subjects || [];
             const blog = getSemesterBlog(branch, branchData.title, semNum, subjects);
-            return { 
-                title: blog.title, 
+            return buildMetadata({
+                title: blog.title,
                 description: blog.description,
-                alternates: { canonical },
-                openGraph: { title: blog.title, description: blog.description }
-            };
+                path: canonical,
+            });
         }
         const scheme = branchData.schemes?.find((s) => s.slug === slug[0]);
         if (scheme) {
             const title = `${scheme.name} - ${branch.toUpperCase()} | VTUwise`;
             const description = `Explore VTU resources, notes, and previous year question papers for ${branch.toUpperCase()} - ${scheme.name}.`;
-            return { title, description, alternates: { canonical }, openGraph: { title, description } };
+            return buildMetadata({ title, description, path: canonical });
         }
     }
 
@@ -59,12 +61,16 @@ export async function generateMetadata({ params }: { params: Promise<{ branch: s
             const semester = branchData.semesters?.find((s) => s.sem === semNum);
             const subject = semester?.subjects.find((s) => s.slug === slug[1]);
             if (subject) {
-                const cleanCode = subject.code.trim();
-                const schemeLabel = getSchemeLabel(slug[0], cleanCode);
-                const blog = getSubjectBlog(cleanCode, subject.name, subject.modules);
-                const title = `${subject.name} (${cleanCode}) ${schemeLabel} VTU Notes & Question Papers | VTUwise`;
-                const description = blog.description;
-                return { title, description, alternates: { canonical }, openGraph: { title, description } };
+                const schemeLabel = getSchemeLabel(slug[0], subject.code);
+                return buildSubjectSeoMetadata({
+                    subjectName: subject.name,
+                    subjectCode: subject.code,
+                    branchTitle: branchData.title,
+                    semOrCycleLabel: `Semester ${semNum}`,
+                    schemeLabel,
+                    path: canonical,
+                    modules: subject.modules,
+                });
             }
         } else {
             const scheme = branchData.schemes?.find((s) => s.slug === slug[0]);
@@ -74,23 +80,21 @@ export async function generateMetadata({ params }: { params: Promise<{ branch: s
                 if (semester) {
                     const blog = getSemesterBlog(branch, branchData.title, semNum, semester.subjects);
                     const title = `${scheme.name} Semester ${semNum} ${branch.toUpperCase()} VTU Notes & Question Papers | VTUwise`;
-                    return {
+                    return buildMetadata({
                         title,
                         description: blog.description,
-                        alternates: { canonical },
-                        openGraph: { title, description: blog.description }
-                    };
+                        path: canonical,
+                    });
                 }
             }
             const cycle = scheme?.cycles?.find((c) => c.slug === slug[1]);
             if (cycle) {
                 const blog = getCycleBlog(branch, branchData.title, scheme?.name || slug[0], cycle.name, cycle.subjects);
-                return { 
-                    title: blog.title, 
-                    description: blog.description, 
-                    alternates: { canonical },
-                    openGraph: { title: blog.title, description: blog.description } 
-                };
+                return buildMetadata({
+                    title: blog.title,
+                    description: blog.description,
+                    path: canonical,
+                });
             }
         }
     }
@@ -98,16 +102,25 @@ export async function generateMetadata({ params }: { params: Promise<{ branch: s
     // Case 3: Scheme Subject Detail (Cycle or Semester)
     if (slug.length === 3) {
         const scheme = branchData.schemes?.find((s) => s.slug === slug[0]);
-        const subject = /^\d+$/.test(slug[1])
+        const isSchemeSem = /^\d+$/.test(slug[1]);
+        const subject = isSchemeSem
             ? scheme?.semesters?.find((s) => s.sem === parseInt(slug[1]))?.subjects.find((s) => s.slug === slug[2])
             : scheme?.cycles?.find((c) => c.slug === slug[1])?.subjects.find((s) => s.slug === slug[2]);
         if (subject) {
-            const cleanCode = subject.code.trim();
-            const schemeLabel = getSchemeLabel(slug[0], cleanCode);
-            const blog = getSubjectBlog(cleanCode, subject.name, subject.modules);
-            const title = `${subject.name} (${cleanCode}) ${schemeLabel} VTU Notes & Question Papers | VTUwise`;
-            const description = blog.description;
-            return { title, description, alternates: { canonical }, openGraph: { title, description } };
+            const schemeLabel = getSchemeLabel(slug[0], subject.code);
+            const cycleObj = !isSchemeSem ? scheme?.cycles?.find((c) => c.slug === slug[1]) : undefined;
+            const semOrCycleLabel = isSchemeSem
+                ? `Semester ${slug[1]}`
+                : (cycleObj?.name || slug[1]);
+            return buildSubjectSeoMetadata({
+                subjectName: subject.name,
+                subjectCode: subject.code,
+                branchTitle: branchData.title,
+                semOrCycleLabel,
+                schemeLabel,
+                path: canonical,
+                modules: subject.modules,
+            });
         }
     }
 
@@ -154,14 +167,26 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
                 nextSubject = subjects[nextIndex];
             }
 
+            const schemeLabel = /^1B/i.test(subject.code.trim()) ? '2025 Scheme' : '2022 Scheme';
             const subjectJsonLd = [
-                buildLearningResourceJsonLd({
-                    name: `${subject.name} (${subject.code.trim()}) Notes & Question Papers`,
-                    description: `Download VTU ${branchData.title} Semester ${semNum} module-wise PDF notes, model papers, and PYQs for ${subject.name} (${subject.code.trim()}).`,
-                    path: `/${branch}/${semNum}/${subject.slug}`,
-                    courseCode: subject.code.trim(),
-                    educationalLevel: `Semester ${semNum}`,
-                }),
+                ...(subject.modules.length > 0
+                    ? [
+                        buildLearningResourceJsonLd({
+                            name: `${subject.name} (${subject.code.trim()}) VTU Notes`,
+                            description: buildSubjectDescription({
+                                subjectName: subject.name,
+                                subjectCode: subject.code,
+                                branchTitle: branchData.title,
+                                semOrCycleLabel: `Semester ${semNum}`,
+                                schemeLabel,
+                                modules: subject.modules,
+                            }),
+                            path: `/${branch}/${semNum}/${subject.slug}`,
+                            courseCode: subject.code.trim(),
+                            educationalLevel: `Semester ${semNum}`,
+                        }),
+                    ]
+                    : []),
                 buildBreadcrumbJsonLd([
                     { name: 'Home', path: '/' },
                     { name: branch.toUpperCase(), path: `/${branch}` },
@@ -225,13 +250,24 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
             }
 
             const subjectJsonLd = [
-                buildLearningResourceJsonLd({
-                    name: `${subject.name} (${subject.code.trim()}) ${scheme.name} Notes & Question Papers`,
-                    description: `Download VTU ${branchData.title} ${scheme.name} Semester ${semNum} module-wise PDF notes, model papers, and PYQs for ${subject.name} (${subject.code.trim()}).`,
-                    path: `/${branch}/${scheme.slug}/${semNum}/${subject.slug}`,
-                    courseCode: subject.code.trim(),
-                    educationalLevel: `${scheme.name} - Semester ${semNum}`,
-                }),
+                ...(subject.modules.length > 0
+                    ? [
+                        buildLearningResourceJsonLd({
+                            name: `${subject.name} (${subject.code.trim()}) ${scheme.name} VTU Notes`,
+                            description: buildSubjectDescription({
+                                subjectName: subject.name,
+                                subjectCode: subject.code,
+                                branchTitle: branchData.title,
+                                semOrCycleLabel: `Semester ${semNum}`,
+                                schemeLabel: scheme.name,
+                                modules: subject.modules,
+                            }),
+                            path: `/${branch}/${scheme.slug}/${semNum}/${subject.slug}`,
+                            courseCode: subject.code.trim(),
+                            educationalLevel: `${scheme.name} - Semester ${semNum}`,
+                        }),
+                    ]
+                    : []),
                 buildBreadcrumbJsonLd([
                     { name: 'Home', path: '/' },
                     { name: branch.toUpperCase(), path: `/${branch}` },
@@ -278,13 +314,24 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
         }
 
         const subjectJsonLd = [
-            buildLearningResourceJsonLd({
-                name: `${subject.name} (${subject.code.trim()}) ${scheme.name} Notes & Question Papers`,
-                description: `Download VTU ${branchData.title} ${scheme.name} ${cycle?.name || slug[1]} module-wise PDF notes, model papers, and PYQs for ${subject.name} (${subject.code.trim()}).`,
-                path: `/${branch}/${slug[0]}/${slug[1]}/${subject.slug}`,
-                courseCode: subject.code.trim(),
-                educationalLevel: `${scheme.name} - ${cycle?.name || slug[1]}`,
-            }),
+            ...(subject.modules.length > 0
+                ? [
+                    buildLearningResourceJsonLd({
+                        name: `${subject.name} (${subject.code.trim()}) ${scheme.name} VTU Notes`,
+                        description: buildSubjectDescription({
+                            subjectName: subject.name,
+                            subjectCode: subject.code,
+                            branchTitle: branchData.title,
+                            semOrCycleLabel: cycle?.name || slug[1],
+                            schemeLabel: scheme.name,
+                            modules: subject.modules,
+                        }),
+                        path: `/${branch}/${slug[0]}/${slug[1]}/${subject.slug}`,
+                        courseCode: subject.code.trim(),
+                        educationalLevel: `${scheme.name} - ${cycle?.name || slug[1]}`,
+                    }),
+                ]
+                : []),
             buildBreadcrumbJsonLd([
                 { name: 'Home', path: '/' },
                 { name: branch.toUpperCase(), path: `/${branch}` },

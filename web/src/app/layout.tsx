@@ -5,7 +5,6 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Script from "next/script";
-import Preloader from "@/components/Preloader";
 import WhatsAppPopup from "@/components/WhatsAppPopup";
 import WhatsAppFloating from "@/components/WhatsAppFloating";
 import SupportPopup from "@/components/SupportPopup";
@@ -107,7 +106,7 @@ export default function RootLayout({
           type: 'adsense',
           'data-ad-client': 'ca-pub-5780720681894064',
         })}
-        <Preloader />
+        {/* Removed Preloader splash to keep initial content & LCP instant for search visitors */}
         <noscript>
           <iframe 
             src="https://www.googletagmanager.com/ns.html?id=GTM-PFXKL7BH"

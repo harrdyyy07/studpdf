@@ -6,7 +6,7 @@ import { blogPosts } from '@/data/blogData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://vtuwise.in';
-  const defaultLastMod = new Date('2026-08-17T00:00:00Z');
+  const defaultLastMod = new Date('2026-12-16T00:00:00Z');
   const parseDate = (dateStr: string) => {
     const parsed = new Date(dateStr);
     return Number.isNaN(parsed.getTime()) ? defaultLastMod : parsed;
@@ -188,8 +188,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
           priority: 0.8,
         });
 
-        // Subject level (e.g., /cse/3/mathematics-for-computer-science-...)
+        // Subject level (only include subjects with actual uploaded resources)
         for (const subject of sem.subjects) {
+          if (subject.modules.length === 0) continue;
           urls.push({
             url: `${baseUrl}/${branchKey}/${sem.sem}/${subject.slug}`,
             lastModified: defaultLastMod,
@@ -222,6 +223,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             });
 
             for (const subject of cycle.subjects) {
+              if (subject.modules.length === 0) continue;
               // Subject level (e.g., /firstyear/25-scheme/p-cycle/calculus-...)
               urls.push({
                 url: `${baseUrl}/${branchKey}/${scheme.slug}/${cycle.slug}/${subject.slug}`,
@@ -244,6 +246,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             });
 
             for (const subject of sem.subjects) {
+              if (subject.modules.length === 0) continue;
               // Scheme Subject level (e.g., /cse/25-scheme/3/operating-systems-1bcs304)
               urls.push({
                 url: `${baseUrl}/${branchKey}/${scheme.slug}/${sem.sem}/${subject.slug}`,

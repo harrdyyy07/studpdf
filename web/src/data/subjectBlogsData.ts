@@ -174,8 +174,125 @@ export const subjectBlogs: Record<string, SubjectBlog> = {
                 answer: "Yes, non-programmable scientific calculators are permitted and highly necessary for numerical calculations in physics exams."
             }
         ]
+    },
+
+    // 4. Computer and Network Security (BEC714B)
+    "BEC714B": {
+        subjectCode: "BEC714B",
+        title: "Computer and Network Security (BEC714B) VTU Notes, Syllabus & Study Guide",
+        description: "Download VTU 2022 Scheme 7th Semester ECE module-wise PDF notes and full Module 1-5 syllabus for Computer and Network Security (BEC714B).",
+        content: `
+            <p><strong>Computer and Network Security (BEC714B)</strong> is a 3-credit 7th Semester Electronics &amp; Communication Engineering (ECE) professional elective under the <strong>VTU 2022 Scheme</strong>. Unlike calculation-heavy ECE courses, BEC714B is primarily conceptual and descriptive—focusing on security principles, malicious logic, auditing, intrusion detection, and network/user/program security policies.</p>
+
+            <h2>BEC714B Exam Pattern &amp; Passing Criteria</h2>
+            <ul>
+                <li><strong>Credits:</strong> 3 Credits</li>
+                <li><strong>Continuous Internal Evaluation (CIE):</strong> 50 marks (minimum 20 marks / 40% required).</li>
+                <li><strong>Semester End Examination (SEE):</strong> 100 marks scaled to 50 (minimum 35 marks required).</li>
+                <li><strong>Overall Passing Requirement:</strong> At least 40% combined aggregate (CIE + SEE).</li>
+            </ul>
+
+            <h2>BEC714B Module-Wise Syllabus Breakdown</h2>
+
+            <h3>Module 1: Attacks on Computers and Computer Security</h3>
+            <p>Need for security, security approaches, principles of security (Confidentiality, Integrity, Availability, Authentication, Non-Repudiation, Access Control), types of attacks (passive vs. active attacks), security mechanisms and services, and a model for network security.</p>
+
+            <h3>Module 2: Malicious Logic &amp; Vulnerability Analysis</h3>
+            <p>Introduction to malicious logic, Trojan horses, computer viruses, computer worms, other forms of malicious logic (logic bombs, rabbits), and defenses against malicious software.</p>
+
+            <h3>Module 3: Auditing &amp; Intrusion Detection Systems (IDS)</h3>
+            <p>Auditing definitions, anatomy of an auditing system (logger, analyzer, notifier), designing an auditing system, a posteriori design, auditing mechanisms, examples, and audit browsing. Intrusion detection principles, basic models, architecture, organization of IDS, and intrusion response.</p>
+
+            <h3>Module 4: Network Security &amp; System Security</h3>
+            <p>Network security policy development, network organization, availability and network flooding, and anticipating attacks. System security policies, networks, users, authentication, processes, files, and retrospective analysis.</p>
+
+            <h3>Module 5: User Security &amp; Program Security</h3>
+            <p>User security policies, access control, files and devices, processes, and electronic communications. Program security requirements and policy, secure design, refinement, and implementation.</p>
+
+            <h2>How to Score High in BEC714B</h2>
+            <ol>
+                <li><strong>Draw Clean Architecture &amp; Block Diagrams:</strong> Questions on the Network Security Model, Auditing System anatomy, and IDS architecture award full marks when supported by neat labeled diagrams.</li>
+                <li><strong>Structure Answers with Clear Headings:</strong> Distinguish clearly between passive vs. active attacks, viruses vs. worms vs. Trojans, and anomaly vs. signature-based intrusion detection using comparison tables or bullet points.</li>
+                <li><strong>Cover at Least 3–4 Modules Thoroughly:</strong> Modules 1, 2, and 3 contain predictable definitions and classifications that can quickly lock in 60+ marks in the SEE.</li>
+            </ol>
+        `,
+        faqs: [
+            {
+                question: "Is BEC714B Computer and Network Security tough to pass?",
+                answer: "No—BEC714B is a descriptive, theory-oriented 3-credit elective with minimal numericals. Focusing on definitions, attack classifications, and block diagrams from Modules 1–3 makes it straightforward to score well."
+            },
+            {
+                question: "How many modules are in VTU BEC714B?",
+                answer: "BEC714B has 5 modules: Module 1 (Attacks & Security Concepts), Module 2 (Malicious Logic), Module 3 (Auditing & Intrusion Detection), Module 4 (Network & System Security), and Module 5 (User & Program Security)."
+            },
+            {
+                question: "Where can I download BEC714B module-wise PDF notes?",
+                answer: "You can preview and download all 5 module-wise PDF notes for BEC714B for free directly from the Modules section at the top of this page."
+            }
+        ]
+    },
+
+    // 5. Microwave Engineering and Antenna Theory (BEC701)
+    "BEC701": {
+        subjectCode: "BEC701",
+        title: "Microwave Engineering and Antenna Theory (BEC701) VTU Notes, Syllabus & PYQs",
+        description: "Download VTU 2022 Scheme 7th Semester ECE module-wise PDF notes, previous year question papers, and full Module 1-5 syllabus guide for Microwave Engineering and Antenna Theory (BEC701).",
+        content: `
+            <p><strong>Microwave Engineering and Antenna Theory (BEC701)</strong> is a core 7th Semester Electronics &amp; Communication Engineering (ECE) Integrated Professional Core Course (IPCC) under the <strong>VTU 2022 Scheme</strong>. It combines microwave transmission lines, network parameters, and passive devices (Modules 1–2) with planar lines, antenna fundamentals, arrays, and practical antennas (Modules 3–5).</p>
+
+            <h2>BEC701 Exam Pattern &amp; Passing Criteria</h2>
+            <ul>
+                <li><strong>Continuous Internal Evaluation (CIE):</strong> 50 marks (theory + integrated lab component; minimum 40% required).</li>
+                <li><strong>Semester End Examination (SEE):</strong> 100 marks theory paper scaled to 50 (minimum 35 marks required).</li>
+                <li><strong>Overall Passing Requirement:</strong> At least 40% combined aggregate (CIE + SEE).</li>
+            </ul>
+
+            <h2>BEC701 Module-Wise Syllabus Breakdown</h2>
+
+            <h3>Module 1: Microwave Sources and Transmission Lines</h3>
+            <p>Introduction to microwave frequencies, devices, and systems; Gunn Diode (Gunn effect, principles, and modes of operation); transmission line equations and solutions, reflection and transmission coefficients, Standing Wave Ratio (SWR), and Smith Chart basics with single-stub and double-stub impedance matching.</p>
+
+            <h3>Module 2: Microwave Network Theory and Passive Devices</h3>
+            <p>Symmetrical and asymmetrical networks, Z and Y parameter properties, Scattering parameters (S-matrix) for reciprocal and non-reciprocal junctions, waveguide tees (E-plane, H-plane, and Magic Tee), directional couplers, Faraday rotation, gyrators, isolators, and circulators.</p>
+
+            <h3>Module 3: Strip Lines and Antenna Basics</h3>
+            <p>Planar transmission lines (microstrip lines, striplines, slot lines, coplanar waveguides), basic radiation mechanisms, isotropic/directional/omnidirectional patterns, radiation intensity, beamwidth, directivity, gain, effective aperture, polarization, radiation resistance, and antenna efficiency.</p>
+
+            <h3>Module 4: Point Sources, Arrays, and Electric Dipoles</h3>
+            <p>Power radiated and field patterns of point sources, two-element and uniform linear arrays, broadside and end-fire arrays, pattern multiplication, binomial arrays, infinitesimal electric dipole, small dipole, finite-length dipole, and half-wave dipole fields.</p>
+
+            <h3>Module 5: Loop, Horn, and Special Antennas</h3>
+            <p>Small circular loop antenna (radiation resistance and field patterns), sectoral and pyramidal horn antennas, parabolic reflector antennas (feed mechanisms, spillover, directivity), Yagi-Uda antenna array, and microstrip patch antennas (structure, feeding methods, advantages, and applications).</p>
+
+            <h2>How to Score High in BEC701</h2>
+            <ol>
+                <li><strong>Practice Smith Chart &amp; S-Matrix Numericals:</strong> Single/double-stub matching (Module 1) and deriving S-matrices for Magic Tee, directional couplers, and circulators (Module 2) are frequently tested high-mark problems.</li>
+                <li><strong>Master Antenna Parameter Formulas &amp; Derivations:</strong> Directivity, radiation resistance, and broadside/end-fire array pattern multiplication problems from Modules 3 and 4 are reliable scoring areas.</li>
+                <li><strong>Draw Labeled Waveguide &amp; Antenna Diagrams:</strong> Clean diagrams for Magic Tee, Yagi-Uda, horn/parabolic reflectors, and microstrip patch feeds help capture full marks in descriptive questions.</li>
+            </ol>
+        `,
+        faqs: [
+            {
+                question: "What is covered in VTU BEC701 Microwave Engineering and Antenna Theory?",
+                answer: "BEC701 covers 5 modules: Module 1 (Gunn Diode, Transmission Lines & Smith Chart), Module 2 (S-Parameters, Magic Tee, Couplers, Isolators & Circulators), Module 3 (Microstrip Lines & Antenna Parameters), Module 4 (Point Sources, Arrays & Dipoles), and Module 5 (Loop, Horn, Parabolic, Yagi-Uda & Microstrip Patch Antennas)."
+            },
+            {
+                question: "Where can I find BEC701 notes, PYQs, and model question papers?",
+                answer: "You can preview and download module-wise PDF notes for BEC701 directly on this page, and explore our Previous Year Question Papers and Model Question Papers sections for exam practice."
+            },
+            {
+                question: "Which modules are easiest to score in BEC701?",
+                answer: "Module 2 (S-matrix properties and microwave junctions), Module 3 (antenna definitions and planar lines), and Module 5 (horn, parabolic, Yagi-Uda, and patch antennas) offer straightforward derivations and diagram-based questions."
+            }
+        ]
     }
 };
+
+export interface SubjectBlogContext {
+    credits?: string;
+    branchTitle?: string;
+    schemeLabel?: string;
+}
 
 /**
  * Normalizes a subject code by making it uppercase, trimming whitespace, and removing spaces/special symbols
@@ -187,8 +304,14 @@ function normalizeCode(code: string): string {
 /**
  * Returns a custom subject blog, or generates a dynamic fallback blog for SEO based on the subject info.
  */
-export function getSubjectBlog(subjectCode: string, subjectName: string, modules: any[]): SubjectBlog {
+export function getSubjectBlog(
+    subjectCode: string,
+    subjectName: string,
+    modules: any[],
+    context: SubjectBlogContext = {}
+): SubjectBlog {
     const cleanCode = normalizeCode(subjectCode);
+    const trimmedCode = subjectCode.trim();
     
     // Find custom blog matching code
     const customKey = Object.keys(subjectBlogs).find(key => normalizeCode(key) === cleanCode);
@@ -196,16 +319,23 @@ export function getSubjectBlog(subjectCode: string, subjectName: string, modules
     if (customKey && subjectBlogs[customKey]) {
         return subjectBlogs[customKey];
     }
+
+    const schemeText = context.schemeLabel ? `${context.schemeLabel} ` : '';
+    const branchText = context.branchTitle ? `${context.branchTitle} ` : '';
+    const creditText = context.credits ? context.credits.replace(/\bCR\b/i, 'Credits') : '3 or 4 Credits';
+    const hasPapers = modules.some((m) =>
+        /pyqp|mqp|question|solved|scheme/i.test(m.type || '')
+    );
     
-    // Generates high-quality fallback study guide if not found
-    const title = `VTU ${subjectName} (${subjectCode.trim()}) Notes, Question Papers & Study Guide | VTUwise`;
-    const description = `Download syllabus-aligned VTU notes and model question papers for ${subjectName} (${subjectCode.trim()}). Learn the passing marks, module breakdown, and exam study tips.`;
+    // Generates fallback study guide aligned with available resources
+    const title = `${subjectName} (${trimmedCode}) VTU ${hasPapers ? 'Notes & PYQs' : 'Notes & Study Guide'} | VTUwise`;
+    const description = `Download ${schemeText}${branchText}VTU notes${hasPapers ? ' and question papers' : ''} for ${subjectName} (${trimmedCode}). Review passing criteria, module breakdown, and exam tips.`;
     
     let moduleBreakdownHtml = '';
     if (modules && modules.length > 0) {
         moduleBreakdownHtml = `
-            <h2>Syllabus & Module-Wise Breakdown</h2>
-            <p>Here is an overview of the key topics and modules covered in the VTU curriculum for ${subjectName} (${subjectCode}):</p>
+            <h2>Available Study Materials &amp; Module Breakdown</h2>
+            <p>Here is the module-wise breakdown of ${modules.length} study resource${modules.length === 1 ? '' : 's'} currently available for ${subjectName} (${trimmedCode}):</p>
             <div class="syllabus-modules-list">
         `;
         
@@ -226,41 +356,40 @@ export function getSubjectBlog(subjectCode: string, subjectName: string, modules
     }
     
     const content = `
-        <p>Visvesvaraya Technological University (VTU) examinations for <strong>${subjectName}</strong> (Subject Code: <strong>${subjectCode}</strong>) require a systematic study approach. With a vast syllabus and strict evaluation standards, students must combine conceptual clarity with strategic exam preparation.</p>
+        <p><strong>${subjectName} (${trimmedCode})</strong> is a ${creditText} course under the Visvesvaraya Technological University (VTU) ${schemeText}${branchText}curriculum. Combining conceptual clarity with structured module-wise preparation helps you clear the Semester End Examination confidently.</p>
         
-        <h2>VTU Passing Criteria for ${subjectCode}</h2>
-        <p>To successfully pass this subject under the university guidelines, you must understand the two parts of your evaluation:</p>
+        <h2>VTU Passing Criteria for ${trimmedCode}</h2>
+        <p>To pass ${trimmedCode} under VTU evaluation guidelines:</p>
         <ul>
-            <li><strong>Continuous Internal Evaluation (CIE):</strong> Internals are worth 50 marks. You must secure a minimum of 40% (20 marks) in CIE to remain eligible to write the final Semester End Examination.</li>
-            <li><strong>Semester End Examination (SEE):</strong> The final theory exam is conducted for 100 marks and scaled down. You need a minimum score of 35% (35 out of 100 marks) in this paper to pass.</li>
-            <li><strong>Total Aggregate:</strong> Your combined score (CIE scaled + SEE scaled) must be at least 40% to clear the course.</li>
+            <li><strong>Continuous Internal Evaluation (CIE):</strong> Internals carry 50 marks; secure at least 40% (20 marks) to stay eligible for the final exam.</li>
+            <li><strong>Semester End Examination (SEE):</strong> The theory exam is conducted for 100 marks (scaled to 50); score at least 35% (35 out of 100 marks) to pass.</li>
+            <li><strong>Total Aggregate:</strong> Combined CIE + SEE score must be at least 40% to clear the course.</li>
         </ul>
         
         ${moduleBreakdownHtml}
         
         <h2>Recommended Study Strategy</h2>
-        <p>To score well and clear ${subjectName} without academic backlogs, follow this simple high-yield preparation blueprint:</p>
         <ol>
-            <li><strong>Identify High-Weightage Modules:</strong> Focus heavily on three modules that align with your strengths. Mastering 3 out of 5 modules ensures you can write answers worth at least 60 marks with high confidence.</li>
-            <li><strong>Practice Previous Year Question Papers (PYQPs):</strong> VTU exam questions frequently follow repeating structural patterns. Practicing 3 to 5 years of past exam papers is the single most effective way to identify critical derivations and theory questions.</li>
-            <li><strong>Fulfill Presentation Standards:</strong> Evaluators review hundreds of papers. To capture maximum marks, write structured bullet points, draw clean block diagrams, and highlight final answers and formulas.</li>
+            <li><strong>Master Core Modules First:</strong> Prioritize 3 high-weightage modules thoroughly so you can attempt 60+ marks with confidence.</li>
+            <li><strong>Practice Model &amp; Past Questions:</strong> Review recurring derivations, block diagrams, and definitions across past VTU papers.</li>
+            <li><strong>Present Answers Clearly:</strong> Use labeled diagrams, formulas, and structured bullet points to capture full step marks.</li>
         </ol>
         
-        <p>Start downloading the verified study notes and solved papers listed above to begin your semester preparation.</p>
+        <p>Use the Preview and Download buttons above to access the PDF materials for ${subjectName} (${trimmedCode}).</p>
     `;
     
     const faqs = [
         {
-            question: `What are the passing marks for ${subjectName} in VTU?`,
-            answer: `You need a minimum of 35% (35 marks out of 100) in the Semester End Exam (SEE) and an overall combined aggregate of 40% (CIE + SEE scaled) to pass the subject.`
+            question: `What are the passing marks for ${trimmedCode} (${subjectName}) in VTU?`,
+            answer: `You need a minimum of 35% (35 out of 100) in the Semester End Exam (SEE), 40% (20 out of 50) in CIE internals, and a combined aggregate of 40% to pass ${trimmedCode}.`
         },
         {
-            question: `Where can I find VTU notes and question papers for ${subjectCode}?`,
-            answer: `You can download syllabus-aligned, module-wise notes, model question papers, and past question papers for ${subjectName} (${subjectCode}) directly on this page for free.`
+            question: `Where can I find VTU PDF notes for ${trimmedCode}?`,
+            answer: `You can preview and download module-wise PDF notes${hasPapers ? ' and question papers' : ''} for ${subjectName} (${trimmedCode}) directly from the resource cards on this page for free.`
         },
         {
-            question: `How many credits does ${subjectName} carry?`,
-            answer: `Under VTU schemes, engineering subjects typically carry 3 or 4 credits. Check the top of this page for the exact credit allocation for ${subjectName}.`
+            question: `How many credits does ${subjectName} (${trimmedCode}) carry?`,
+            answer: `${subjectName} (${trimmedCode}) carries ${creditText} under the VTU ${schemeText || 'engineering '}curriculum.`
         }
     ];
     
