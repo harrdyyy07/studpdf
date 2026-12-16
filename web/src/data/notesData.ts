@@ -2043,12 +2043,26 @@ export const siteData: SiteData = {
                         { id: 11, name: "Module-5 Notes", desc: "Wireless Communication Systems-BEC703 Module-5 Notes", link: "https://drive.google.com/file/d/1W39GDwJmXmlV4nK4wFZlHnBCoZhrEAOP/view?usp=drive_link", type: "notes" },
                         { id: 12, name: "Module-5 Notes-2", desc: "Wireless Communication Systems-BEC703 Module-5 Notes-2", link: "https://drive.google.com/file/d/1FvDpYuitHXb66K9ch64eghK-78YN45pI/view?usp=drive_link", type: "notes" }
                     ]},
+                    {name:"Application Specific Integrated Circuit", code: "BEC714A", credits: "3 CR", slug: "application-specific-integrated-circuit-asic-bec714a-vtu-notes", modules: [
+                        { id: 1, name: "Module-1 Notes", desc: "Application Specific Integrated Circuit-BEC714A Module-1 Notes", link: "https://drive.google.com/file/d/14Wad7UchqyRACF9_33F5fpfIpvNPBI_3/view?usp=drive_link", type: "notes" },
+                        { id: 2, name: "Module-2 Notes", desc: "Application Specific Integrated Circuit-BEC714A Module-2 Notes", link: "https://drive.google.com/file/d/1fy9e0GDLuU2k8xGfGaDGpPGUd3dfKcDZ/view?usp=drive_link", type: "notes" },
+                        { id: 3, name: "Module-3 Notes", desc: "Application Specific Integrated Circuit-BEC714A Module-3 Notes", link: "https://drive.google.com/file/d/1OpOl1mOTN5hQIHVSw9MBhx-p4eEZ6u7A/view?usp=drive_link", type: "notes" },
+                        { id: 4, name: "Module-4 Notes", desc: "Application Specific Integrated Circuit-BEC714A Module-4 Notes", link: "https://drive.google.com/file/d/1DunLdQVqhb-hNQPVvjTessbp9wr4KtA2/view?usp=drive_link", type: "notes" },
+                        { id: 5, name: "Module-5 Notes", desc: "Application Specific Integrated Circuit-BEC714A Module-5 Notes", link: "https://drive.google.com/file/d/1KxK5rlhUiD8AYgiWx8IFoDC0fnI1ZDUM/view?usp=drive_link", type: "notes" }
+                    ]},
                     {name:"Computer and Network Security", code: "BEC714B", credits: "3 CR", slug: "computer-and-network-security-cns-bec714b-vtu-notes", modules: [
                         { id: 1, name: "Module-1 Notes", desc: "Computer and Network Security-BEC714B Module-1 Notes", link: "https://drive.google.com/file/d/1TeV1XxXB7F91bVSzsz9-6V4wIdTCTj8s/view?usp=drive_link", type: "notes" },
                         { id: 2, name: "Module-2 Notes", desc: "Computer and Network Security-BEC714B Module-2 Notes", link: "https://drive.google.com/file/d/1gqDoUjQ02KfgEIWAjUBf0-GJeuE0Fu1Q/view?usp=drive_link", type: "notes" },
                         { id: 3, name: "Module-3 Notes", desc: "Computer and Network Security-BEC714B Module-3 Notes", link: "https://drive.google.com/file/d/1RXP3c7Cw4U1hU_hvtFVmnpfE13_s81bN/view?usp=drive_link", type: "notes" },
                         { id: 4, name: "Module-4 Notes", desc: "Computer and Network Security-BEC714B Module-4 Notes", link: "https://drive.google.com/file/d/1V8AlxkTEbhTHGopdsQrndLYp8bZbXWt8/view?usp=drive_link", type: "notes" },
                         { id: 5, name: "Module-5 Notes", desc: "Computer and Network Security-BEC714B Module-5 Notes", link: "https://drive.google.com/file/d/1YavUsdHcUPaZBvQTzSO7leH8-xDS9gcu/view?usp=drive_link", type: "notes" }
+                    ]},
+                    {name:"Automotive Electronics", code: "BEC714C", credits: "3 CR", slug: "automotive-electronics-ae-bec714c-vtu-notes", modules: [
+                        { id: 1, name: "Module-1 Notes", desc: "Automotive Electronics-BEC714C Module-1 Notes", link: "https://drive.google.com/file/d/1Jx1UGpllgymq8KHbVGBcukJsWcHYdOjF/view?usp=drive_link", type: "notes" },
+                        { id: 2, name: "Module-2 Notes", desc: "Automotive Electronics-BEC714C Module-2 Notes", link: "https://drive.google.com/file/d/1MHtQQviBMq3rR4xEz-bhH7ekTho8HrLE/view?usp=drive_link", type: "notes" },
+                        { id: 3, name: "Module-3 Notes", desc: "Automotive Electronics-BEC714C Module-3 Notes", link: "https://drive.google.com/file/d/1ZBSERWa5ycN4AbBsPl_x27CFAJ7HcZto/view?usp=drive_link", type: "notes" },
+                        { id: 4, name: "Module-4 Notes", desc: "Automotive Electronics-BEC714C Module-4 Notes", link: "https://drive.google.com/file/d/1adxezauNsn9oHkEfeM5VlCrAClaAhIgg/view?usp=drive_link", type: "notes" },
+                        { id: 5, name: "Module-5 Notes", desc: "Automotive Electronics-BEC714C Module-5 Notes", link: "https://drive.google.com/file/d/1LDM7tf1d9jkwPQy2kTN3jjLXTAK5iy5T/view?usp=drive_link", type: "notes" }
                     ]},
                     {name:"ELECTRIC VEHICLE TECHNOLOGIES", code:"BEE755A", credits: "3 CR", slug: "electric-vehicle-technologies-evt-bee755a-vtu-notes", modules: [
                         {id:1, name:"Module-1 Notes", desc:"Module-1 Notes for BEE755A ELECTRIC VEHICLE TECHNOLOGIES", link:"https://drive.google.com/file/d/1iC-Z3zvnKH0PPyY85vCMsllkTUFGgq0S/view?usp=drive_link", type:"notes"},
