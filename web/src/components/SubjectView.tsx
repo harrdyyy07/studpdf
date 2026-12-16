@@ -223,10 +223,10 @@ const SubjectView: React.FC<SubjectViewProps> = ({
                     <div>
                         <span className="pill pill-subject">{cleanCode} • {schemeLabel.toUpperCase()}</span>
                     </div>
-                    <h1 className="text-3xl md:text-5xl lg:text-6xl font-black tracking-tighter text-text">
+                    <h1 className="text-2xl md:text-3xl lg:text-4xl font-black tracking-tighter text-text">
                         {subject.name} <span className="opacity-50 font-extrabold">({cleanCode})</span>
                     </h1>
-                    <p className="text-lg text-text-muted max-w-2xl">
+                    <p className="text-xs md:text-sm text-text-muted max-w-2xl">
                         {heroSubtitle}
                     </p>
                 </div>
