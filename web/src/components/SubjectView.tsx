@@ -138,6 +138,24 @@ const SubjectView: React.FC<SubjectViewProps> = ({
             ? '2022 Scheme'
             : 'VTU Scheme';
 
+    const notesCount = subject.modules.filter((m) =>
+        /note|handbook|syllabus/i.test(m.type || '')
+    ).length;
+    const papersCount = subject.modules.filter((m) =>
+        /pyqp|mqp|question|solved|scheme/i.test(m.type || '')
+    ).length;
+    const creditValue = subject.credits
+        ? `${String(subject.credits).replace(/\s*CR\b/i, '').trim()} Credits`
+        : 'Core';
+    const breakdownText =
+        notesCount > 0 && papersCount > 0
+            ? `${notesCount} Notes, ${papersCount} Exam`
+            : notesCount > 0
+                ? `${notesCount} Module${notesCount === 1 ? '' : 's'}`
+                : subject.modules.length > 0
+                    ? `${subject.modules.length} File${subject.modules.length === 1 ? '' : 's'}`
+                    : 'Soon';
+
     const hasResources = subject.modules.length > 0;
     const blog = hasResources
         ? getSubjectBlog(subject.code, subject.name, subject.modules, {
@@ -218,33 +236,87 @@ const SubjectView: React.FC<SubjectViewProps> = ({
         <div className="container py-8">
             <Breadcrumbs items={breadcrumbItems} />
             
-            <div className="mb-12">
-                <div className="flex flex-col gap-6">
-                    <div>
-                        <span className="pill pill-subject">{cleanCode} • {schemeLabel.toUpperCase()}</span>
-                    </div>
-                    <h1 className="text-2xl md:text-3xl lg:text-4xl font-black tracking-tighter text-text">
-                        {subject.name} <span className="opacity-50 font-extrabold">({cleanCode})</span>
-                    </h1>
-                    <p className="text-xs md:text-sm text-text-muted max-w-2xl">
-                        {heroSubtitle}
-                    </p>
+            <section className="subject-hero">
+                <div className="subject-hero-watermark" aria-hidden="true">
+                    {cleanCode}
                 </div>
-                
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <div className="pill pill-dept">
-                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
-                        {branchTitle}
-                    </div>
-                    {subject.credits && (
-                        <div className="pill pill-dept">
-                            {subject.credits} Credits
-                        </div>
-                    )}
-                </div>
-            </div>
 
-            <div className="chip-group">
+                <div className="subject-hero-grid">
+                    <div className="subject-hero-main">
+                        <div className="subject-pill-tag">
+                            <span aria-hidden="true">✨</span>
+                            <span>{schemeLabel} • {semesterLabel}</span>
+                        </div>
+
+                        <div className="subject-title-row">
+                            <h1 className="subject-hero-title">{subject.name}</h1>
+                            <span className="subject-code-tag">{cleanCode}</span>
+                        </div>
+
+                        <p className="subject-hero-desc">
+                            {heroSubtitle}
+                        </p>
+
+                        <div className="subject-hero-actions">
+                            <a href="#subject-resources" className="subject-hero-cta">
+                                <span>
+                                    {subject.modules.length > 0
+                                        ? `EXPLORE ${subject.modules.length} ${subject.modules.length === 1 ? 'RESOURCE' : 'RESOURCES'}`
+                                        : 'VIEW SUBJECT DETAILS'}
+                                </span>
+                                <span className="arrow-icon" aria-hidden="true">→</span>
+                            </a>
+
+                            <div className="subject-hero-meta-pills">
+                                <span className="subject-meta-pill">{creditValue}</span>
+                                <span className="subject-meta-pill">{branchTitle}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="subject-hero-illustration" aria-hidden="true">
+                        <div className="glass-card subject-summary-card">
+                            <div className="marksheet-header">
+                                <div className="marksheet-logo">
+                                    <span className="logo-dot"></span>
+                                    <span>VTU SYLLABUS CARD</span>
+                                </div>
+                                <span className="marksheet-badge-live">{cleanCode}</span>
+                            </div>
+
+                            <div className="subject-summary-rows">
+                                <div className="subject-summary-row">
+                                    <span className="subject-summary-key">BRANCH</span>
+                                    <span className="subject-summary-val">{branchTitle}</span>
+                                </div>
+                                <div className="subject-summary-row">
+                                    <span className="subject-summary-key">CURRICULUM</span>
+                                    <span className="subject-summary-val">{schemeLabel} • {semesterLabel}</span>
+                                </div>
+                                <div className="subject-summary-row">
+                                    <span className="subject-summary-key">CREDITS</span>
+                                    <span className="subject-summary-val">{creditValue}</span>
+                                </div>
+                                <div className="subject-summary-row">
+                                    <span className="subject-summary-key">CONTENT</span>
+                                    <span className="subject-summary-val">{breakdownText}</span>
+                                </div>
+                            </div>
+
+                            <div className="subject-floating-count">
+                                <div className="badge-val">{subject.modules.length}</div>
+                                <div className="badge-lbl">{subject.modules.length === 1 ? 'PDF FILE' : 'PDF FILES'}</div>
+                            </div>
+
+                            <div className="marksheet-stamp">
+                                ✓ FREE PDF ACCESS
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div id="subject-resources" className="chip-group">
                 {filters.map(filter => (
                     <button 
                         key={filter}
