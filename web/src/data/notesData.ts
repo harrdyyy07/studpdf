@@ -1660,6 +1660,19 @@ export const siteData: SiteData = {
                                     { id: 4, name: "Module-4 Notes", desc: "Digital System Design Using Verilog-1BEC302 Module-4 Notes", link: "https://drive.google.com/file/d/1F6tpFrWVjujD-LpDWI9pls6NmR6QUvYJ/view?usp=drive_link", type: "notes" },
                                     { id: 5, name: "Module-5 Notes", desc: "Digital System Design Using Verilog-1BEC302 Module-5 Notes", link: "https://drive.google.com/file/d/1r93GAdHpNNakz2gZiC846l0sYQvaSTMk/view?usp=drive_link", type: "notes" }
                                 ]
+                            },
+                            {
+                                name: "Python Programming",
+                                code: "1BEC305",
+                                credits: "3 CR",
+                                slug: "python-programming-1bec305",
+                                modules: [
+                                    { id: 1, name: "Module-1 Notes", desc: "Python Programming-1BEC305 Module-1 Notes", link: "https://drive.google.com/file/d/1RcwSDx41ZX4UpHSFGWyKYpD6TTP8NA1B/view?usp=drive_link", type: "notes" },
+                                    { id: 2, name: "Module-2 Notes", desc: "Python Programming-1BEC305 Module-2 Notes", link: "https://drive.google.com/file/d/18A-UPkKkuslD4FMsC-vir5PbsrSoDRxv/view?usp=drive_link", type: "notes" },
+                                    { id: 3, name: "Module-3 Notes", desc: "Python Programming-1BEC305 Module-3 Notes", link: "https://drive.google.com/file/d/1Hj72E0O-e3QqSU4yNCXtjEXwrMSRS_EA/view?usp=drive_link", type: "notes" },
+                                    { id: 4, name: "Module-4 Notes", desc: "Python Programming-1BEC305 Module-4 Notes", link: "https://drive.google.com/file/d/1KIRyd5ZGO-6p6fAcRFMQeKciOTclJfSO/view?usp=drive_link", type: "notes" },
+                                    { id: 5, name: "Module-5 Notes", desc: "Python Programming-1BEC305 Module-5 Notes", link: "https://drive.google.com/file/d/1GJOy2Yf8_sgFCRnvfKJVvUigRQCwDeA7/view?usp=drive_link", type: "notes" }
+                                ]
                             }
                         ]
                     }
