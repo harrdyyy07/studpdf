@@ -89,7 +89,18 @@ const Navbar = () => {
                     aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
                     onClick={toggleMenu}
                 >
-                    <span className="hamburger"></span>
+                    {isMenuOpen ? (
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    ) : (
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                            <line x1="4" y1="6" x2="20" y2="6" />
+                            <line x1="4" y1="12" x2="20" y2="12" />
+                            <line x1="4" y1="18" x2="20" y2="18" />
+                        </svg>
+                    )}
                 </button>
                 
                 <Link href="/" className="logo"><span className="logo-vtu">VTU</span><span> wise.</span></Link>
@@ -169,7 +180,6 @@ const Navbar = () => {
                             </div>
                         </li>
                         
-                        <li><Link href="/upload" className={pathname === '/upload' ? 'active' : ''} onClick={() => setIsMenuOpen(false)}>Upload</Link></li>
                         <li><Link href="/student-tools/vtu-results" className={pathname === '/student-tools/vtu-results' ? 'active' : ''} onClick={() => setIsMenuOpen(false)}>Results</Link></li>
                         <li><a href="https://vtu.ac.in/en/category/examination/" target="_blank" rel="noopener noreferrer">Academics</a></li>
                         <li className={`dropdown ${isMobileLegalOpen ? 'mobile-open' : ''}`}>
@@ -204,6 +214,15 @@ const Navbar = () => {
                     </ul>
 
                     <div className="mobile-drawer-footer">
+                        <Link
+                            href="/upload"
+                            className={`btn-upload-header btn-upload-mobile ${pathname === '/upload' ? 'active' : ''}`}
+                            aria-current={pathname === '/upload' ? 'page' : undefined}
+                            onClick={() => setIsMenuOpen(false)}
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m14-7-5-5-5 5m5-5v12"/></svg>
+                            Upload
+                        </Link>
                         <div className="mobile-theme-row">
                             <div className="mobile-theme-info">
                                 <span className="mobile-theme-title">Theme</span>
@@ -256,6 +275,15 @@ const Navbar = () => {
                             </svg>
                         )}
                     </button>
+
+                    <Link
+                        href="/upload"
+                        className={`btn-upload-header ${pathname === '/upload' ? 'active' : ''}`}
+                        aria-current={pathname === '/upload' ? 'page' : undefined}
+                    >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m14-7-5-5-5 5m5-5v12"/></svg>
+                        Upload
+                    </Link>
                 </div>
             </div>
             {isMenuOpen && <div className="mobile-overlay active" onClick={toggleMenu}></div>}

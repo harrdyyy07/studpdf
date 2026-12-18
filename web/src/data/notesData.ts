@@ -1106,21 +1106,42 @@ export const siteData: SiteData = {
                                 code: "1BCS303",
                                 credits: "4 CR",
                                 slug: "digital-design-and-computer-organization-1bcs303",
-                                modules: []
+                                modules: [
+                                    { id: 1, name: "Module-1 Notes", desc: "Digital Design and Computer Organization-1BCS303 Module-1 Notes", link: "https://drive.google.com/file/d/145fTf8Sc2xxlijtZ30lMaHI2J9AkAMFF/view?usp=drive_link", type: "notes" },
+                                    { id: 2, name: "Module-2 Notes", desc: "Digital Design and Computer Organization-1BCS303 Module-2 Notes", link: "https://drive.google.com/file/d/16yGNBf0g0fdSLfcqTW-QbAbGIWly0Czj/view?usp=drive_link", type: "notes" },
+                                    { id: 3, name: "Module-3 Notes", desc: "Digital Design and Computer Organization-1BCS303 Module-3 Notes", link: "https://drive.google.com/file/d/1ed5lDjuw8lYL4AuU6rcMELxxtTBnxuYa/view?usp=drive_link", type: "notes" },
+                                    { id: 4, name: "Module-4 Notes", desc: "Digital Design and Computer Organization-1BCS303 Module-4 Notes", link: "https://drive.google.com/file/d/1w0wgEJw6_4WMhBlb3oSIiilIi-0U5PFi/view?usp=drive_link", type: "notes" },
+                                    { id: 5, name: "Module-5 Notes", desc: "Digital Design and Computer Organization-1BCS303 Module-5 Notes", link: "https://drive.google.com/file/d/1lvRrq4GaGh6L7-SQCuGEIu2b003MmQvc/view?usp=drive_link", type: "notes" }
+                                ]
                             },
                             {
                                 name: "Operating Systems",
                                 code: "1BCS304",
-                                credits: "4 CR",
+                                credits: "3 CR",
                                 slug: "operating-systems-1bcs304",
-                                modules: []
+                                modules: [
+                                    { id: 1, name: "Module-1 Notes", desc: "Operating Systems-1BCS304 Module-1 Notes", link: "https://drive.google.com/file/d/1Jm6DGbk7eXdP8YG-Q_3jzrSYXhioQh1J/view?usp=drive_link", type: "notes" },
+                                    { id: 2, name: "Handwritten Module-1 Notes", desc: "Operating Systems-1BCS304 Handwritten Module-1 Notes", link: "https://drive.google.com/file/d/1oO5s_Fw9ULV1gPXOwGtojTAijXq3u8or/view?usp=drive_link", type: "notes" },
+                                    { id: 3, name: "Module-2 Notes", desc: "Operating Systems-1BCS304 Module-2 Notes", link: "https://drive.google.com/file/d/1a4qCap5SdNktxtyYXcMDd0q5styy1rT6/view?usp=drive_link", type: "notes" },
+                                    { id: 4, name: "Handwritten Module-2 Notes", desc: "Operating Systems-1BCS304 Handwritten Module-2 Notes", link: "https://drive.google.com/file/d/1hYxCODfbgc5yq5ve8kJ2-fHrg0_ULEfZ/view?usp=drive_link", type: "notes" },
+                                    { id: 5, name: "Module-3 Notes", desc: "Operating Systems-1BCS304 Module-3 Notes", link: "https://drive.google.com/file/d/1UaAYymlTMDWDEg1WSWuRQFJv3Itz_qfD/view?usp=drive_link", type: "notes" },
+                                    { id: 6, name: "Handwritten Module-3 and 4 Notes", desc: "Operating Systems-1BCS304 Handwritten Module-3 and 4 Notes", link: "https://drive.google.com/file/d/1SZrwcUU-WSFCLBMJmuhFH7roXMa0U7FS/view?usp=drive_link", type: "notes" },
+                                    { id: 7, name: "Module-4 Notes", desc: "Operating Systems-1BCS304 Module-4 Notes", link: "https://drive.google.com/file/d/1YeDl_cjasiM8MoPuZL03D1FXrUseyayG/view?usp=drive_link", type: "notes" },
+                                    { id: 8, name: "Module-5 Notes", desc: "Operating Systems-1BCS304 Module-5 Notes", link: "https://drive.google.com/file/d/1Q5vDOox900NFeuaEmnwdHxBP2_xxBsP4/view?usp=drive_link", type: "notes" }
+                                ]
                             },
                             {
                                 name: "Data Structures and Applications",
                                 code: "1BCS305",
                                 credits: "3 CR",
                                 slug: "data-structures-and-applications-1bcs305",
-                                modules: []
+                                modules: [
+                                    { id: 1, name: "Module-1 Notes", desc: "Data Structures and Applications-1BCS305 Module-1 Notes by Syed Sufiyan Ahmed", link: "https://drive.google.com/file/d/1NJyhI8kkX32ReOwt1mbb0cU_7PmIqHk1/view?usp=drive_link", type: "notes" },
+                                    { id: 2, name: "Module-1 & 2 Complete Notes", desc: "Data Structures and Applications-1BCS305 Module-1 & 2 Complete Notes", link: "https://drive.google.com/file/d/1MfHk_MHGl-xg_IFL48sWpL4wiCaEscCR/view?usp=drive_link", type: "notes" },
+                                    { id: 3, name: "Module-3 Notes", desc: "Data Structures and Applications-1BCS305 Module-3 Notes Syed Sufiyan Ahmed", link: "https://drive.google.com/file/d/1YD9yzYntG4GycTRYYs3k_52Q8neHlkSS/view?usp=drive_link", type: "notes" },
+                                    { id: 4, name: "Module-4 Notes", desc: "Data Structures and Applications-1BCS305 Module-4 Notes Syed Sufiyan Ahmed", link: "https://drive.google.com/file/d/1dXfZE8SGe8p82C5C52PfGfOwQPkzI2Iq/view?usp=drive_link", type: "notes" },
+                                    { id: 5, name: "Module-5 Notes", desc: "Data Structures and Applications-1BCS305 Module-5 Notes Syed Sufiyan Ahmed", link: "https://drive.google.com/file/d/1bk4wzkvgmKgn5nxQarnkmI22MlrfK5nR/view?usp=drive_link", type: "notes" }
+                                ]
                             },
                             {
                                 name: "Data Structures Laboratory",
@@ -1619,7 +1640,35 @@ export const siteData: SiteData = {
     },
     ece: {
         title: "Electronics & Communication",
-        semesters: [
+        schemes: [
+            {
+                name: "2025 Scheme",
+                slug: "25-scheme",
+                semesters: [
+                    {
+                        sem: 3,
+                        subjects: [
+                            {
+                                name: "Digital System Design Using Verilog",
+                                code: "1BEC302",
+                                credits: "4 CR",
+                                slug: "digital-system-design-using-verilog-1bec302",
+                                modules: [
+                                    { id: 1, name: "Module-1 Notes", desc: "Digital System Design Using Verilog-1BEC302 Module-1 Notes", link: "https://drive.google.com/file/d/1tRb1x_meyLsfYvPjWbhxWMzgNNSGTBAO/view?usp=drive_link", type: "notes" },
+                                    { id: 2, name: "Module-2 Notes", desc: "Digital System Design Using Verilog-1BEC302 Module-2 Notes", link: "https://drive.google.com/file/d/1fbERVvE_h6-hjxiBQ_sbnEfkXiT8tHxT/view?usp=drive_link", type: "notes" },
+                                    { id: 3, name: "Module-3 Notes", desc: "Digital System Design Using Verilog-1BEC302 Module-3 Notes", link: "https://drive.google.com/file/d/19_1V4YvghXL5fuCxkTLcGfy4LOEPZPCW/view?usp=drive_link", type: "notes" },
+                                    { id: 4, name: "Module-4 Notes", desc: "Digital System Design Using Verilog-1BEC302 Module-4 Notes", link: "https://drive.google.com/file/d/1F6tpFrWVjujD-LpDWI9pls6NmR6QUvYJ/view?usp=drive_link", type: "notes" },
+                                    { id: 5, name: "Module-5 Notes", desc: "Digital System Design Using Verilog-1BEC302 Module-5 Notes", link: "https://drive.google.com/file/d/1r93GAdHpNNakz2gZiC846l0sYQvaSTMk/view?usp=drive_link", type: "notes" }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                name: "2022 Scheme",
+                slug: "22-scheme",
+                semesters: [
             {
                 sem: 3,
                 subjects: [
@@ -2080,6 +2129,8 @@ export const siteData: SiteData = {
                         {id:5, name:"Module-5 Notes", desc:"Module-5 Notes for BEE755A ELECTRIC VEHICLE TECHNOLOGIES", link:"https://drive.google.com/file/d/1Ujvrt1JrMKf0rD9h0tnM9NqfeetX32dP/view?usp=drive_link", type:"notes"},
                     ]}
                 ]
+            }
+        ]
             }
         ]
     },
