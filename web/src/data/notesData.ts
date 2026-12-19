@@ -1052,7 +1052,7 @@ export const siteData: SiteData = {
                                     {
                                         id: 1,
                                         name: "Complete Notes",
-                                        desc: "1bmatcs302 Complete notes",
+                                        desc: "1bmatcs301 Complete notes",
                                         link: "https://drive.google.com/file/d/1x-L0ANDcXlaxX8fkErpLkgRw4jG6Sm62/view?usp=drive_link",
                                         type: "notes"
                                     },
