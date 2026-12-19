@@ -1677,11 +1677,9 @@ export const siteData: SiteData = {
                         ]
                     }
                 ]
-            },
-            {
-                name: "2022 Scheme",
-                slug: "22-scheme",
-                semesters: [
+            }
+        ],
+        semesters: [
             {
                 sem: 3,
                 subjects: [
@@ -2142,8 +2140,6 @@ export const siteData: SiteData = {
                         {id:5, name:"Module-5 Notes", desc:"Module-5 Notes for BEE755A ELECTRIC VEHICLE TECHNOLOGIES", link:"https://drive.google.com/file/d/1Ujvrt1JrMKf0rD9h0tnM9NqfeetX32dP/view?usp=drive_link", type:"notes"},
                     ]}
                 ]
-            }
-        ]
             }
         ]
     },
