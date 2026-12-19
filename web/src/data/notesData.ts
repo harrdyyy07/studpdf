@@ -1056,6 +1056,27 @@ export const siteData: SiteData = {
                                         link: "https://drive.google.com/file/d/1x-L0ANDcXlaxX8fkErpLkgRw4jG6Sm62/view?usp=drive_link",
                                         type: "notes"
                                     },
+                                    {
+                                        id: 2,
+                                        name: "Module-3",
+                                        desc: "1bmatcs301 module 3 notes",
+                                        link: "https://drive.google.com/file/d/1UMRQqj8bSLHwqy8sK-2DxrcuA3PaMdGo/view?usp=drive_link",
+                                        type: "notes"
+                                    },
+                                    {
+                                        id: 3,
+                                        name: "Module-4",
+                                        desc: "1bmatcs301 module 4 notes",
+                                        link: "https://drive.google.com/file/d/1m0eCV_BTcxCr9iV9KeItuMc6jluISEiE/view?usp=drive_link",
+                                        type: "notes"
+                                    },
+                                    {
+                                        id: 4,
+                                        name: "Module-5",
+                                        desc: "1bmatcs301 module 5 notes",
+                                        link: "https://drive.google.com/file/d/1PQREsMYqwv9U2EAyx4Dyo-0aGUyXfhlG/view?usp=drive_link",
+                                        type: "notes"
+                                    },
                                 ]
                             },
                             {
