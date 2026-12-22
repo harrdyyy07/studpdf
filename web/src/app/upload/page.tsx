@@ -23,6 +23,7 @@ export default function UploadPage() {
     const [subjectName, setSubjectName] = useState('');
     const [hallOfFame, setHallOfFame] = useState('');
     const [materialTypes, setMaterialTypes] = useState<string[]>([]);
+    const [privacyConsent, setPrivacyConsent] = useState(false);
     const [files, setFiles] = useState<UploadedFile[]>([]);
     const [uploadedFilesList, setUploadedFilesList] = useState<{ name: string; url: string; size: number }[]>([]);
 
@@ -231,6 +232,10 @@ export default function UploadPage() {
             tempErrors.materialTypes = 'Select at least one type of material';
         }
 
+        if (!privacyConsent) {
+            tempErrors.privacyConsent = 'Please agree to the Privacy Policy to submit your notes';
+        }
+
         const validFiles = files.filter(f => !f.error);
         if (validFiles.length === 0) {
             tempErrors.files = 'Please upload at least one valid PDF file';
@@ -284,6 +289,7 @@ export default function UploadPage() {
         setSubjectName('');
         setHallOfFame('');
         setMaterialTypes([]);
+        setPrivacyConsent(false);
         setFiles([]);
         setUploadedFilesList([]);
         setErrors({});
@@ -647,6 +653,30 @@ export default function UploadPage() {
                                     ))}
                                 </div>
                             )}
+                        </div>
+
+                        {/* Privacy Consent */}
+                        <div className="form-group" id="privacyConsent">
+                            <label className="checkbox-label" style={{ alignItems: 'flex-start', lineHeight: 1.5 }}>
+                                <input
+                                    type="checkbox"
+                                    checked={privacyConsent}
+                                    onChange={(e) => {
+                                        setPrivacyConsent(e.target.checked);
+                                        if (errors.privacyConsent) setErrors(prev => { const c = {...prev}; delete c.privacyConsent; return c; });
+                                    }}
+                                    className="hidden-checkbox"
+                                />
+                                <span className="custom-checkbox" style={{ marginTop: '0.15rem', flexShrink: 0 }}></span>
+                                <span className="option-text" style={{ fontSize: '0.88rem' }}>
+                                    I am 18+ and consent to VTUwise storing my submitted details and PDF files for review and attribution as described in the{' '}
+                                    <Link href="/legal/privacy" target="_blank" style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'underline' }}>
+                                        Privacy Policy
+                                    </Link>
+                                    . <span className="required">*</span>
+                                </span>
+                            </label>
+                            {errors.privacyConsent && <span className="error-text">{errors.privacyConsent}</span>}
                         </div>
 
                         {/* Submit Button */}

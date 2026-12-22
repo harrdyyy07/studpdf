@@ -19,6 +19,7 @@ export default function AptitudeClient() {
         college: 'VTU Affiliated College'
     });
     const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+    const [privacyConsent, setPrivacyConsent] = useState(false);
 
     // Test Flow
     const [isTestRunning, setIsTestRunning] = useState(false);
@@ -86,6 +87,7 @@ export default function AptitudeClient() {
     // Save profile to localStorage
     const handleSaveProfile = (e: React.FormEvent) => {
         e.preventDefault();
+        if (!privacyConsent) return;
         localStorage.setItem('vtuwise_student_profile_v2', JSON.stringify(studentProfile));
         setIsProfileModalOpen(false);
     };
@@ -701,6 +703,25 @@ export default function AptitudeClient() {
                                     value={studentProfile.college}
                                     onChange={e => setStudentProfile({ ...studentProfile, college: e.target.value })}
                                 />
+                            </div>
+
+                            <div className="form-group">
+                                <label style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', fontSize: '0.82rem', fontWeight: 400, lineHeight: 1.5, cursor: 'pointer' }}>
+                                    <input
+                                        type="checkbox"
+                                        required
+                                        checked={privacyConsent}
+                                        onChange={e => setPrivacyConsent(e.target.checked)}
+                                        style={{ marginTop: '0.2rem', flexShrink: 0, width: 'auto' }}
+                                    />
+                                    <span>
+                                        I am 18+ and consent to saving my profile locally and storing my details and test score upon submission, per the{' '}
+                                        <Link href="/legal/privacy" target="_blank" style={{ textDecoration: 'underline', fontWeight: 600 }}>
+                                            Privacy Policy
+                                        </Link>
+                                        . *
+                                    </span>
+                                </label>
                             </div>
 
                             <div className="modal-action-row">

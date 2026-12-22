@@ -14,59 +14,105 @@ interface LegalPage {
 const legalContent: Record<string, LegalPage> = {
     'privacy': {
         title: 'Privacy Policy',
-        intro: 'At VTUwise, your privacy is a top priority. This Privacy Policy explains what information we collect, how we use it, and your rights regarding your data.',
+        intro: 'Last updated: December 2026. At VTUwise (vtuwise.in), your privacy matters. This Privacy Policy explains what personal data we collect, why we collect it, which third-party services process it, and how you can exercise your rights under India\'s Digital Personal Data Protection (DPDP) Act, 2023.',
         sections: [
             {
                 heading: '1. Definitions',
                 content: (
                     <ul>
                         <li><strong>Website</strong>: Refers to <strong>vtuwise.in</strong>.</li>
-                        <li><strong>Service</strong>: All content, features, and functionalities offered on <strong>vtuwise.in</strong>.</li>
-                        <li><strong>User</strong> ("You"): Any person accessing or using our Website.</li>
-                        <li><strong>Company</strong> ("We", "Us", "Our"): Refers to <strong>vtuwise.in</strong>.</li>
+                        <li><strong>Service</strong>: All notes, question papers, student tools, and features offered on <strong>vtuwise.in</strong>.</li>
+                        <li><strong>User</strong> (&quot;You&quot;): Any person accessing or using our Website.</li>
+                        <li><strong>Data Fiduciary</strong> (&quot;We&quot;, &quot;Us&quot;, &quot;Our&quot;): Refers to <strong>VTUwise (vtuwise.in)</strong>.</li>
                     </ul>
                 )
             },
             {
-                heading: '2. Information We Collect',
+                heading: '2. Personal Data We Collect',
                 content: (
-                    <p>We collect information you voluntarily provide when contacting us, such as your name, email address, and academic details (branch, semester). We also collect limited non-personal data automatically, including browser type, pages visited, and time spent on pages, to help improve our service.</p>
+                    <>
+                        <p>You can browse and download notes on VTUwise without creating an account. We only collect personal data when you voluntarily submit a form, use a specific tool, or interact with our site:</p>
+                        <ul>
+                            <li><strong>Notes Upload Form</strong>: Full name, university/college name, email address, optional phone number, academic details (scheme, branch, semester, subject code/name), Hall of Fame preference, and uploaded PDF files.</li>
+                            <li><strong>Placement Aptitude Arena</strong>: Full name, University Seat Number (USN), email address, engineering branch, college name, test scores, category-wise accuracy breakdown, and time taken. Your profile details are also saved locally in your browser&apos;s <code>localStorage</code> for convenience.</li>
+                            <li><strong>Voluntary Support / Donations</strong>: Payments are processed directly on Cashfree Payments. VTUwise does not collect or store your card, UPI PIN, or banking details.</li>
+                            <li><strong>Automatically Collected Data</strong>: Usage information such as pages visited, browser/device type, approximate location, IP address, and interaction data (including clicks and scrolling) collected through analytics and advertising tools listed below.</li>
+                            <li><strong>Direct Emails</strong>: Any contact details and message content you send when emailing us.</li>
+                        </ul>
+                    </>
                 )
             },
             {
-                heading: '3. How We Use Your Information',
+                heading: '3. How & Why We Use Your Data',
                 content: (
                     <ul>
-                        <li>To provide, operate, and maintain our platform.</li>
-                        <li>To improve and personalize your experience on VTUwise.</li>
-                        <li>To send service notifications or academic updates you have opted into.</li>
-                        <li>To analyze usage patterns and develop new features.</li>
-                        <li>To comply with any applicable legal obligations.</li>
+                        <li>To review, verify, and publish student-contributed notes and credit you in the Hall of Fame if you opt in.</li>
+                        <li>To record and track your Placement Aptitude Arena mock test scores in our placement readiness sheet.</li>
+                        <li>To operate, maintain, secure, and improve our website and student tools.</li>
+                        <li>To understand site usage and display advertisements that keep VTUwise 100% free.</li>
+                        <li>To respond to support enquiries, copyright notices, and data protection requests.</li>
+                        <li>To comply with applicable legal obligations in India.</li>
                     </ul>
                 )
             },
             {
-                heading: '4. Cookies',
+                heading: '4. Cookies & Local Storage',
                 content: (
-                    <p>Like most websites, VTUwise uses cookies to store your preferences (such as dark/light mode) and to understand how visitors navigate the site. You can disable cookies in your browser settings at any time without losing access to the core service.</p>
+                    <p>VTUwise uses browser cookies and <code>localStorage</code>/<code>sessionStorage</code> to remember your preferences (such as dark/light mode, popup dismissal state, ad-rail toggle, and your saved aptitude profile) and to support third-party analytics and advertising. You can clear site storage or disable cookies in your browser settings at any time without losing access to core study materials.</p>
                 )
             },
             {
-                heading: '5. Third-Party Services',
+                heading: '5. Third-Party Processors & Services',
                 content: (
-                    <p>We may use third-party services such as Google Analytics and Google AdSense. These services collect data independently under their own privacy policies. We encourage you to review them at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
+                    <>
+                        <p>We use the following third-party services to operate VTUwise. These providers may process data according to their own privacy policies:</p>
+                        <ul>
+                            <li><strong>Third-Party Cloud Storage &amp; Data Processing Providers</strong>: Used to securely store uploaded PDF files, submitted form metadata (uploader details and file links), and Placement Aptitude Arena test scores.</li>
+                            <li><strong>Google Tag Manager &amp; Google AdSense</strong>: Used for site tag management and displaying advertisements (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>).</li>
+                            <li><strong>Microsoft Clarity</strong>: Used for aggregated usability analytics such as heatmaps and session behavior (<a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>).</li>
+                            <li><strong>Cashfree Payments</strong>: Processes voluntary support contributions on an external checkout page (<a href="https://www.cashfree.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Cashfree Privacy Policy</a>).</li>
+                        </ul>
+                    </>
                 )
             },
             {
-                heading: '6. Data Security',
+                heading: '6. Data Retention',
                 content: (
-                    <p>We implement commercially reasonable technical and organisational measures to protect your information. However, no method of transmission over the Internet is 100% secure, and we cannot guarantee absolute security.</p>
+                    <p>We retain submitted personal data (such as uploaded note records and aptitude test scores) only as long as reasonably necessary for review, attribution, academic record-keeping, or legal compliance. You may request deletion of your personal data at any time using the contact details below.</p>
                 )
             },
             {
-                heading: '7. Contact Us',
+                heading: '7. Your Rights Under the DPDP Act, 2023',
                 content: (
-                    <p>If you have any questions about this Privacy Policy, please email us at <a href="mailto:legal@vtuwise.in"><strong>legal@vtuwise.in</strong></a>.</p>
+                    <>
+                        <p>As a Data Principal, you have the right to:</p>
+                        <ul>
+                            <li><strong>Access</strong> a summary of the personal data we hold about you.</li>
+                            <li><strong>Correct or update</strong> inaccurate or incomplete personal data.</li>
+                            <li><strong>Request erasure</strong> (deletion) of your personal data — for example, removing your name from the Hall of Fame, deleting an upload submission record, or deleting an aptitude test record.</li>
+                            <li><strong>Withdraw consent</strong> at any time for consent-based processing.</li>
+                            <li><strong>Raise a grievance</strong> regarding how your personal data is handled.</li>
+                        </ul>
+                        <p>To exercise any of these rights, email <a href="mailto:legal@vtuwise.in"><strong>legal@vtuwise.in</strong></a> with the relevant details (such as your email address, USN, or submission URL). We will verify and act on valid requests within 7–14 working days.</p>
+                    </>
+                )
+            },
+            {
+                heading: '8. Intended Audience (18+ Only)',
+                content: (
+                    <p>VTUwise is designed for college/engineering students aged <strong>18 years and older</strong>. We do not knowingly collect personal data from individuals under 18. If you believe a minor&apos;s personal data has been submitted by mistake, please contact <a href="mailto:legal@vtuwise.in"><strong>legal@vtuwise.in</strong></a> and we will promptly delete it.</p>
+                )
+            },
+            {
+                heading: '9. Data Security',
+                content: (
+                    <p>We use commercially reasonable technical and organizational safeguards (including HTTPS encryption and trusted third-party infrastructure) to protect personal data. However, no method of transmission over the Internet is 100% secure, and we cannot guarantee absolute security.</p>
+                )
+            },
+            {
+                heading: '10. Grievance Officer & Contact Us',
+                content: (
+                    <p>For any privacy questions, consent withdrawals, deletion requests, or grievances under the DPDP Act, 2023, please contact our Grievance Officer at <a href="mailto:legal@vtuwise.in"><strong>legal@vtuwise.in</strong></a>. We aim to acknowledge and resolve all grievances within 7–14 working days.</p>
                 )
             },
         ]

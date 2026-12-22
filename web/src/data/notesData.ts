@@ -2437,13 +2437,39 @@ export const siteData: SiteData = {
             {
                 sem: 3,
                 subjects: [
-                    { name: "Mechanics of Materials", code: "BME301", credits: "3 CR", slug: "mechanics-of-materials-mom-bme301-vtu-notes", modules: [] },
-                    { name: "Manufacturing Process", code: "BME302", credits: "4 CR", slug: "manufacturing-process-mp-bme302-vtu-notes", modules: [] },
+                    { name: "Mechanics of Materials", code: "BME301", credits: "3 CR", slug: "mechanics-of-materials-mom-bme301-vtu-notes", modules: [
+                        { id: 1, name: "Module-1 Notes", desc: "Module-1 Notes for Mechanics of Materials-BME301", link: "https://drive.google.com/file/d/1kenILF80GQ1DFUsD3NwUn8vxwR3Z5l9f/view?usp=drive_link", type: "notes" },
+                        { id: 2, name: "Module-2 Notes", desc: "Module-2 Notes for Mechanics of Materials-BME301", link: "https://drive.google.com/file/d/1EDAdiKZdW9DHOfl-AtBpcDlny99CSsWX/view?usp=drive_link", type: "notes" },
+                        { id: 3, name: "Module-3 Notes", desc: "Module-3 Notes for Mechanics of Materials-BME301", link: "https://drive.google.com/file/d/13qPT_1PbaWpEYJJnqwAbxoTWDtCuSEoX/view?usp=drive_link", type: "notes" },
+                        { id: 4, name: "Module-4 Notes", desc: "Module-4 Notes for Mechanics of Materials-BME301", link: "https://drive.google.com/file/d/1OdKimevA_3vPuGU9vzht9rTbYzIgWauE/view?usp=drive_link", type: "notes" },
+                        { id: 5, name: "Module-5 Notes", desc: "Module-5 Notes for Mechanics of Materials-BME301", link: "https://drive.google.com/file/d/1FGkVNTJbJP6zCBojyum4Ak1K3Kx3wn9D/view?usp=drive_link", type: "notes" },
+                    ] },
+                    { name: "Manufacturing Process", code: "BME302", credits: "4 CR", slug: "manufacturing-process-mp-bme302-vtu-notes", modules: [
+                        { id: 1, name: "Module-1 Notes", desc: "Module-1 Notes for Manufacturing Process-BME302", link: "https://drive.google.com/file/d/1idbH2rwYcKFQAGwhP5ToicREDpiZoPsD/view?usp=drive_link", type: "notes" },
+                        { id: 2, name: "Module-2 Notes", desc: "Module-2 Notes for Manufacturing Process-BME302", link: "https://drive.google.com/file/d/1pG1RXvcdqqKbFxgVLhnzy3xipEJVzAbx/view?usp=drive_link", type: "notes" },
+                        { id: 3, name: "Module-3 Notes", desc: "Module-3 Notes for Manufacturing Process-BME302", link: "https://drive.google.com/file/d/1Wn-gdWYgPQmEgOVkgGMaM_kYeQqoukt8/view?usp=drive_link", type: "notes" },
+                        { id: 4, name: "Module-4 Notes", desc: "Module-4 Notes for Manufacturing Process-BME302", link: "https://drive.google.com/file/d/1KtlbIOLHYdvsQxTnfESwhr8EmwHmf6Kc/view?usp=drive_link", type: "notes" },
+                        { id: 5, name: "Module-5 Notes", desc: "Module-5 Notes for Manufacturing Process-BME302", link: "https://drive.google.com/file/d/1JZoOqhsy1QsGA3Ev_8wF3C0MXfM8H-eD/view?usp=drive_link", type: "notes" },
+                    ] },
                     { name: "Material Science and Engineering", code: "BME303", credits: "4 CR", slug: "material-science-and-engineering-mse-bme303-vtu-notes", modules: [] },
-                    { name: "Basic Thermodynamics", code: "BME304", credits: "3 CR", slug: "basic-thermodynamics-bt-bme304-vtu-notes", modules: [] },
+                    { name: "Basic Thermodynamics", code: "BME304", credits: "3 CR", slug: "basic-thermodynamics-bt-bme304-vtu-notes", modules: [
+                        { id: 1, name: "Complete Notes for Basic Thermodynamics", desc: "Complete Notes for Basic Thermodynamics-BME304", link: "https://drive.google.com/file/d/19C8BENl9o_IpvVmBtUfbeozhW0RrusxK/view?usp=drive_link", type: "notes" },
+                    ] },
                     { name: "Introduction to Modelling and Design for Manufacturing (Lab)", code: "BME305", credits: "1 CR", slug: "introduction-to-modelling-and-design-for-manufacturing-lab-imdm-bme305-vtu-labmanual", modules: [] },
-                    { name: "Electrical And Hybrid Vehicle Technology", code: "BME306A", credits: "3 CR", slug: "electrical-and-hybrid-vehicle-technology-ehvt-bme306a-vtu-notes", modules: [] },
-                    { name: "Smart Materials and Systems", code: "BME306B", credits: "3 CR", slug: "smart-materials-and-systems-sms-bme306b-vtu-notes", modules: [] },
+                    { name: "Electrical And Hybrid Vehicle Technology", code: "BME306A", credits: "3 CR", slug: "electrical-and-hybrid-vehicle-technology-ehvt-bme306a-vtu-notes", modules: [
+                        { id: 1, name: "Module-1 Notes", desc: "Module-1 Notes for Electrical And Hybrid Vehicle Technology-BME306A", link: "https://drive.google.com/file/d/1fZmQD9_86p5KIcPFlPYHZYp1d9EZ4t9q/view?usp=drive_link", type: "notes" },
+                        { id: 2, name: "Module-2 Notes", desc: "Module-2 Notes for Electrical And Hybrid Vehicle Technology-BME306A", link: "https://drive.google.com/file/d/1xSrFmdzfXcERqgT4DZ0f8JFlYJiHHfxy/view?usp=drive_link", type: "notes" },
+                        { id: 3, name: "Module-3 Notes", desc: "Module-3 Notes for Electrical And Hybrid Vehicle Technology-BME306A", link: "https://drive.google.com/file/d/1MnI1gJdysxOTOUHywjd4-zfuYK0_TapF/view?usp=drive_link", type: "notes" },
+                        { id: 4, name: "Module-4 Notes", desc: "Module-4 Notes for Electrical And Hybrid Vehicle Technology-BME306A", link: "https://drive.google.com/file/d/1hI0e3qtszQCkiBQEOC0KpuqCjz-4M6_a/view?usp=drive_link", type: "notes" },
+                        { id: 5, name: "Module-5 Notes", desc: "Module-5 Notes for Electrical And Hybrid Vehicle Technology-BME306A", link: "https://drive.google.com/file/d/1lMBOQn1JS4RKepnflzhZtSP89IAUkiMn/view?usp=drive_link", type: "notes" },
+                    ] },
+                    { name: "Smart Materials and Systems", code: "BME306B", credits: "3 CR", slug: "smart-materials-and-systems-sms-bme306b-vtu-notes", modules: [
+                        { id: 1, name: "Module-1 Notes", desc: "Module-1 Notes for Smart Materials and Systems-BME306B", link: "https://drive.google.com/file/d/1pXoyB2hlx8cg88P_5vvb2ahOR5X9MRUy/view?usp=drive_link", type: "notes" },
+                        { id: 2, name: "Module-2 Notes", desc: "Module-2 Notes for Smart Materials and Systems-BME306B", link: "https://drive.google.com/file/d/1PXqgj5H30Mgd81wpC98ehZ9iNwW29wKr/view?usp=drive_link", type: "notes" },
+                        { id: 3, name: "Module-3 Notes", desc: "Module-3 Notes for Smart Materials and Systems-BME306B", link: "https://drive.google.com/file/d/1asCtrFoa8tG_fjUwNeIt1inuvG_pLTBH/view?usp=drive_link", type: "notes" },
+                        { id: 4, name: "Module-4 Notes", desc: "Module-4 Notes for Smart Materials and Systems-BME306B", link: "https://drive.google.com/file/d/1hsovIbuWZbHi9yWJOxPZ5uBX-Xl3x1yJ/view?usp=drive_link", type: "notes" },
+                        { id: 5, name: "Module-5 Notes", desc: "Module-5 Notes for Smart Materials and Systems-BME306B", link: "https://drive.google.com/file/d/1hT_MR1KCe4Vr24OLJxtkViWsiasW09J_/view?usp=drive_link", type: "notes" },
+                    ] },
                     { name: "Internet of Things", code: "BME306C", credits: "3 CR", slug: "internet-of-things-iot-bme306c-vtu-notes", modules: [] },
                     { name: "Social Connect and Responsibility", code: "BSCK307", credits: "1 CR", slug: "social-connect-and-responsibility-scr-bsck307-vtu-notes", modules: [] },
                     { name: "Yoga", code: "BYOK359", credits: "0 CR", slug: "yoga-byok359-vtu-notes", modules: [] }
