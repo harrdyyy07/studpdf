@@ -2282,8 +2282,29 @@ export const siteData: SiteData = {
                         { id: 4, name: "Module-4 Notes", desc: "Engineering Management and Entrepreneurship-BEE501 Module-4 Notes", link: "https://drive.google.com/file/d/1K2ANJFjpJ65z_xgLaOdjfNZ3DuOK8uWo/view?usp=drive_link", type: "notes" },
                         { id: 5, name: "Module-5 Notes", desc: "Engineering Management and Entrepreneurship-BEE501 Module-5 Notes", link: "https://drive.google.com/file/d/1DvcbSKZaSft4NA3kUOICdYHYyF35Lg3R/view?usp=drive_link", type: "notes" }
                     ] },
-                    { name: "Signals & DSP", code: "BEE502", credits: "4 CR", slug: "signals-and-dsp-sdsp-bee502-vtu-notes", modules: [] },
-                    { name: "Power Electronics", code: "BEE503", credits: "4 CR", slug: "power-electronics-pe-bee503-vtu-notes", modules: [] },
+                    { name: "Signals & DSP", code: "BEE502", credits: "4 CR", slug: "signals-and-dsp-sdsp-bee502-vtu-notes", modules: [
+                        { id: 1, name: "Module-1 Notes", desc: "Signals & DSP-BEE502 Module-1 Notes", link: "https://drive.google.com/file/d/1OprXOJQrUr4tjsTqRHOL9SbORZQLzKI-/view?usp=drive_link", type: "notes" },
+                        { id: 2, name: "Module-2 Notes-1", desc: "Signals & DSP-BEE502 Module-2 Notes-1", link: "https://drive.google.com/file/d/1GTByN16h818zhYc0Q4k1ODgpgSpD1_R6/view?usp=drive_link", type: "notes" },
+                        { id: 3, name: "Module-2 Notes-2", desc: "Signals & DSP-BEE502 Module-2 Notes-2", link: "https://drive.google.com/file/d/1yNFrIiUys9Xco0khG4oQHdc_p6bmLn27/view?usp=drive_link", type: "notes" },
+                        { id: 4, name: "Module-3 Notes-1", desc: "Signals & DSP-BEE502 Module-3 Notes-1", link: "https://drive.google.com/file/d/1Ik0zRmYVdinO9jEc1cg1vkB2_wrKfeMu/view?usp=drive_link", type: "notes" },
+                        { id: 5, name: "Module-3 Notes-2", desc: "Signals & DSP-BEE502 Module-3 Notes-2", link: "https://drive.google.com/file/d/1fxFzL8X4yl8jydh1dR-lBQPbHQkbxr3J/view?usp=drive_link", type: "notes" },
+                        { id: 6, name: "Module-4 Notes-1", desc: "Signals & DSP-BEE502 Module-4 Notes-1", link: "https://drive.google.com/file/d/1XTSWgnMnk_Aqd-Q010JgvuKDoaVUvv3n/view?usp=drive_link", type: "notes" },
+                        { id: 7, name: "Module-4 Notes-2", desc: "Signals & DSP-BEE502 Module-4 Notes-2", link: "https://drive.google.com/file/d/1xa6Mjq_pLyl6X1nwXCNddk0EG23VcZmM/view?usp=drive_link", type: "notes" },
+                        { id: 8, name: "Module-5 Notes-1", desc: "Signals & DSP-BEE502 Module-5 Notes-1", link: "https://drive.google.com/file/d/1nQV6jlHk7tTLiW-AEb6FZwdE7Sglwlg-/view?usp=drive_link", type: "notes" },
+                        { id: 9, name: "Module-5 Notes-2", desc: "Signals & DSP-BEE502 Module-5 Notes-2", link: "https://drive.google.com/file/d/15Pj88SbZ2fCT-kndw-ZdZbn_2hPs49bX/view?usp=drive_link", type: "notes" }
+                    ] },
+                    { name: "Power Electronics", code: "BEE503", credits: "4 CR", slug: "power-electronics-pe-bee503-vtu-notes", modules: [
+                        { id: 1, name: "Module-1 Notes", desc: "Power Electronics-BEE503 Module-1 Notes", link: "https://drive.google.com/file/d/1bDAEwbX1B3QU3-yATVTLcxiUBz-Od9zt/view?usp=drive_link", type: "notes" },
+                        { id: 2, name: "Module-1 Handwritten Notes", desc: "Power Electronics-BEE503 Module-1 Handwritten Notes", link: "https://drive.google.com/file/d/1EHnIQHSgRmJgoQVVIx_VA2K2mzdf6VBa/view?usp=drive_link", type: "handwritten notes" },
+                        { id: 3, name: "Module-2 Notes", desc: "Power Electronics-BEE503 Module-2 Notes", link: "https://drive.google.com/file/d/1pn_VcUl65EUOFBYS3cIdwv05nVOWZYlK/view?usp=drive_link", type: "notes" },
+                        { id: 4, name: "Module-2 Handwritten Notes", desc: "Power Electronics-BEE503 Module-2 Handwritten Notes", link: "https://drive.google.com/file/d/1_HIJebKde2Fef_QpXsh8yji6Y1ZVdVnI/view?usp=drive_link", type: "handwritten notes" },
+                        { id: 5, name: "Module-3 Notes", desc: "Power Electronics-BEE503 Module-3 Notes", link: "https://drive.google.com/file/d/1Z4SqLrHENsdGJv_BGntUoZNMDQ41DzXD/view?usp=drive_link", type: "notes" },
+                        { id: 6, name: "Module-3 Handwritten Notes", desc: "Power Electronics-BEE503 Module-3 Handwritten Notes", link: "https://drive.google.com/file/d/1j1I8pdNjJfnZnAS0PnN9bWcpBK3uLMRF/view?usp=drive_link", type: "handwritten notes" },
+                        { id: 7, name: "Module-4 Notes", desc: "Power Electronics-BEE503 Module-4 Notes", link: "https://drive.google.com/file/d/1G33zMl5Db6i0t-ckzMXTZv2011SwxjFL/view?usp=drive_link", type: "notes" },
+                        { id: 8, name: "Module-4 Handwritten Notes", desc: "Power Electronics-BEE503 Module-4 Handwritten Notes", link: "https://drive.google.com/file/d/1sVvHfez9DUJx49CtaH0E0T2g7gaMnugp/view?usp=drive_link", type: "handwritten notes" },
+                        { id: 9, name: "Module-5 Notes", desc: "Power Electronics-BEE503 Module-5 Notes", link: "https://drive.google.com/file/d/1cxjFxw-8Mm53lUfNxHHw5Qb-wKKS5B4x/view?usp=drive_link", type: "notes" },
+                        { id: 10, name: "Module-5 Handwritten Notes", desc: "Power Electronics-BEE503 Module-5 Handwritten Notes", link: "https://drive.google.com/file/d/1WldJOcF62CQnb_Aqx30IZpvDJLzn-r9x/view?usp=drive_link", type: "handwritten notes" }
+                    ] },
                     { name: "Power Electronics Lab", code: "BEEL504", credits: "1 CR", slug: "power-electronics-lab-pel-beel504-vtu-notes", modules: [] },
                     {
                         name: "Research Methodology and IPR", code: "BRMK557", credits: "2 CR", slug: "research-methodology-and-ipr-rmipr-brmk557-vtu-notes", modules: [
