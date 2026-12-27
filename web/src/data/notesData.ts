@@ -1765,7 +1765,19 @@ export const siteData: SiteData = {
                             { id: 4, name: "Sensors and Instrumentation Solved Question Papers", desc: "Sensors and Instrumentation Solved Question Papers", link: "https://drive.google.com/file/d/1WRZ8Ijvvg-5s0_r8MZTB2II3xyEauaca/view?usp=drive_link", type: "Solved PYQP" }
                         ]
                     },
-                    { name: "Computer Organization and Architecture", code: "BEC306C", credits: "3 CR", slug: "computer-organization-and-architecture-coa-bec306c-vtu-notes", modules: [] },
+                    { name: "Computer Organization and Architecture", code: "BEC306C", credits: "3 CR", slug: "computer-organization-and-architecture-coa-bec306c-vtu-notes", modules: [
+                        { id: 1, name: "Complete Modules Notes", desc: "Computer Organization and Architecture-BEC306C Complete Modules Notes", link: "https://drive.google.com/file/d/1RhpfZT_ertnOKPQlGaUrqRynTYEt1Qx1/view?usp=drive_link", type: "notes" },
+                        { id: 2, name: "Module-1 Part 1 Notes", desc: "Computer Organization and Architecture-BEC306C Module-1 Part 1 Notes", link: "https://drive.google.com/file/d/1n3baVW3BPvBD0t9NqR-jybT7KaiPH9hg/view?usp=drive_link", type: "notes" },
+                        { id: 3, name: "Module-1 Part 2 Notes", desc: "Computer Organization and Architecture-BEC306C Module-1 Part 2 Notes", link: "https://drive.google.com/file/d/1IPMqPBKRhPL6wUFSGdkYkXA9kxgRUiAr/view?usp=drive_link", type: "notes" },
+                        { id: 4, name: "Module-1 Notes-2", desc: "Computer Organization and Architecture-BEC306C Module-1 Notes-2", link: "https://drive.google.com/file/d/1trW76uREFE6T8fd0R6XrhmZ9CwuFeW-1/view?usp=drive_link", type: "notes" },
+                        { id: 5, name: "Module-2 Notes-1", desc: "Computer Organization and Architecture-BEC306C Module-2 Notes-1", link: "https://drive.google.com/file/d/1rFU4FbvL3gWlTm5p-Lke4qfTUaZZILr8/view?usp=drive_link", type: "notes" },
+                        { id: 6, name: "Module-2 Notes-2", desc: "Computer Organization and Architecture-BEC306C Module-2 Notes-2", link: "https://drive.google.com/file/d/1q-jz7c4AS2mqQwpk-SQtM4affypm9IWD/view?usp=drive_link", type: "notes" },
+                        { id: 7, name: "Module-3 Notes-1", desc: "Computer Organization and Architecture-BEC306C Module-3 Notes-1", link: "https://drive.google.com/file/d/1_TW-teYsEQf8zOBeMfDYandl0xILlwmT/view?usp=drive_link", type: "notes" },
+                        { id: 8, name: "Module-3 Notes-2", desc: "Computer Organization and Architecture-BEC306C Module-3 Notes-2", link: "https://drive.google.com/file/d/1LciHm6y9SYT7e683ZdR3LfuGuP9RbkbL/view?usp=drive_link", type: "notes" },
+                        { id: 9, name: "Module-4 Notes-1", desc: "Computer Organization and Architecture-BEC306C Module-4 Notes-1", link: "https://drive.google.com/file/d/1XjMJJEaB6UZt8ZOMhHaLhNSQPnE_rTH6/view?usp=drive_link", type: "notes" },
+                        { id: 10, name: "Module-4 Notes-2", desc: "Computer Organization and Architecture-BEC306C Module-4 Notes-2", link: "https://drive.google.com/file/d/1WwXWXrG7hoqKyQggK9739u8gVL-KuAAl/view?usp=drive_link", type: "notes" },
+                        { id: 11, name: "Module-5 Notes", desc: "Computer Organization and Architecture-BEC306C Module-5 Notes", link: "https://drive.google.com/file/d/1Pc3zHfgtrFR1lbQktRajUIzZypzGOJI1/view?usp=drive_link", type: "notes" }
+                    ] },
                     { name: "Applied Numerical Methods for EC Engineers", code: "BEC306D", credits: "3 CR", slug: "applied-numerical-methods-for-ec-engineers-anme-bec306d-vtu-notes", modules: [] },
                     { name: "LabVIEW Programming", code: "BEC358A", credits: "1 CR", slug: "labview-programming-lp-bec358a-vtu-notes", modules: [] },
                     { name: "MATLAB Programming", code: "BEC358B", credits: "1 CR", slug: "matlab-programming-mp-bec358b-vtu-notes", modules: [] },
@@ -2179,7 +2191,13 @@ export const siteData: SiteData = {
                             { id: 5, name: "Bee301 Module-5 Handwritten Notes", desc: "Bee301 Module-5 Handwritten Notes", link: "https://drive.google.com/file/d/1tBdgArJGRVFomQ6aAG-BQu19rNqYDshn/view?usp=drive_link", type: "notes" }
                         ]
                     },
-                    { name: "Electric Circuit Analysis", code: "BEE302", credits: "4 CR", slug: "electric-circuit-analysis-eca-bee302-vtu-notes", modules: [] },
+                    { name: "Electric Circuit Analysis", code: "BEE302", credits: "4 CR", slug: "electric-circuit-analysis-eca-bee302-vtu-notes", modules: [
+                        { id: 1, name: "Module-1 Notes", desc: "Electric Circuit Analysis-BEE302 Module-1 Notes", link: "https://drive.google.com/file/d/1_t7iMoe55EtNpAb7UtkU8_eWMm3PFdFs/view?usp=drive_link", type: "notes" },
+                        { id: 2, name: "Module-1 Handwritten Notes", desc: "Electric Circuit Analysis-BEE302 Module-1 Handwritten Notes", link: "https://drive.google.com/file/d/1y31plopHhHvvHdy5yE_wGSCqUTcWvjH1/view?usp=drive_link", type: "handwritten notes" },
+                        { id: 3, name: "Module-2 Handwritten Notes", desc: "Electric Circuit Analysis-BEE302 Module-2 Handwritten Notes", link: "https://drive.google.com/file/d/1drr2Dad2WD9G2zVFCUPgNyElCUMradIe/view?usp=drive_link", type: "handwritten notes" },
+                        { id: 4, name: "Module-3 Handwritten Notes (Transient Analysis)", desc: "Electric Circuit Analysis-BEE302 Module-3 Handwritten Notes (Transient Analysis)", link: "https://drive.google.com/file/d/1fyh0tSrrBP8qqnNsaaUYaP1v_0NbftOC/view?usp=drive_link", type: "handwritten notes" },
+                        { id: 5, name: "Module-3 Handwritten Notes", desc: "Electric Circuit Analysis-BEE302 Module-3 Handwritten Notes", link: "https://drive.google.com/file/d/1Zk2GC6kFB3CSf6wX-Ld8fDoVyWEhWWnV/view?usp=drive_link", type: "handwritten notes" }
+                    ] },
                     { name: "Analog Electronic Circuits", code: "BEE303", credits: "4 CR", slug: "analog-electronic-circuits-aec-bee303-vtu-notes", modules: [] },
                     { name: "Transformers and Generators", code: "BEE304", credits: "4 CR", slug: "transformers-and-generators-tg-bee304-vtu-notes", modules: [] },
                     { name: "Transformers and Generators Lab", code: "BEEL305", credits: "1 CR", slug: "transformers-and-generators-lab-tgl-beel305-vtu-notes", modules: [] },
@@ -2327,10 +2345,50 @@ export const siteData: SiteData = {
                             { id: 3, name: "EVS Model Question Paper", desc: "Model question paper for EVS-besk508", link: "https://drive.google.com/file/d/1UrNkB2kH694YIMo45UktaIPT2hEcEeBa/view?usp=drive_link", type: "MQP" }
                         ]
                     },
-                    { name: "High Voltage Engineering", code: "BEE515A", credits: "3 CR", slug: "high-voltage-engineering-hve-bee515a-vtu-notes", modules: [] },
-                    { name: "Power Electronics for Renewable Energy Systems", code: "BEE515B", credits: "3 CR", slug: "power-electronics-for-renewable-energy-systems-peres-bee515b-vtu-notes", modules: [] },
-                    { name: "Electric Vehicle Fundamentals", code: "BEE515C", credits: "3 CR", slug: "electric-vehicle-fundamentals-evf-bee515c-vtu-notes", modules: [] },
-                    { name: "Fundamentals of VLSI Design", code: "BEE515D", credits: "3 CR", slug: "fundamentals-of-vlsi-design-fvd-bee515d-vtu-notes", modules: [] }
+                    { name: "High Voltage Engineering", code: "BEE515A", credits: "3 CR", slug: "high-voltage-engineering-hve-bee515a-vtu-notes", modules: [
+                        { id: 1, name: "Module-1 Notes-1", desc: "High Voltage Engineering-BEE515A Module-1 Notes-1", link: "https://drive.google.com/file/d/1qwNvNGzlIlEmwBvKFw_UvQEt0ez5GN_2/view?usp=drive_link", type: "notes" },
+                        { id: 2, name: "Module-1 Notes-2", desc: "High Voltage Engineering-BEE515A Module-1 Notes-2", link: "https://drive.google.com/file/d/1PpzHoTo1_-ekD_Z6EIkJa64kqsEiCsby/view?usp=drive_link", type: "notes" },
+                        { id: 3, name: "Module-2 Notes-1", desc: "High Voltage Engineering-BEE515A Module-2 Notes-1", link: "https://drive.google.com/file/d/1NJD9ZPbcUQoSIX1l5p253PWcXaSRX9wz/view?usp=drive_link", type: "notes" },
+                        { id: 4, name: "Module-2 Notes-2", desc: "High Voltage Engineering-BEE515A Module-2 Notes-2", link: "https://drive.google.com/file/d/1aGv3pODLJbjN1_T3UYA-s8I6_6VLvW8W/view?usp=drive_link", type: "notes" },
+                        { id: 5, name: "Module-3 Notes-1", desc: "High Voltage Engineering-BEE515A Module-3 Notes-1", link: "https://drive.google.com/file/d/1f64HKBZUIBH9jk1FAJoGANziqWNyeH-4/view?usp=drive_link", type: "notes" },
+                        { id: 6, name: "Module-3 Notes-2", desc: "High Voltage Engineering-BEE515A Module-3 Notes-2", link: "https://drive.google.com/file/d/1SHLojPigGMahuqpC_MpKsHcHTXTnJO1L/view?usp=drive_link", type: "notes" },
+                        { id: 7, name: "Module-4 Notes-1", desc: "High Voltage Engineering-BEE515A Module-4 Notes-1", link: "https://drive.google.com/file/d/1OZN5dPbiXbJY9YpFEgxsF8zw6A0zNlhP/view?usp=drive_link", type: "notes" },
+                        { id: 8, name: "Module-4 Notes-2", desc: "High Voltage Engineering-BEE515A Module-4 Notes-2", link: "https://drive.google.com/file/d/1BjSnnPtcrIN5c2Q-Iu0AVj7-aiUvqxqT/view?usp=drive_link", type: "notes" },
+                        { id: 9, name: "Module-5 Notes", desc: "High Voltage Engineering-BEE515A Module-5 Notes", link: "https://drive.google.com/file/d/17rkNr17E5w_IcIY4qDgXnwPLGsnuD6cd/view?usp=drive_link", type: "notes" }
+                    ] },
+                    { name: "Power Electronics for Renewable Energy Systems", code: "BEE515B", credits: "3 CR", slug: "power-electronics-for-renewable-energy-systems-peres-bee515b-vtu-notes", modules: [
+                        { id: 1, name: "Module-1 Notes", desc: "Power Electronics for Renewable Energy Systems-BEE515B Module-1 Notes", link: "https://drive.google.com/file/d/158fgWZtq7M0rK6YdsOJxvQ-JebfQANaT/view?usp=drive_link", type: "notes" },
+                        { id: 2, name: "Module-2 Notes", desc: "Power Electronics for Renewable Energy Systems-BEE515B Module-2 Notes", link: "https://drive.google.com/file/d/1rXZORolKU46HkFkcnmTP6GrC8N_fJl5_/view?usp=drive_link", type: "notes" },
+                        { id: 3, name: "Module-3A Notes", desc: "Power Electronics for Renewable Energy Systems-BEE515B Module-3A Notes", link: "https://drive.google.com/file/d/1B_pvqnPf7SOItxIPQtSHTexEHWu3xLS8/view?usp=drive_link", type: "notes" },
+                        { id: 4, name: "Module-3B Notes", desc: "Power Electronics for Renewable Energy Systems-BEE515B Module-3B Notes", link: "https://drive.google.com/file/d/13mlRC1HqdsWF5rUwfJxEFBPAIESWhI2G/view?usp=drive_link", type: "notes" },
+                        { id: 5, name: "Module-4 Notes", desc: "Power Electronics for Renewable Energy Systems-BEE515B Module-4 Notes", link: "https://drive.google.com/file/d/1gtSveY7BMqQu-5SAua0He9bMCRORTMTW/view?usp=drive_link", type: "notes" },
+                        { id: 6, name: "Module-5 Notes", desc: "Power Electronics for Renewable Energy Systems-BEE515B Module-5 Notes", link: "https://drive.google.com/file/d/1UfH9koN5Kmv0mVuLrV4V4WowWPQPs0Iq/view?usp=drive_link", type: "notes" },
+                        { id: 7, name: "12-Pulse Rectifier", desc: "Power Electronics for Renewable Energy Systems-BEE515B 12-Pulse Rectifier Notes", link: "https://drive.google.com/file/d/1lC126e0uPu60RqtBBT0wmi1Crfk9fDrW/view?usp=drive_link", type: "notes" }
+                    ] },
+                    { name: "Electric Vehicle Fundamentals", code: "BEE515C", credits: "3 CR", slug: "electric-vehicle-fundamentals-evf-bee515c-vtu-notes", modules: [
+                        { id: 1, name: "Module-4: Micro, Mild, Plugin, Full Hybrid", desc: "Electric Vehicle Fundamentals-BEE515C Module-4 Notes", link: "https://drive.google.com/file/d/1syawjR-wzvxCPj-ljjGnGnEo8OmlG9SI/view?usp=drive_link", type: "notes" },
+                        { id: 2, name: "Module-5 Notes", desc: "Electric Vehicle Fundamentals-BEE515C Module-5 Notes", link: "https://drive.google.com/file/d/1InMpGSfnNhz8UJGVJbjw0OFwqfaoOfNr/view?usp=drive_link", type: "notes" },
+                        { id: 3, name: "Module-5 Notes (Q6-Q10)", desc: "Electric Vehicle Fundamentals-BEE515C Module-5 Notes (Q6-Q10)", link: "https://drive.google.com/file/d/1n_Ms07SLHYwi5mHaegBcGEH4d15ub7tN/view?usp=drive_link", type: "notes" },
+                        { id: 4, name: "Controls In Reducing Fuel Economy", desc: "Electric Vehicle Fundamentals-BEE515C Controls In Reducing Fuel Economy Notes", link: "https://drive.google.com/file/d/1Jabci7Y_3UtMZiNuzwLF7v3hZe302o_a/view?usp=drive_link", type: "notes" },
+                        { id: 5, name: "Noise & Vibration HEV", desc: "Electric Vehicle Fundamentals-BEE515C Noise & Vibration HEV Notes", link: "https://drive.google.com/file/d/18yLRmHRLcfuzc8CkM0A5LM3xtH1wPAn_/view?usp=drive_link", type: "notes" },
+                        { id: 6, name: "Regenerative Braking", desc: "Electric Vehicle Fundamentals-BEE515C Regenerative Braking Notes", link: "https://drive.google.com/file/d/1J_SadvTyiIiG12MbNkm8crYkTBzDARYy/view?usp=drive_link", type: "notes" }
+                    ] },
+                    { name: "Fundamentals of VLSI Design", code: "BEE515D", credits: "3 CR", slug: "fundamentals-of-vlsi-design-fvd-bee515d-vtu-notes", modules: [
+                        { id: 1, name: "Module-1 Notes", desc: "Fundamentals of VLSI Design-BEE515D Module-1 Notes", link: "https://drive.google.com/file/d/1JfKWMuyR3PuZZPXsyZZ260iZAAvLc3h7/view?usp=drive_link", type: "notes" },
+                        { id: 2, name: "Module-2 Notes", desc: "Fundamentals of VLSI Design-BEE515D Module-2 Notes", link: "https://drive.google.com/file/d/1xBc_Ec9_lFuXx7miIpiOOh1Ss-JOzjL1/view?usp=drive_link", type: "notes" },
+                        { id: 3, name: "Module-3 & 4 VLSI Notes", desc: "Fundamentals of VLSI Design-BEE515D Module-3 & 4 Notes", link: "https://drive.google.com/file/d/11u6d9iLxvPyrFxrHrb0wXtKL6TAVCu8b/view?usp=drive_link", type: "notes" },
+                        { id: 4, name: "Module-4a Notes", desc: "Fundamentals of VLSI Design-BEE515D Module-4a Notes", link: "https://drive.google.com/file/d/1sFNt_mNr9VxnvQsNadce-7cfEN4VLTnQ/view?usp=drive_link", type: "notes" },
+                        { id: 5, name: "Module-4b Notes", desc: "Fundamentals of VLSI Design-BEE515D Module-4b Notes", link: "https://drive.google.com/file/d/1Z6a-0Twj3lqOnhr-qxTJKCdsaw2X0LP4/view?usp=drive_link", type: "notes" },
+                        { id: 6, name: "Module-4 & 5 Handwritten Notes", desc: "Fundamentals of VLSI Design-BEE515D Module-4 & 5 Handwritten Notes", link: "https://drive.google.com/file/d/1SmdySH9OSEdpOet9CflmbYTZFVVn8TC9/view?usp=drive_link", type: "handwritten notes" },
+                        { id: 7, name: "Module-5a Notes", desc: "Fundamentals of VLSI Design-BEE515D Module-5a Notes", link: "https://drive.google.com/file/d/1SKSnoVbPK2M1vpNQNCCE5a4FjMdOc0xC/view?usp=drive_link", type: "notes" },
+                        { id: 8, name: "Module-5b Notes", desc: "Fundamentals of VLSI Design-BEE515D Module-5b Notes", link: "https://drive.google.com/file/d/1GLnMt7fTiU3Ri_jiQkUAO0QNvYG7xjir/view?usp=drive_link", type: "notes" },
+                        { id: 9, name: "Combinational Logic", desc: "Fundamentals of VLSI Design-BEE515D Combinational Logic Notes", link: "https://drive.google.com/file/d/13AD11Tr-kZBe_eZpCztI5StzLiGkqohk/view?usp=drive_link", type: "notes" },
+                        { id: 10, name: "Fabrication", desc: "Fundamentals of VLSI Design-BEE515D Fabrication Notes", link: "https://drive.google.com/file/d/1O0xoBEeEChh-Yee2QQNlZvjKiQW5R1UW/view?usp=drive_link", type: "notes" },
+                        { id: 11, name: "VLSI Fabrication", desc: "Fundamentals of VLSI Design-BEE515D VLSI Fabrication Notes", link: "https://drive.google.com/file/d/1USwdqubIc45gnv9N1KR3c4uPU6xHlV98/view?usp=drive_link", type: "notes" },
+                        { id: 12, name: "Lambda Rules", desc: "Fundamentals of VLSI Design-BEE515D Lambda Rules Notes", link: "https://drive.google.com/file/d/1lNyuQHkEptFfzjb-ThvgLwENGr2pE0bx/view?usp=drive_link", type: "notes" },
+                        { id: 13, name: "VLSI-SSK Notes", desc: "Fundamentals of VLSI Design-BEE515D VLSI-SSK Notes", link: "https://drive.google.com/file/d/1otaNK5LgOv6JzkZpuuZIP1cS0-QGWhYr/view?usp=drive_link", type: "notes" },
+                        { id: 14, name: "VLSI Question Bank 3", desc: "Fundamentals of VLSI Design-BEE515D Question Bank 3", link: "https://drive.google.com/file/d/12UPBXVto41GppXoFJJsT7F-wxYQAphfZ/view?usp=drive_link", type: "question bank" }
+                    ] }
                 ]
             },
             {
