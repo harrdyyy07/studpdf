@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import { Subject, siteData } from '@/data/notesData';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import { getSubjectBlog } from '@/data/subjectBlogsData';
+import type { SubjectBlog } from '@/data/subjectBlogsData';
 import { buildSubjectDescription } from '@/lib/seo';
 import SubjectNavigation from '@/components/SubjectNavigation';
 import StudyGreeting from '@/components/StudyGreeting';
@@ -21,6 +21,7 @@ interface SubjectViewProps {
     nextSubject?: Subject | null;
     currentIndex?: number;
     totalSubjects?: number;
+    blog?: SubjectBlog | null;
 }
 
 const typeLabels: Record<string, string> = {
@@ -65,7 +66,8 @@ const SubjectView: React.FC<SubjectViewProps> = ({
     prevSubject: initialPrevSubject,
     nextSubject: initialNextSubject,
     currentIndex: initialCurrentIndex,
-    totalSubjects: initialTotalSubjects
+    totalSubjects: initialTotalSubjects,
+    blog = null
 }) => {
     // Fallback or explicit calculation if not passed
     let computedPrevSubject = initialPrevSubject;
@@ -157,13 +159,6 @@ const SubjectView: React.FC<SubjectViewProps> = ({
                     : 'Soon';
 
     const hasResources = subject.modules.length > 0;
-    const blog = hasResources
-        ? getSubjectBlog(subject.code, subject.name, subject.modules, {
-            credits: subject.credits,
-            branchTitle,
-            schemeLabel,
-        })
-        : null;
     const heroSubtitle = buildSubjectDescription({
         subjectName: subject.name,
         subjectCode: cleanCode,

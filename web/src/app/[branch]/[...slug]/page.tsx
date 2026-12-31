@@ -5,7 +5,7 @@ import { Metadata } from 'next';
 import BranchCard from '@/components/BranchCard';
 import SubjectView from '@/components/SubjectView';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import { getSemesterBlog, getCycleBlog } from '@/data/subjectBlogsData';
+import { getSemesterBlog, getCycleBlog, getSubjectBlog } from '@/data/subjectBlogsData';
 import {
     buildMetadata,
     buildSubjectSeoMetadata,
@@ -195,6 +195,14 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
                 ]),
             ];
 
+            const blog = subject.modules.length > 0
+                ? getSubjectBlog(subject.code, subject.name, subject.modules, {
+                    credits: subject.credits,
+                    branchTitle: branchData.title,
+                    schemeLabel,
+                })
+                : null;
+
             return (
                 <>
                     <script
@@ -210,6 +218,7 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
                         nextSubject={nextSubject}
                         currentIndex={currentIndex}
                         totalSubjects={subjects.length}
+                        blog={blog}
                     />
                 </>
             );
@@ -277,6 +286,14 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
                 ]),
             ];
 
+            const blog = subject.modules.length > 0
+                ? getSubjectBlog(subject.code, subject.name, subject.modules, {
+                    credits: subject.credits,
+                    branchTitle: branchData.title,
+                    schemeLabel: scheme.name,
+                })
+                : null;
+
             return (
                 <>
                     <script
@@ -293,6 +310,7 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
                         nextSubject={nextSubject}
                         currentIndex={currentIndex}
                         totalSubjects={subjects.length}
+                        blog={blog}
                     />
                 </>
             );
@@ -341,6 +359,14 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
             ]),
         ];
 
+        const blog = subject.modules.length > 0
+            ? getSubjectBlog(subject.code, subject.name, subject.modules, {
+                credits: subject.credits,
+                branchTitle: branchData.title,
+                schemeLabel: scheme.name,
+            })
+            : null;
+
         return (
             <>
                 <script
@@ -357,6 +383,7 @@ export default async function DynamicPage({ params }: { params: Promise<{ branch
                     nextSubject={nextSubject}
                     currentIndex={currentIndex}
                     totalSubjects={subjects.length}
+                    blog={blog}
                 />
             </>
         );
