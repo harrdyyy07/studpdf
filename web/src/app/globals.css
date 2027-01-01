@@ -3206,6 +3206,10 @@ footer,
   overflow: hidden;
 }
 
+html[data-hide-topbar="true"] #announcement-bar {
+  display: none;
+}
+
 .top-bar-close {
   position: absolute;
   right: 1.5rem;

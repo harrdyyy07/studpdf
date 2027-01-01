@@ -95,6 +95,11 @@ export default function RootLayout({
           }}
         />
         <meta name="theme-color" content="#4F46E5" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(sessionStorage.getItem('hideTopBar')==='true'){document.documentElement.setAttribute('data-hide-topbar','true');}}catch(e){}`,
+          }}
+        />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />

@@ -69,6 +69,7 @@ const Navbar = () => {
 
     const closeTopBar = () => {
         setShowTopBar(false);
+        document.documentElement.setAttribute('data-hide-topbar', 'true');
         sessionStorage.setItem('hideTopBar', 'true');
     };
 
